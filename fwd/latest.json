@@ -5,230 +5,204 @@
  "capital_per_line": 1000000.0,
  "lines": {
   "nmx_1x": {
-   "label": "NMX-15 1x",
+   "label": "NMX top 10, 1x",
    "equity": 1000000.0,
    "ret_pct": 0.0,
    "dd_pct": 0.0,
    "exposure": 1.0,
    "book": [
     {
-     "symbol": "MCX",
-     "weight": 0.0667,
-     "rupees": 66667,
-     "close": 3900.0,
-     "shares": 17
+     "symbol": "ATHERENERG",
+     "weight": 0.1,
+     "rupees": 100000,
+     "close": 1888.4,
+     "shares": 52
     },
     {
      "symbol": "TVSMOTOR",
-     "weight": 0.0667,
-     "rupees": 66667,
+     "weight": 0.1,
+     "rupees": 100000,
      "close": 4526.5,
-     "shares": 14
-    },
-    {
-     "symbol": "KALYANKJIL",
-     "weight": 0.0667,
-     "rupees": 66667,
-     "close": 659.5,
-     "shares": 101
-    },
-    {
-     "symbol": "UNIONBANK",
-     "weight": 0.0667,
-     "rupees": 66667,
-     "close": 211.1,
-     "shares": 315
-    },
-    {
-     "symbol": "DIVISLAB",
-     "weight": 0.0667,
-     "rupees": 66667,
-     "close": 11560.0,
-     "shares": 5
-    },
-    {
-     "symbol": "TECHM",
-     "weight": 0.0667,
-     "rupees": 66667,
-     "close": 1813.9,
-     "shares": 36
-    },
-    {
-     "symbol": "COFORGE",
-     "weight": 0.0667,
-     "rupees": 66667,
-     "close": 2071.0,
-     "shares": 32
-    },
-    {
-     "symbol": "ETERNAL",
-     "weight": 0.0667,
-     "rupees": 66667,
-     "close": 363.0,
-     "shares": 183
-    },
-    {
-     "symbol": "PAYTM",
-     "weight": 0.0667,
-     "rupees": 66667,
-     "close": 1741.9,
-     "shares": 38
-    },
-    {
-     "symbol": "ATHERENERG",
-     "weight": 0.0667,
-     "rupees": 66667,
-     "close": 1888.4,
-     "shares": 35
-    },
-    {
-     "symbol": "CUPID",
-     "weight": 0.0667,
-     "rupees": 66667,
-     "close": 389.5,
-     "shares": 171
-    },
-    {
-     "symbol": "LAURUSLABS",
-     "weight": 0.0667,
-     "rupees": 66667,
-     "close": 2504.4,
-     "shares": 26
+     "shares": 22
     },
     {
      "symbol": "KOTAKBANK",
-     "weight": 0.0667,
-     "rupees": 66667,
+     "weight": 0.1,
+     "rupees": 100000,
      "close": 500.0,
-     "shares": 133
-    },
-    {
-     "symbol": "DLF",
-     "weight": 0.0667,
-     "rupees": 66667,
-     "close": 805.45,
-     "shares": 82
+     "shares": 200
     },
     {
      "symbol": "WELCORP",
-     "weight": 0.0667,
-     "rupees": 66667,
+     "weight": 0.1,
+     "rupees": 100000,
      "close": 2301.9,
-     "shares": 28
+     "shares": 43
+    },
+    {
+     "symbol": "LAURUSLABS",
+     "weight": 0.1,
+     "rupees": 100000,
+     "close": 2504.4,
+     "shares": 39
+    },
+    {
+     "symbol": "ETERNAL",
+     "weight": 0.1,
+     "rupees": 100000,
+     "close": 363.0,
+     "shares": 275
+    },
+    {
+     "symbol": "MCX",
+     "weight": 0.1,
+     "rupees": 100000,
+     "close": 3900.0,
+     "shares": 25
+    },
+    {
+     "symbol": "CUPID",
+     "weight": 0.1,
+     "rupees": 100000,
+     "close": 389.5,
+     "shares": 256
+    },
+    {
+     "symbol": "KALYANKJIL",
+     "weight": 0.1,
+     "rupees": 100000,
+     "close": 659.5,
+     "shares": 151
+    },
+    {
+     "symbol": "DIVISLAB",
+     "weight": 0.1,
+     "rupees": 100000,
+     "close": 11560.0,
+     "shares": 8
     }
    ]
   },
   "nmx_lev": {
-   "label": "NMX-15 2.28x",
+   "label": "NMX top 10, 2.28x",
    "equity": 1000000.0,
    "ret_pct": 0.0,
    "dd_pct": 0.0,
    "exposure": 2.28,
    "book": [
     {
-     "symbol": "MCX",
-     "weight": 0.152,
-     "rupees": 152000,
-     "close": 3900.0,
-     "shares": 38
+     "symbol": "ATHERENERG",
+     "weight": 0.228,
+     "rupees": 228000,
+     "close": 1888.4,
+     "shares": 120
     },
     {
      "symbol": "TVSMOTOR",
-     "weight": 0.152,
-     "rupees": 152000,
+     "weight": 0.228,
+     "rupees": 228000,
      "close": 4526.5,
-     "shares": 33
-    },
-    {
-     "symbol": "KALYANKJIL",
-     "weight": 0.152,
-     "rupees": 152000,
-     "close": 659.5,
-     "shares": 230
-    },
-    {
-     "symbol": "UNIONBANK",
-     "weight": 0.152,
-     "rupees": 152000,
-     "close": 211.1,
-     "shares": 720
-    },
-    {
-     "symbol": "DIVISLAB",
-     "weight": 0.152,
-     "rupees": 152000,
-     "close": 11560.0,
-     "shares": 13
-    },
-    {
-     "symbol": "TECHM",
-     "weight": 0.152,
-     "rupees": 152000,
-     "close": 1813.9,
-     "shares": 83
-    },
-    {
-     "symbol": "COFORGE",
-     "weight": 0.152,
-     "rupees": 152000,
-     "close": 2071.0,
-     "shares": 73
-    },
-    {
-     "symbol": "ETERNAL",
-     "weight": 0.152,
-     "rupees": 152000,
-     "close": 363.0,
-     "shares": 418
-    },
-    {
-     "symbol": "PAYTM",
-     "weight": 0.152,
-     "rupees": 152000,
-     "close": 1741.9,
-     "shares": 87
-    },
-    {
-     "symbol": "ATHERENERG",
-     "weight": 0.152,
-     "rupees": 152000,
-     "close": 1888.4,
-     "shares": 80
-    },
-    {
-     "symbol": "CUPID",
-     "weight": 0.152,
-     "rupees": 152000,
-     "close": 389.5,
-     "shares": 390
-    },
-    {
-     "symbol": "LAURUSLABS",
-     "weight": 0.152,
-     "rupees": 152000,
-     "close": 2504.4,
-     "shares": 60
+     "shares": 50
     },
     {
      "symbol": "KOTAKBANK",
-     "weight": 0.152,
-     "rupees": 152000,
+     "weight": 0.228,
+     "rupees": 228000,
      "close": 500.0,
-     "shares": 304
-    },
-    {
-     "symbol": "DLF",
-     "weight": 0.152,
-     "rupees": 152000,
-     "close": 805.45,
-     "shares": 188
+     "shares": 455
     },
     {
      "symbol": "WELCORP",
-     "weight": 0.152,
-     "rupees": 152000,
+     "weight": 0.228,
+     "rupees": 228000,
      "close": 2301.9,
-     "shares": 66
+     "shares": 99
+    },
+    {
+     "symbol": "LAURUSLABS",
+     "weight": 0.228,
+     "rupees": 228000,
+     "close": 2504.4,
+     "shares": 91
+    },
+    {
+     "symbol": "ETERNAL",
+     "weight": 0.228,
+     "rupees": 228000,
+     "close": 363.0,
+     "shares": 628
+    },
+    {
+     "symbol": "MCX",
+     "weight": 0.228,
+     "rupees": 228000,
+     "close": 3900.0,
+     "shares": 58
+    },
+    {
+     "symbol": "CUPID",
+     "weight": 0.228,
+     "rupees": 228000,
+     "close": 389.5,
+     "shares": 585
+    },
+    {
+     "symbol": "KALYANKJIL",
+     "weight": 0.228,
+     "rupees": 228000,
+     "close": 659.5,
+     "shares": 345
+    },
+    {
+     "symbol": "DIVISLAB",
+     "weight": 0.228,
+     "rupees": 228000,
+     "close": 11560.0,
+     "shares": 19
+    }
+   ]
+  },
+  "nmx5_1x": {
+   "label": "NMX top 5, 1x",
+   "equity": 1000000.0,
+   "ret_pct": 0.0,
+   "dd_pct": 0.0,
+   "exposure": 1.0,
+   "book": [
+    {
+     "symbol": "ATHERENERG",
+     "weight": 0.2,
+     "rupees": 200000,
+     "close": 1888.4,
+     "shares": 105
+    },
+    {
+     "symbol": "WELCORP",
+     "weight": 0.2,
+     "rupees": 200000,
+     "close": 2301.9,
+     "shares": 86
+    },
+    {
+     "symbol": "LAURUSLABS",
+     "weight": 0.2,
+     "rupees": 200000,
+     "close": 2504.4,
+     "shares": 79
+    },
+    {
+     "symbol": "CUPID",
+     "weight": 0.2,
+     "rupees": 200000,
+     "close": 389.5,
+     "shares": 513
+    },
+    {
+     "symbol": "DIVISLAB",
+     "weight": 0.2,
+     "rupees": 200000,
+     "close": 11560.0,
+     "shares": 17
     }
    ]
   },
@@ -240,32 +214,11 @@
    "exposure": 0.978,
    "book": [
     {
-     "symbol": "AUROPHARMA",
-     "weight": 0.0611,
-     "rupees": 61111,
-     "close": 1791.8,
-     "shares": 34
-    },
-    {
      "symbol": "SANSERA",
      "weight": 0.0611,
      "rupees": 61111,
      "close": 4742.2,
      "shares": 12
-    },
-    {
-     "symbol": "NAVINFLUOR",
-     "weight": 0.0611,
-     "rupees": 61111,
-     "close": 10456.5,
-     "shares": 5
-    },
-    {
-     "symbol": "TFCILTD",
-     "weight": 0.0611,
-     "rupees": 61111,
-     "close": 173.97,
-     "shares": 351
     },
     {
      "symbol": "SONACOMS",
@@ -275,6 +228,13 @@
      "shares": 69
     },
     {
+     "symbol": "RATNAVEER",
+     "weight": 0.0611,
+     "rupees": 61111,
+     "close": 398.3,
+     "shares": 153
+    },
+    {
      "symbol": "CPPLUS",
      "weight": 0.0611,
      "rupees": 61111,
@@ -282,11 +242,25 @@
      "shares": 14
     },
     {
-     "symbol": "RATNAVEER",
+     "symbol": "NAVINFLUOR",
      "weight": 0.0611,
      "rupees": 61111,
-     "close": 398.3,
-     "shares": 153
+     "close": 10456.5,
+     "shares": 5
+    },
+    {
+     "symbol": "AUROPHARMA",
+     "weight": 0.0611,
+     "rupees": 61111,
+     "close": 1791.8,
+     "shares": 34
+    },
+    {
+     "symbol": "TFCILTD",
+     "weight": 0.0611,
+     "rupees": 61111,
+     "close": 173.97,
+     "shares": 351
     },
     {
      "symbol": "INDHOTEL",
@@ -296,39 +270,18 @@
      "shares": 50
     },
     {
-     "symbol": "MOREPENLAB",
-     "weight": 0.0389,
-     "rupees": 38889,
-     "close": 82.72,
-     "shares": 470
-    },
-    {
-     "symbol": "AEROFLEX",
-     "weight": 0.0389,
-     "rupees": 38889,
-     "close": 484.65,
-     "shares": 80
-    },
-    {
-     "symbol": "FEDERALBNK",
-     "weight": 0.0389,
-     "rupees": 38889,
-     "close": 360.0,
-     "shares": 108
-    },
-    {
-     "symbol": "SKYGOLD",
-     "weight": 0.0389,
-     "rupees": 38889,
-     "close": 838.5,
-     "shares": 46
-    },
-    {
      "symbol": "GLAND",
      "weight": 0.0389,
      "rupees": 38889,
      "close": 3362.0,
      "shares": 11
+    },
+    {
+     "symbol": "STLTECH",
+     "weight": 0.0389,
+     "rupees": 38889,
+     "close": 618.8,
+     "shares": 62
     },
     {
      "symbol": "PAISALO",
@@ -338,18 +291,39 @@
      "shares": 538
     },
     {
+     "symbol": "SKYGOLD",
+     "weight": 0.0389,
+     "rupees": 38889,
+     "close": 838.5,
+     "shares": 46
+    },
+    {
+     "symbol": "AEROFLEX",
+     "weight": 0.0389,
+     "rupees": 38889,
+     "close": 484.65,
+     "shares": 80
+    },
+    {
+     "symbol": "MOREPENLAB",
+     "weight": 0.0389,
+     "rupees": 38889,
+     "close": 82.72,
+     "shares": 470
+    },
+    {
+     "symbol": "FEDERALBNK",
+     "weight": 0.0389,
+     "rupees": 38889,
+     "close": 360.0,
+     "shares": 108
+    },
+    {
      "symbol": "ACUTAAS",
      "weight": 0.0389,
      "rupees": 38889,
      "close": 4075.0,
      "shares": 9
-    },
-    {
-     "symbol": "STLTECH",
-     "weight": 0.0389,
-     "rupees": 38889,
-     "close": 618.8,
-     "shares": 62
     },
     {
      "symbol": "BOSCHLTD",
@@ -387,13 +361,6 @@
      "shares": 7
     },
     {
-     "symbol": "MTARTECH",
-     "weight": 0.0167,
-     "rupees": 16667,
-     "close": 5800.5,
-     "shares": 2
-    },
-    {
      "symbol": "SYRMA",
      "weight": 0.0167,
      "rupees": 16667,
@@ -401,11 +368,11 @@
      "shares": 11
     },
     {
-     "symbol": "FCL",
+     "symbol": "MTARTECH",
      "weight": 0.0167,
      "rupees": 16667,
-     "close": 42.7,
-     "shares": 390
+     "close": 5800.5,
+     "shares": 2
     },
     {
      "symbol": "PARAS",
@@ -420,6 +387,13 @@
      "rupees": 16667,
      "close": 617.65,
      "shares": 26
+    },
+    {
+     "symbol": "FCL",
+     "weight": 0.0167,
+     "rupees": 16667,
+     "close": 42.7,
+     "shares": 390
     }
    ]
   },
@@ -431,32 +405,11 @@
    "exposure": 1.476,
    "book": [
     {
-     "symbol": "AUROPHARMA",
-     "weight": 0.0923,
-     "rupees": 92278,
-     "close": 1791.8,
-     "shares": 51
-    },
-    {
      "symbol": "SANSERA",
      "weight": 0.0923,
      "rupees": 92278,
      "close": 4742.2,
      "shares": 19
-    },
-    {
-     "symbol": "NAVINFLUOR",
-     "weight": 0.0923,
-     "rupees": 92278,
-     "close": 10456.5,
-     "shares": 8
-    },
-    {
-     "symbol": "TFCILTD",
-     "weight": 0.0923,
-     "rupees": 92278,
-     "close": 173.97,
-     "shares": 530
     },
     {
      "symbol": "SONACOMS",
@@ -466,6 +419,13 @@
      "shares": 104
     },
     {
+     "symbol": "RATNAVEER",
+     "weight": 0.0923,
+     "rupees": 92278,
+     "close": 398.3,
+     "shares": 231
+    },
+    {
      "symbol": "CPPLUS",
      "weight": 0.0923,
      "rupees": 92278,
@@ -473,11 +433,25 @@
      "shares": 21
     },
     {
-     "symbol": "RATNAVEER",
+     "symbol": "NAVINFLUOR",
      "weight": 0.0923,
      "rupees": 92278,
-     "close": 398.3,
-     "shares": 231
+     "close": 10456.5,
+     "shares": 8
+    },
+    {
+     "symbol": "AUROPHARMA",
+     "weight": 0.0923,
+     "rupees": 92278,
+     "close": 1791.8,
+     "shares": 51
+    },
+    {
+     "symbol": "TFCILTD",
+     "weight": 0.0923,
+     "rupees": 92278,
+     "close": 173.97,
+     "shares": 530
     },
     {
      "symbol": "INDHOTEL",
@@ -487,39 +461,18 @@
      "shares": 75
     },
     {
-     "symbol": "MOREPENLAB",
-     "weight": 0.0587,
-     "rupees": 58722,
-     "close": 82.72,
-     "shares": 709
-    },
-    {
-     "symbol": "AEROFLEX",
-     "weight": 0.0587,
-     "rupees": 58722,
-     "close": 484.65,
-     "shares": 121
-    },
-    {
-     "symbol": "FEDERALBNK",
-     "weight": 0.0587,
-     "rupees": 58722,
-     "close": 360.0,
-     "shares": 163
-    },
-    {
-     "symbol": "SKYGOLD",
-     "weight": 0.0587,
-     "rupees": 58722,
-     "close": 838.5,
-     "shares": 70
-    },
-    {
      "symbol": "GLAND",
      "weight": 0.0587,
      "rupees": 58722,
      "close": 3362.0,
      "shares": 17
+    },
+    {
+     "symbol": "STLTECH",
+     "weight": 0.0587,
+     "rupees": 58722,
+     "close": 618.8,
+     "shares": 94
     },
     {
      "symbol": "PAISALO",
@@ -529,18 +482,39 @@
      "shares": 812
     },
     {
+     "symbol": "SKYGOLD",
+     "weight": 0.0587,
+     "rupees": 58722,
+     "close": 838.5,
+     "shares": 70
+    },
+    {
+     "symbol": "AEROFLEX",
+     "weight": 0.0587,
+     "rupees": 58722,
+     "close": 484.65,
+     "shares": 121
+    },
+    {
+     "symbol": "MOREPENLAB",
+     "weight": 0.0587,
+     "rupees": 58722,
+     "close": 82.72,
+     "shares": 709
+    },
+    {
+     "symbol": "FEDERALBNK",
+     "weight": 0.0587,
+     "rupees": 58722,
+     "close": 360.0,
+     "shares": 163
+    },
+    {
      "symbol": "ACUTAAS",
      "weight": 0.0587,
      "rupees": 58722,
      "close": 4075.0,
      "shares": 14
-    },
-    {
-     "symbol": "STLTECH",
-     "weight": 0.0587,
-     "rupees": 58722,
-     "close": 618.8,
-     "shares": 94
     },
     {
      "symbol": "BOSCHLTD",
@@ -578,13 +552,6 @@
      "shares": 11
     },
     {
-     "symbol": "MTARTECH",
-     "weight": 0.0252,
-     "rupees": 25167,
-     "close": 5800.5,
-     "shares": 4
-    },
-    {
      "symbol": "SYRMA",
      "weight": 0.0252,
      "rupees": 25167,
@@ -592,11 +559,11 @@
      "shares": 16
     },
     {
-     "symbol": "FCL",
+     "symbol": "MTARTECH",
      "weight": 0.0252,
      "rupees": 25167,
-     "close": 42.7,
-     "shares": 589
+     "close": 5800.5,
+     "shares": 4
     },
     {
      "symbol": "PARAS",
@@ -611,6 +578,13 @@
      "rupees": 25167,
      "close": 617.65,
      "shares": 40
+    },
+    {
+     "symbol": "FCL",
+     "weight": 0.0252,
+     "rupees": 25167,
+     "close": 42.7,
+     "shares": 589
     }
    ]
   }
@@ -684,11 +658,12 @@
   }
  },
  "backtest": {
-  "nmx_1x": "26.4% CAGR, max DD -18.4% (Apr 2013 - Sep 2026)",
-  "nmx_lev": "50% target at 2.28x",
+  "nmx_1x": "27.6% CAGR, max DD -19.4% (Apr 2013 - Nov 2026)",
+  "nmx_lev": "2.28x kept from NMX-15, not re-tested for 10 stocks",
+  "nmx5_1x": "30.7% CAGR, max DD -24.4% (Apr 2013 - Nov 2026)",
   "mcm_1x": "31.1% CAGR, max DD -28.3%",
   "mcm_lev": "50% target at 1.51x futures (34.6% at 1x futures)"
  },
  "note": "",
- "updated_at": "2026-11-30T22:27:07+05:30"
+ "updated_at": "2026-11-30T22:50:13+05:30"
 }
