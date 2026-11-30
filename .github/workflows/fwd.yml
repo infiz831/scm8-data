@@ -1,0 +1,42 @@
+name: NMX-15 MCM-3 forward test
+
+# Paper forward test of NMX-15 and MCM-3 (fwd/ folder). Runs after each price update has finished,
+# on manual start, and when its own files change. Touches only the fwd/ folder; SCM-8 files are not changed.
+on:
+  workflow_run:
+    workflows: ["NSE daily update"]
+    types: [completed]
+  workflow_dispatch: {}
+  push:
+    paths: ['fwd/fwd_engine.py', 'fwd/update_nifty.py', '.github/workflows/fwd.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fwd-test
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy requests
+      - run: python fwd/update_nifty.py .
+      - run: python fwd/fwd_engine.py .
+      - name: Commit forward-test files
+        run: |
+          git config user.name "scm8-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A fwd
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Forward test to $(python -c "import json;print(json.load(open('fwd/state.json'))['last_date'])")"
+          git pull --rebase origin main
+          git push origin HEAD:main
