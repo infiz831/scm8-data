@@ -80,14 +80,14 @@ details summary{cursor:pointer;color:var(--ink);min-height:44px;display:flex;ali
 </section>
 <section class="band">
   <details><summary>How this paper test works</summary>
-  <p>Paper only: nothing is ordered. A GitHub Action runs after each evening's NSE data update and applies the original backtest rules to the new close. Each line started with Rs 10 lakh in cash and bought its book at the close of 30 Nov 2026. NMX uses the NMX-15 rules but holds the top 10 (changed from 15 on 30 Nov) or the top 5. Leveraged lines hold the same stocks at 2.28x (NMX top 10) or 1.51x (MCM-3) notional.</p>
+  <p>Paper only: nothing is ordered. A GitHub Action runs after each evening's NSE data update and applies the original backtest rules to the new close. Each line started with Rs 10 lakh in cash and bought its book at the close of 30 Nov 2026. NMX uses the NMX-15 rules but holds the top 10 (changed from 15 on 30 Nov) or the top 5. Leveraged lines hold the same stocks at 2.28x (NMX top 10 and top 5) or 1.51x (MCM-3) notional.</p>
   <p>Two things differ from the backtests because the free data has closes only. All trades are booked at the close; NMX-15's backtest sold at the next open, worth about 2.8 points a year in its paper. There is no circuit-lock check either. The engine matched the original backtest code on 711 of 712 test days (Jan 2024 – Nov 2026). The one difference was a month-end look-ahead in the old code.</p>
   <p>Backtest results came from eod2 data, which leaves out delisted stocks, so they are likely somewhat flattered. This forward test is the honest check.</p></details>
   <p class="foot" id="foot"></p>
 </section>
 <script>
 {
-const LINES=[['nmx_1x','var(--sky)',''],['nmx_lev','var(--sky)','6 5'],['nmx5_1x','#ffffff',''],['mcm_1x','var(--pink)',''],['mcm_lev','var(--pink)','6 5']];
+const LINES=[['nmx_1x','var(--sky)',''],['nmx_lev','var(--sky)','6 5'],['nmx5_1x','#ffffff',''],['nmx5_lev','#ffffff','6 5'],['mcm_1x','var(--pink)',''],['mcm_lev','var(--pink)','6 5']];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=v=>'Rs '+Math.round(v).toLocaleString('en-IN');
 const pct=v=>(v>0?'+':'')+Number(v).toFixed(2)+'%';

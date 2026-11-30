@@ -7,6 +7,7 @@ Five paper lines, Rs 10 lakh each, starting from cash at the close of START (30 
   NMX top 10 1x   NMX-15 rules holding the top 10 (changed from 15 by the user on 30 Nov 2026)
   NMX top 10 2.28x  same book at 2.28x notional (leverage kept from NMX-15, not re-solved for 10 stocks)
   NMX top 5 1x    NMX-15 rules holding the top 5 (added 30 Nov 2026)
+  NMX top 5 2.28x same top-5 book at 2.28x notional (added 30 Nov 2026)
   MCM-3 1x cash   cash-delivery cost model, 1.00x      (backtest 31.1%)
   MCM-3 1.51x fut stock-futures cost model, 1.51x      (backtest 34.6% at 1x futures, 50% at 1.51x)
 
@@ -31,8 +32,9 @@ CAPITAL = 1_000_000.0                     # Rs 10 lakh per paper line
 RF = 0.065                                # cash yield used in both backtests
 NMX_LEV, MCM_LEV = 2.28, 1.51
 NMX_N, NMX5_N = 10, 5
-LINES = ['nmx_1x', 'nmx_lev', 'nmx5_1x', 'mcm_1x', 'mcm_lev']
+LINES = ['nmx_1x', 'nmx_lev', 'nmx5_1x', 'nmx5_lev', 'mcm_1x', 'mcm_lev']
 LABEL = {'nmx_1x': 'NMX top 10, 1x', 'nmx_lev': f'NMX top 10, {NMX_LEV}x', 'nmx5_1x': 'NMX top 5, 1x',
+         'nmx5_lev': f'NMX top 5, {NMX_LEV}x',
          'mcm_1x': 'MCM-3 1x cash',
          'mcm_lev': f'MCM-3 {MCM_LEV}x futures'}
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
@@ -231,6 +233,7 @@ def main():
         nmx = row_weights(S['W1'].loc[t])
         target = {'nmx_1x': nmx, 'nmx_lev': {s: w * NMX_LEV for s, w in nmx.items()},
                   'nmx5_1x': row_weights(S['W5'].loc[t]),
+                  'nmx5_lev': {s: w * NMX_LEV for s, w in row_weights(S['W5'].loc[t]).items()},
                   'mcm_1x': mcm, 'mcm_lev': {s: w * MCM_LEV for s, w in mcm.items()}}
         if t >= START:
             Rt = Rv.loc[t].to_dict()
@@ -295,7 +298,8 @@ def main():
         mcm=dict(regime_on=bool(S['reg2'].loc[t]), month_end_today=bool(S['me'].loc[t]), sleeves=sleeves),
         backtest=dict(nmx_1x='27.6% CAGR, max DD -19.4% (Apr 2013 - Nov 2026)',
                       nmx_lev='2.28x kept from NMX-15, not re-tested for 10 stocks',
-                      nmx5_1x='30.7% CAGR, max DD -24.4% (Apr 2013 - Nov 2026)', mcm_1x='31.1% CAGR, max DD -28.3%',
+                      nmx5_1x='30.7% CAGR, max DD -24.4% (Apr 2013 - Nov 2026)',
+                      nmx5_lev='2.28x not backtested for 5 stocks (expect roughly 2x the 1x drawdowns)', mcm_1x='31.1% CAGR, max DD -28.3%',
                       mcm_lev='50% target at 1.51x futures (34.6% at 1x futures)'),
         note=note, updated_at=dt.datetime.now(IST).isoformat(timespec='seconds'))
     json.dump(latest, open(os.path.join(FWD, 'latest.json'), 'w'), indent=1)
