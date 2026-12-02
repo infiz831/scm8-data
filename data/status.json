@@ -1,5 +1,5 @@
 {
- "previous_last_date": "2026-12-01",
+ "previous_last_date": "2026-12-02",
  "adjustments": [],
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
@@ -8,13 +8,9 @@
   "nse_pr_bc": "7 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [
-  "INFINIUM"
- ],
+ "new_symbols": [],
  "note": "",
  "last_date": "2026-12-02",
- "days_added": [
-  "2026-12-02"
- ],
- "updated_at": "2026-12-02T18:44:10+05:30"
+ "days_added": [],
+ "updated_at": "2026-12-02T20:33:46+05:30"
 }
