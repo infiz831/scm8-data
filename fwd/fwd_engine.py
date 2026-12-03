@@ -1,24 +1,23 @@
-"""Forward (paper) test of NMX-15 and MCM-3 - runs in GitHub Actions after the daily NSE data job.
+"""Forward (paper) test of NMX and MCM-3 - runs in GitHub Actions after the daily NSE data job.
 
-Paper only. Nothing here places orders. Rules are copied from the original backtest code
+Paper only. Nothing here places orders. Buy/sell RULES are copied from the original backtest code
 (NMX-15: nmx15_code/final.py + sim.py; MCM-3: seg_code/validate_seg.py + simseg.py, the 'COMBO' blend).
 
-Five paper lines, Rs 10 lakh each, starting from cash at the close of START (30 Nov 2026):
-  NMX top 10 1x   NMX-15 rules holding the top 10 (changed from 15 by the user on 30 Nov 2026)
-  NMX top 10 2.28x  same book at 2.28x notional (leverage kept from NMX-15, not re-solved for 10 stocks)
-  NMX top 5 1x    NMX-15 rules holding the top 5 (added 30 Nov 2026)
-  NMX top 5 2.28x same top-5 book at 2.28x notional (added 30 Nov 2026)
-  MCM-3 1x cash   cash-delivery cost model, 1.00x      (backtest 31.1%)
-  MCM-3 1.51x fut stock-futures cost model, 1.51x      (backtest 34.6% at 1x futures, 50% at 1.51x)
+ACCOUNTING (changed 4 Dec 2026 at the user's request): like a real account. Shares are fixed from the buy
+until the sell; nothing is topped up or trimmed between trades (the original papers re-set every stock to an
+equal weight every day, at no cost). A new buy gets the slot's share of current value (value x leverage / slots),
+capped by what is free. MCM-3 keeps a separate lot for each part (A momentum, B dip-in-leader, C breakout);
+a stock held by two parts has two lots, and each part sells only its own lot.
 
-Differences from the backtest, forced by the data (data/daily has Date, Close, Volume only):
-  - all trades are booked at the day's close (NMX-15's backtest sold exits at the next open: about
-    -2.8 points a year in its paper; MCM-3's paper trades at the close anyway);
-  - no circuit-lock check (needs the day's high/low); MCM-3's paper showed +1.4 points without it.
+Six paper lines, Rs 10 lakh each, bought from cash at the close of START (30 Nov 2026):
+  NMX top 10 1x / 2.28x, NMX top 5 1x / 2.28x   stock-futures costs; futures-style margin account
+  MCM-3 1x cash                                  delivery costs; unused cash earns 6.5%
+  MCM-3 1.51x futures                            stock-futures costs; futures-style margin account
+Futures-style lines: the account is margin cash; each day's price change on the stocks is added to it,
+cash earns 6.5% a year and the futures premium costs (6.5% - 1.2%) a year on the stock value held (as the papers).
 
-State is kept in fwd/state.json, so past days are never recomputed: each new trading day uses the
-stored weights of the day before and that day's close-to-close returns.
-
+Data limits (data/daily has Date, Close, Volume only): every trade at the day's close; no circuit-lock check.
+State in fwd/state.json; past days are never recomputed.
 Usage: python fwd/fwd_engine.py [repo_root]
 """
 import datetime as dt, glob, json, os, sys
@@ -32,13 +31,17 @@ CAPITAL = 1_000_000.0                     # Rs 10 lakh per paper line
 RF = 0.065                                # cash yield used in both backtests
 NMX_LEV, MCM_LEV = 2.28, 1.51
 NMX_N, NMX5_N = 10, 5
-LINES = ['nmx_1x', 'nmx_lev', 'nmx5_1x', 'nmx5_lev', 'mcm_1x', 'mcm_lev']
+# line -> (book, leverage, futures-style?)
+LINE_CFG = {'nmx_1x': ('NMX top 10', 1.0, True), 'nmx_lev': ('NMX top 10', NMX_LEV, True),
+            'nmx5_1x': ('NMX top 5', 1.0, True), 'nmx5_lev': ('NMX top 5', NMX_LEV, True),
+            'mcm_1x': ('MCM-3', 1.0, False), 'mcm_lev': ('MCM-3', MCM_LEV, True)}
+LINES = list(LINE_CFG)
 LABEL = {'nmx_1x': 'NMX top 10, 1x', 'nmx_lev': f'NMX top 10, {NMX_LEV}x', 'nmx5_1x': 'NMX top 5, 1x',
-         'nmx5_lev': f'NMX top 5, {NMX_LEV}x',
-         'mcm_1x': 'MCM-3 1x cash',
-         'mcm_lev': f'MCM-3 {MCM_LEV}x futures'}
+         'nmx5_lev': f'NMX top 5, {NMX_LEV}x', 'mcm_1x': 'MCM-3 1x cash', 'mcm_lev': f'MCM-3 {MCM_LEV}x futures'}
+BOOKS = [('NMX top 10', 'nmx_1x', 'nmx_lev', NMX_LEV), ('NMX top 5', 'nmx5_1x', 'nmx5_lev', NMX_LEV),
+         ('MCM-3', 'mcm_1x', 'mcm_lev', MCM_LEV)]
+PART = {'N': 'NMX', 'A': 'A momentum', 'B': 'B dip in leader', 'C': 'C breakout'}
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-
 
 # ------------------------------------------------------------------ data
 def load_panel():
@@ -168,7 +171,7 @@ def slot_step(held, entry, exitc, rank, closes, nmax=15):
     return held
 
 
-# ------------------------------------------------------------------ accounting (same formulas as the backtests)
+# ------------------------------------------------------------------ costs (same rates as the papers)
 def cost_nmx(t):                          # sim.cost_sched: futures STT/2 + 0.5 bp + 3 bp slippage, one way
     stt = 0.0005 if t >= pd.Timestamp('2026-04-01') else 0.0002 if t >= pd.Timestamp('2024-10-01') else 0.000125
     return stt / 2 + 0.00005 + 0.0003
@@ -178,80 +181,118 @@ COST_MCM_CASH = 0.001 + 0.000075 + 0.00004 + 0.0015     # simseg.cost_side('mid'
 COST_MCM_FUT = 0.0003 + 0.00005 + 0.0010                 # validate_seg futures route
 
 
-def day_return(line, Wprev, Wnow, Rt, t):
-    """Wprev, Wnow: dicts sym -> notional weight (already x leverage)."""
-    gross = sum(w * (0.0 if not np.isfinite(Rt.get(s, np.nan)) else Rt[s]) for s, w in Wprev.items())
-    expo = sum(Wprev.values())
-    turn = sum(abs(Wnow.get(s, 0) - Wprev.get(s, 0)) for s in set(Wprev) | set(Wnow))
-    if line.startswith('nmx'):                                   # sim.port2
-        return RF / 252 + gross - expo * (RF - 0.012) / 252 - turn * cost_nmx(t)
-    if line == 'mcm_1x':                                         # simseg.run, cash
-        return gross + max(1 - expo, 0) * RF / 252 - max(expo - 1, 0) * 0.14 / 252 - turn * COST_MCM_CASH
-    return gross + RF / 252 - expo * (RF - 0.012) / 252 - turn * COST_MCM_FUT   # simseg.run, fut=True
+def side_cost(line, t):
+    if line.startswith('nmx'):
+        return cost_nmx(t)
+    return COST_MCM_CASH if line == 'mcm_1x' else COST_MCM_FUT
 
 
-def row_weights(row):
-    return {s: float(w) for s, w in row.items() if w > 0}
+def row_set(row):
+    return [s for s, w in row.items() if w > 0]
 
 
-# ------------------------------------------------------------------ position ledger (for the dashboard)
-BOOKS = [('NMX top 10', 'nmx_1x', 'nmx_lev', NMX_LEV), ('NMX top 5', 'nmx5_1x', 'nmx5_lev', NMX_LEV),
-         ('MCM-3', 'mcm_1x', 'mcm_lev', MCM_LEV)]
+# ------------------------------------------------------------------ one paper account
+def new_acct():
+    return dict(cash=CAPITAL, lots={}, peak=CAPITAL)
 
 
-def build_ledger(closes, as_of):
-    """Rebuild each book's positions from trades.csv: buy price, current price, realised and open P&L.
-    Rupee amounts are for the 1x line (money put in = weight x that line's equity at the previous close);
-    the leveraged line holds the same stocks at lev x those rupees. Weight changes (MCM-3 ADD/TRIM) adjust shares
-    at that day's close. Daily equity in history.csv is the official result: it also re-balances to equal
-    weights every day, so it can differ slightly from the sum of trade P&L."""
-    tp, hp = os.path.join(FWD, 'trades.csv'), os.path.join(FWD, 'history.csv')
-    tr = pd.read_csv(tp) if os.path.exists(tp) else pd.DataFrame(columns=['date', 'strategy', 'symbol', 'action',
-                                                                          'weight_from', 'weight_to', 'close'])
-    hist = pd.read_csv(hp) if os.path.exists(hp) else pd.DataFrame()
+def value(a, fut):
+    notional = sum(l['sh'] * l['px'] for l in a['lots'].values())
+    return a['cash'] if fut else a['cash'] + notional, notional
+
+
+def step_account(line, a, t, closes, targets, ranks, first_day, trade_log, closed_log, record):
+    """targets: {part: [symbols to hold]}; slot sizes: NMX 1/n, MCM parts A 1/60, B and C 1/45 of value x lev."""
+    book, lev, fut = LINE_CFG[line]
+    c = side_cost(line, t)
+    # 1) interest and mark to market at today's close
+    if not first_day:
+        _, notional = value(a, fut)
+        if fut:
+            a['cash'] += a['cash'] * RF / 252 - notional * (RF - 0.012) / 252
+        else:
+            a['cash'] *= 1 + (RF if a['cash'] > 0 else 0.14) / 252
+        for l in a['lots'].values():
+            px = closes.get(l['s'], np.nan)
+            if np.isfinite(px):
+                if fut:
+                    a['cash'] += l['sh'] * (px - l['px'])
+                l['px'] = float(px)
+    # 2) sells: lots whose part no longer wants the stock
+    for key in list(a['lots']):
+        l = a['lots'][key]
+        if l['s'] in targets.get(l['part'], ()):
+            continue
+        px = l['px']; gross = l['sh'] * px; fee = gross * c
+        a['cash'] += (gross - l['sh'] * l['buy_px'] if fut else gross) - fee
+        if record:
+            pnl = l['sh'] * (px - l['buy_px']) - fee - l['fee']
+            closed_log.append(dict(strategy=book, part=PART[l['part']], symbol=l['s'].upper(), bought=l['date'],
+                                   buy_price=round(l['buy_px'], 2), sold=str(t.date()), sell_price=round(px, 2),
+                                   shares=round(l['sh'], 3), pnl_rs=round(pnl), pnl_pct=round(pnl / (l['sh'] * l['buy_px']) * 100, 2),
+                                   days=int(np.busday_count(l['date'], str(t.date())))))
+            trade_log.append(dict(date=str(t.date()), strategy=book, part=PART[l['part']], symbol=l['s'].upper(),
+                                  action='SELL', shares=round(l['sh'], 3), price=round(px, 2), value=round(gross)))
+        del a['lots'][key]
+    # 3) buys: new names in each part, in rank order, slot = value x lev / slots, capped by what is free
+    eq, notional = value(a, fut)
+    slots = {'N': None, 'A': 60, 'B': 45, 'C': 45}
+    for part, syms in targets.items():
+        n = slots[part] or max(len(syms), 1)
+        if part == 'N':
+            n = NMX_N if book == 'NMX top 10' else NMX5_N
+        held = {l['s'] for l in a['lots'].values() if l['part'] == part}
+        todo = sorted([s for s in syms if s not in held], key=lambda s: -np.nan_to_num(ranks.get(part, {}).get(s, np.nan), nan=-1e18))
+        for s in todo:
+            px = closes.get(s, np.nan)
+            if not np.isfinite(px) or px <= 0:
+                continue
+            want = eq * lev / n
+            free = (eq * lev - notional) if fut else a['cash']
+            amt = min(want, free / (1 + c))
+            if amt < 0.01 * want:
+                continue
+            fee = amt * c
+            a['lots'][f'{part}|{s}'] = dict(s=s, part=part, sh=amt / px, buy_px=float(px), px=float(px),
+                                            date=str(t.date()), fee=fee)
+            a['cash'] -= fee if fut else amt + fee
+            notional += amt
+            if record:
+                trade_log.append(dict(date=str(t.date()), strategy=book, part=PART[part], symbol=s.upper(),
+                                      action='BUY', shares=round(amt / px, 3), price=round(float(px), 2), value=round(amt)))
+    eq, _ = value(a, fut)
+    a['peak'] = max(a['peak'], eq)
+    return eq
+
+
+# ------------------------------------------------------------------ ledger for the dashboard
+def build_positions(st, hist, closed, as_of):
     out = {}
     for name, k1, k2, lev in BOOKS:
-        prev_eq = {}
-        if len(hist) and k1 in hist:
-            eq = list(hist[k1]); dates = list(hist['date'])
-            for i, d in enumerate(dates):
-                prev_eq[d] = eq[i - 1] if i > 0 else CAPITAL
-        pos, closed = {}, []
-        for r in tr[tr['strategy'] == name].itertuples():
-            px, eqp = float(r.close), prev_eq.get(r.date, CAPITAL)
-            dw = float(r.weight_to) - float(r.weight_from)
-            if r.action in ('BUY', 'ADD'):
-                amt = dw * eqp
-                p = pos.setdefault(r.symbol, dict(entry_date=r.date, shares=0.0, cost=0.0))
-                p['shares'] += amt / px; p['cost'] += amt
-            elif r.symbol in pos:
-                p = pos[r.symbol]
-                f = 1.0 if r.action == 'SELL' or float(r.weight_from) <= 0 else min(1.0, -dw / float(r.weight_from))
-                sh, cost = p['shares'] * f, p['cost'] * f
-                buy = cost / sh if sh else np.nan
-                closed.append(dict(symbol=r.symbol, action=r.action, bought=p['entry_date'], buy_price=round(buy, 2),
-                                   sold=r.date, sell_price=round(px, 2), pnl_pct=round((px / buy - 1) * 100, 2),
-                                   pnl_rs=round(sh * px - cost), days=int(np.busday_count(p['entry_date'], r.date))))
-                p['shares'] -= sh; p['cost'] -= cost
-                if r.action == 'SELL' or p['shares'] <= 1e-9:
-                    del pos[r.symbol]
+        a = st['acct'][k1]; fut = LINE_CFG[k1][2]
+        agg = {}
+        for l in a['lots'].values():
+            g = agg.setdefault(l['s'], dict(sh=0.0, cost=0.0, now=l['px'], date=l['date'], parts=[]))
+            g['sh'] += l['sh']; g['cost'] += l['sh'] * l['buy_px']; g['date'] = min(g['date'], l['date'])
+            g['parts'].append(l['part'])
         opn = []
-        for s, p in pos.items():
-            now = float(closes.get(s.lower(), np.nan))
-            buy = p['cost'] / p['shares']
-            val = p['shares'] * now if np.isfinite(now) else p['cost']
-            opn.append(dict(symbol=s, bought=p['entry_date'], buy_price=round(buy, 2), now=round(now, 2),
-                            pnl_pct=round((now / buy - 1) * 100, 2), invested=round(p['cost']), value=round(val),
-                            pnl_rs=round(val - p['cost']), days=int(np.busday_count(p['entry_date'], as_of))))
+        for s, g in agg.items():
+            buy = g['cost'] / g['sh']; val = g['sh'] * g['now']
+            opn.append(dict(symbol=s.upper(), parts=''.join(sorted(g['parts'])) if name == 'MCM-3' else '',
+                            bought=g['date'], buy_price=round(buy, 2), now=round(g['now'], 2), shares=round(g['sh'], 2),
+                            pnl_pct=round((g['now'] / buy - 1) * 100, 2), invested=round(g['cost']), value=round(val),
+                            pnl_rs=round(val - g['cost']), days=int(np.busday_count(g['date'], as_of))))
         opn.sort(key=lambda x: -x['pnl_pct'])
-        e1 = float(hist[k1].iloc[-1]) if len(hist) and k1 in hist else CAPITAL
-        e2 = float(hist[k2].iloc[-1]) if len(hist) and k2 in hist else CAPITAL
-        d1 = float(hist[k1].iloc[-1] - hist[k1].iloc[-2]) if len(hist) > 1 else e1 - CAPITAL
-        d2 = float(hist[k2].iloc[-1] - hist[k2].iloc[-2]) if len(hist) > 1 else e2 - CAPITAL
-        out[name] = dict(lines=[k1, k2], lev=lev, equity_1x=round(e1), equity_lev=round(e2), today_1x=round(d1),
-                         today_lev=round(d2), invested=round(sum(p['invested'] for p in opn)),
-                         open_pnl=round(sum(p['pnl_rs'] for p in opn)),
-                         realised_pnl=round(sum(c['pnl_rs'] for c in closed)), open=opn, closed=closed[::-1])
+        cl = [c for c in closed if c['strategy'] == name][::-1]
+        e1 = st['equity'][k1]; e2 = st['equity'][k2]
+        h1 = [r[k1] for r in hist]; h2 = [r[k2] for r in hist]
+        out[name] = dict(lines=[k1, k2], lev=lev, equity_1x=round(e1), equity_lev=round(e2),
+                         today_1x=round(h1[-1] - (h1[-2] if len(h1) > 1 else CAPITAL)) if h1 else 0,
+                         today_lev=round(h2[-1] - (h2[-2] if len(h2) > 1 else CAPITAL)) if h2 else 0,
+                         invested=round(sum(p['invested'] for p in opn)), open_pnl=round(sum(p['pnl_rs'] for p in opn)),
+                         realised_pnl=round(sum(c['pnl_rs'] for c in cl)),
+                         cash=round(e1 - sum(p['value'] for p in opn)) if not fut else None,
+                         open=opn, closed=cl)
     return out
 
 
@@ -271,102 +312,62 @@ def main():
 
     sp = os.path.join(FWD, 'state.json')
     st = json.load(open(sp)) if os.path.exists(sp) else None
-    if st is None:   # warm-up: run the slot sleeves from the first day with data, no P&L before START
-        st = dict(start=str(START.date()), last_date=None, heldB={}, heldC={},
-                  W={k: {} for k in LINES}, equity={k: CAPITAL for k in LINES}, peak={k: CAPITAL for k in LINES})
+    if st is None or st.get('method') != 'shares':   # warm-up slot sleeves from the first day; P&L from START
+        st = dict(method='shares', start=str(START.date()), last_date=None, heldB={}, heldC={},
+                  acct={k: new_acct() for k in LINES}, equity={k: CAPITAL for k in LINES})
     last = pd.Timestamp(st['last_date']) if st['last_date'] else None
     new_days = [t for t in idx if last is None or t > last]
 
-    hp = os.path.join(FWD, 'history.csv'); tp = os.path.join(FWD, 'trades.csv')
-    hist_rows, trade_rows = [], []
-    Rv = S['R']
+    hp, tp, cp = (os.path.join(FWD, f) for f in ('history.csv', 'trades.csv', 'closed.csv'))
+    hist_rows, trade_rows, closed_rows = [], [], []
     for t in new_days:
         closes = C.loc[t]
-        heldB = slot_step(st['heldB'], S['EB'].loc[t], S['XB'].loc[t], S['RKB'].loc[t], closes)
-        heldC = slot_step(st['heldC'], S['EC'].loc[t], S['XC'].loc[t], S['RKC'].loc[t], closes)
-        st['heldB'], st['heldC'] = heldB, heldC
-        wA = row_weights(S['WA'].loc[t])
-        wB = {s: 1 / 15 for s in heldB}; wC = {s: 1 / 15 for s in heldC}
-        mcm = {}
-        for w in (wA, wB, wC):
-            for s, x in w.items():
-                mcm[s] = mcm.get(s, 0) + x / 3
-        nmx = row_weights(S['W1'].loc[t])
-        target = {'nmx_1x': nmx, 'nmx_lev': {s: w * NMX_LEV for s, w in nmx.items()},
-                  'nmx5_1x': row_weights(S['W5'].loc[t]),
-                  'nmx5_lev': {s: w * NMX_LEV for s, w in row_weights(S['W5'].loc[t]).items()},
-                  'mcm_1x': mcm, 'mcm_lev': {s: w * MCM_LEV for s, w in mcm.items()}}
-        if t >= START:
-            Rt = Rv.loc[t].to_dict()
-            row = {'date': str(t.date())}
-            for k in LINES:
-                prev = st['W'][k] if t > START else {}          # START: buy the book from cash
-                ret = day_return(k, prev, target[k], Rt, t) if t > START else \
-                    -sum(target[k].values()) * (cost_nmx(t) if k.startswith('nmx') else
-                                                COST_MCM_CASH if k == 'mcm_1x' else COST_MCM_FUT)
-                st['equity'][k] *= (1 + ret)
-                st['peak'][k] = max(st['peak'][k], st['equity'][k])
-                row[k] = round(st['equity'][k], 2)
-            row.update(nmx_regime=int(bool(S['reg1'].loc[t])), mcm_regime=int(bool(S['reg2'].loc[t])),
-                       nifty=round(float(nifty.loc[t]), 2), nmx_n=len(nmx), mcm_n=len(mcm))
-            hist_rows.append(row)
-            for strat, k in (('NMX top 10', 'nmx_1x'), ('NMX top 5', 'nmx5_1x'), ('MCM-3', 'mcm_1x')):
-                prev = st['W'][k] if t > START else {}
-                for s in sorted(set(prev) | set(target[k])):
-                    a, b = prev.get(s, 0), target[k].get(s, 0)
-                    if abs(a - b) > 1e-9:
-                        act = 'BUY' if a == 0 else 'SELL' if b == 0 else ('ADD' if b > a else 'TRIM')
-                        trade_rows.append(dict(date=str(t.date()), strategy=strat, symbol=s.upper(), action=act,
-                                               weight_from=round(a, 4), weight_to=round(b, 4),
-                                               close=round(float(closes.get(s, np.nan)), 2)))
-        st['W'] = target
+        st['heldB'] = slot_step(st['heldB'], S['EB'].loc[t], S['XB'].loc[t], S['RKB'].loc[t], closes)
+        st['heldC'] = slot_step(st['heldC'], S['EC'].loc[t], S['XC'].loc[t], S['RKC'].loc[t], closes)
         st['last_date'] = str(t.date())
+        if t < START:
+            continue
+        rk_nmx = (-S['blend'].loc[t]).rank().mul(-1).to_dict()       # higher momentum first
+        rkA = S['blend'].loc[t].to_dict()
+        tg = {'nmx_1x': {'N': row_set(S['W1'].loc[t])}, 'nmx5_1x': {'N': row_set(S['W5'].loc[t])},
+              'mcm_1x': {'A': row_set(S['WA'].loc[t]), 'B': list(st['heldB']), 'C': list(st['heldC'])}}
+        tg['nmx_lev'], tg['nmx5_lev'], tg['mcm_lev'] = tg['nmx_1x'], tg['nmx5_1x'], tg['mcm_1x']
+        ranks = {'N': rkA, 'A': rkA, 'B': S['RKB'].loc[t].to_dict(), 'C': S['RKC'].loc[t].to_dict()}
+        closed_d = {k: float(v) for k, v in closes.items() if np.isfinite(v)}
+        row = {'date': str(t.date())}
+        for k in LINES:
+            st['equity'][k] = step_account(k, st['acct'][k], t, closed_d, tg[k], ranks, t == START,
+                                           trade_rows, closed_rows, record=k in ('nmx_1x', 'nmx5_1x', 'mcm_1x'))
+            row[k] = round(st['equity'][k], 2)
+        row.update(nmx_regime=int(bool(S['reg1'].loc[t])), mcm_regime=int(bool(S['reg2'].loc[t])),
+                   nifty=round(float(nifty.loc[t]), 2), nmx_n=len(tg['nmx_1x']['N']),
+                   mcm_n=len({l['s'] for l in st['acct']['mcm_1x']['lots'].values()}))
+        hist_rows.append(row)
 
-    if hist_rows:
-        h = pd.DataFrame(hist_rows)
-        h.to_csv(hp, mode='a', header=not os.path.exists(hp), index=False)
-    if trade_rows:
-        pd.DataFrame(trade_rows).to_csv(tp, mode='a', header=not os.path.exists(tp), index=False)
+    for path, rows in ((hp, hist_rows), (tp, trade_rows), (cp, closed_rows)):
+        if rows:
+            pd.DataFrame(rows).to_csv(path, mode='a', header=not os.path.exists(path), index=False)
     json.dump(st, open(sp, 'w'), indent=1)
 
-    # ---- latest.json for the dashboard
     t = pd.Timestamp(st['last_date'])
-    closes = C.loc[t]
-
-    def book(k):
-        eq = st['equity'][k]
-        rows = []
-        for s, w in sorted(st['W'][k].items(), key=lambda x: -x[1]):
-            px = float(closes.get(s, np.nan))
-            rows.append(dict(symbol=s.upper(), weight=round(w, 4), rupees=round(w * eq), close=round(px, 2),
-                             shares=int(w * eq // px) if np.isfinite(px) and px > 0 else None))
-        return rows
+    hist = pd.read_csv(hp).to_dict('records') if os.path.exists(hp) else []
+    closed = pd.read_csv(cp).to_dict('records') if os.path.exists(cp) else []
+    pos = build_positions(st, hist, closed, str(t.date())) if hist else {}
     nxt = next_session(t, idx, hol)
     fri_next = nxt + pd.Timedelta(days=(4 - nxt.weekday()) % 7)
-    sleeves = {'A_momentum_top20': sorted(s.upper() for s, w in row_weights(S['WA'].loc[t]).items()),
-               'B_pullback_leaders': sorted(s.upper() for s in st['heldB']),
-               'C_trend_template': sorted(s.upper() for s in st['heldC'])}
     latest = dict(
-        as_of=str(t.date()), start=st['start'], started=bool(t >= START), capital_per_line=CAPITAL,
+        as_of=str(t.date()), start=st['start'], started=bool(t >= START), capital_per_line=CAPITAL, method='shares',
         lines={k: dict(label=LABEL[k], equity=round(st['equity'][k], 2),
                        ret_pct=round((st['equity'][k] / CAPITAL - 1) * 100, 2),
-                       dd_pct=round((st['equity'][k] / st['peak'][k] - 1) * 100, 2),
-                       exposure=round(sum(st['W'][k].values()), 3), book=book(k)) for k in LINES},
+                       dd_pct=round((st['equity'][k] / st['acct'][k]['peak'] - 1) * 100, 2), book=[]) for k in LINES},
         nmx=dict(regime_on=bool(S['reg1'].loc[t]), nifty=round(float(nifty.loc[t]), 2),
                  sma50=round(float(nifty.rolling(50).mean().loc[t]), 2),
-                 sma100=round(float(nifty.rolling(100).mean().loc[t]), 2),
-                 next_rebalance=str(fri_next.date())),
-        mcm=dict(regime_on=bool(S['reg2'].loc[t]), month_end_today=bool(S['me'].loc[t]), sleeves=sleeves),
-        backtest=dict(nmx_1x='27.6% CAGR, max DD -19.4% (Apr 2013 - Nov 2026)',
-                      nmx_lev='2.28x kept from NMX-15, not re-tested for 10 stocks',
-                      nmx5_1x='30.7% CAGR, max DD -24.4% (Apr 2013 - Nov 2026)',
-                      nmx5_lev='2.28x not backtested for 5 stocks (expect roughly 2x the 1x drawdowns)', mcm_1x='31.1% CAGR, max DD -28.3%',
-                      mcm_lev='50% target at 1.51x futures (34.6% at 1x futures)'),
+                 sma100=round(float(nifty.rolling(100).mean().loc[t]), 2), next_rebalance=str(fri_next.date())),
+        mcm=dict(regime_on=bool(S['reg2'].loc[t]), month_end_today=bool(S['me'].loc[t])),
         note=note, updated_at=dt.datetime.now(IST).isoformat(timespec='seconds'))
     json.dump(latest, open(os.path.join(FWD, 'latest.json'), 'w'), indent=1)
-    json.dump(dict(as_of=str(t.date()), books=build_ledger(closes, str(t.date()))),
-              open(os.path.join(FWD, 'positions.json'), 'w'), indent=1)
-    print(f"processed {len(new_days)} day(s) to {st['last_date']}; P&L days {len(hist_rows)}; trades {len(trade_rows)}")
+    json.dump(dict(as_of=str(t.date()), books=pos), open(os.path.join(FWD, 'positions.json'), 'w'), indent=1)
+    print(f"processed {len(new_days)} day(s) to {st['last_date']}; trades {len(trade_rows)}; closed {len(closed_rows)}")
     print({k: round(v) for k, v in st['equity'].items()}, note)
 
 

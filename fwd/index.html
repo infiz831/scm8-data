@@ -80,7 +80,8 @@ details summary{cursor:pointer;color:var(--ink);min-height:44px;display:flex;ali
   <details><summary>How to read this</summary>
   <p>Paper only: nothing is ordered. Each line started with Rs 10 lakh in cash at the 30 Nov 2026 close. A GitHub Action applies the strategy rules to every evening's NSE closing prices.</p>
   <p>Buy and sell prices are the closing prices on the trade day. Rupee amounts are for the 1x line. The leveraged line holds the same stocks at 2.28x (NMX) or 1.51x (MCM-3) notional, so its rupee P&L is roughly that multiple.</p>
-  <p>MCM-3 runs three sleeves, so a stock can be added to or trimmed when another sleeve buys or sells it. The buy price shown is then the average. The equity figures above are the official result: the engine keeps weights equal every day, so they can differ slightly from the sum of trade P&L.</p>
+  <p>Shares are fixed from buy to sell, as in a real account: nothing is topped up or trimmed in between. Value = the stocks plus cash, minus trading costs (brokerage, taxes, slippage). That's why it is a little below "Open P&amp;L + Booked P&amp;L". The futures-style lines (all NMX lines and MCM-3 1.51x) also pay the futures premium and earn interest on the margin cash.</p>
+  <p>MCM-3 has three parts, each with a third of the money: <b>A</b> momentum (top 20, month-end), <b>B</b> dip in a leader, <b>C</b> breakout. A stock held by more than one part shows each letter, and the row adds those lots together. Each part sells only its own lot.</p>
   <p>NMX re-ranks every Friday close and holds the top 10 or top 5, while Nifty 50 is above its 50- or 100-day average. MCM-3 trades mid caps ranked 101–250, in three sleeves.</p></details>
   <p class="foot" id="foot"></p>
 </div>
@@ -116,7 +117,7 @@ function pick(n){cur=n;try{history.replaceState(null,'','#'+['nmx10','nmx5','mcm
 
 function book(){
   const b=D.positions.books[cur],cap=D.latest.capital_per_line||1e6,lev=b.lev;
-  const cash=b.equity_1x-b.invested-b.open_pnl;
+  const isM=cur==='MCM-3';const cash=b.cash;
   $('stats').innerHTML=[
     ['Value at 1x',rs(b.equity_1x),`<span class="${cls(b.equity_1x-cap)}">${srs(b.equity_1x-cap)}</span> since 30 Nov`],
     ['Open P&amp;L (1x)',`<span class="${cls(b.open_pnl)}">${srs(b.open_pnl)}</span>`,`on ${rs(b.invested)} invested`],
@@ -126,13 +127,13 @@ function book(){
   $('legend').innerHTML=`<span><i></i>${esc(cur)} 1x</span><span><i class="d"></i>${esc(cur)} ${lev}x</span><span class="mute">dotted line = Rs 10 lakh start</span>`;
   draw();
   $('openH').textContent=`Open positions (${b.open.length})`;
-  $('open').innerHTML=b.open.length?`<thead><tr><th>Stock</th><th>Bought</th><th class="n">Buy price</th><th class="n">Now</th><th class="n">P&amp;L %</th><th class="n">P&amp;L (1x)</th><th class="n">Invested (1x)</th><th class="n">Days</th></tr></thead><tbody>`+
-    b.open.map(p=>`<tr><td><b>${esc(p.symbol)}</b></td><td>${dt(p.bought)}</td><td class="n">${px(p.buy_price)}</td><td class="n">${px(p.now)}</td><td class="n ${cls(p.pnl_pct)}">${pct(p.pnl_pct)}</td><td class="n ${cls(p.pnl_rs)}">${srs(p.pnl_rs)}</td><td class="n">${rs(p.invested)}</td><td class="n">${esc(p.days)}</td></tr>`).join('')+'</tbody>'
+  $('open').innerHTML=b.open.length?`<thead><tr><th>Stock</th>${isM?'<th>Part</th>':''}<th>Bought</th><th class="n">Buy price</th><th class="n">Now</th><th class="n">P&amp;L %</th><th class="n">P&amp;L (1x)</th><th class="n">Invested (1x)</th><th class="n">Days</th></tr></thead><tbody>`+
+    b.open.map(p=>`<tr><td><b>${esc(p.symbol)}</b></td>${isM?`<td>${esc(p.parts)}</td>`:''}<td>${dt(p.bought)}</td><td class="n">${px(p.buy_price)}</td><td class="n">${px(p.now)}</td><td class="n ${cls(p.pnl_pct)}">${pct(p.pnl_pct)}</td><td class="n ${cls(p.pnl_rs)}">${srs(p.pnl_rs)}</td><td class="n">${rs(p.invested)}</td><td class="n">${esc(p.days)}</td></tr>`).join('')+'</tbody>'
     :'<tbody><tr><td>No open positions - the strategy is in cash.</td></tr></tbody>';
-  $('openNote').textContent=cash>1000?`Cash not invested (1x): ${rs(cash)}.`:'';
+  $('openNote').textContent=(cash!=null&&cash>1000?`Cash not invested (1x): ${rs(cash)}. `:'')+(isM?'Part: A momentum, B dip in leader, C breakout. ':'')+'Open P&L is before trading costs; closed trades are after costs.';
   $('closedH').textContent=`Closed trades (${b.closed.length})`;
-  $('closed').innerHTML=b.closed.length?`<thead><tr><th>Stock</th><th>Bought</th><th class="n">Buy price</th><th>Sold</th><th class="n">Sell price</th><th class="n">P&amp;L %</th><th class="n">P&amp;L (1x)</th><th class="n">Days</th></tr></thead><tbody>`+
-    b.closed.map(c=>`<tr><td><b>${esc(c.symbol)}</b>${c.action==='TRIM'?' <span class="mute">(part)</span>':''}</td><td>${dt(c.bought)}</td><td class="n">${px(c.buy_price)}</td><td>${dt(c.sold)}</td><td class="n">${px(c.sell_price)}</td><td class="n ${cls(c.pnl_pct)}">${pct(c.pnl_pct)}</td><td class="n ${cls(c.pnl_rs)}">${srs(c.pnl_rs)}</td><td class="n">${esc(c.days)}</td></tr>`).join('')+'</tbody>'
+  $('closed').innerHTML=b.closed.length?`<thead><tr><th>Stock</th>${isM?'<th>Part</th>':''}<th>Bought</th><th class="n">Buy price</th><th>Sold</th><th class="n">Sell price</th><th class="n">P&amp;L %</th><th class="n">P&amp;L (1x)</th><th class="n">Days</th></tr></thead><tbody>`+
+    b.closed.map(c=>`<tr><td><b>${esc(c.symbol)}</b></td>${isM?`<td>${esc(String(c.part||'').charAt(0))}</td>`:''}<td>${dt(c.bought)}</td><td class="n">${px(c.buy_price)}</td><td>${dt(c.sold)}</td><td class="n">${px(c.sell_price)}</td><td class="n ${cls(c.pnl_pct)}">${pct(c.pnl_pct)}</td><td class="n ${cls(c.pnl_rs)}">${srs(c.pnl_rs)}</td><td class="n">${esc(c.days)}</td></tr>`).join('')+'</tbody>'
     :'<tbody><tr><td>No trades closed yet.</td></tr></tbody>';
 }
 function draw(){
