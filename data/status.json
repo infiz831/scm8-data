@@ -1,5 +1,5 @@
 {
- "previous_last_date": "2026-12-02",
+ "previous_last_date": "2026-12-03",
  "adjustments": [],
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
@@ -8,13 +8,9 @@
   "nse_pr_bc": "8 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [
-  "FOODLINK"
- ],
+ "new_symbols": [],
  "note": "",
  "last_date": "2026-12-03",
- "days_added": [
-  "2026-12-03"
- ],
- "updated_at": "2026-12-03T21:16:40+05:30"
+ "days_added": [],
+ "updated_at": "2026-12-03T22:00:08+05:30"
 }
