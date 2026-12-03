@@ -3,140 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NMX / MCM-3 forward test</title>
+<title>NMX / MCM-3 paper trades</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a quant desk's paper-trading ledger, calm and exact
-   IDEA: an atlas plate of four routes on one shared axis
-   PICTURE: four equity curves from Rs 10 lakh, NMX in sky, MCM in pink, leverage dashed
-   COLOUR and TYPE: deep sea ground, sky, white, signal pink; Hanken Grotesk 300 large + 400/600
-   LAYOUT: three strips on one axis - scoreboard + chart, regimes, books and trades */
-:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2e50;--ink:#f4f8fc;--mute:#9fb6cf;--line:#244a72;--sky:#8fd3ff;--pink:#ff5c8a;--up:#7fe0b0;--dn:#ff8aa8}
+/* VOICE: a broker's P&L statement - plain, exact, scannable
+   IDEA: a contract note / holdings statement, one per strategy
+   PICTURE: the holdings table itself, with green/red P&L, under a compact equity chart
+   COLOUR and TYPE: deep sea ground, sky, white, signal pink; Hanken Grotesk
+   LAYOUT: scoreboard of the three strategies, tabs, then summary - chart - open positions - closed trades */
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#10304f;--ink:#f4f8fc;--mute:#9fb6cf;--line:#244a72;--sky:#8fd3ff;--pink:#ff5c8a;--up:#5fe0a2;--dn:#ff7a9a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
-.band+.band{border-top:1px solid var(--line)}
-h1{font-weight:300;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
-h2{font-weight:600;font-size:20px;margin:0 0 14px}
-.sub{color:var(--mute);margin:0;max-width:70ch}
-.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);margin-top:26px;align-items:stretch}
-.kpis{display:grid;gap:10px}
-.kpi{background:var(--bg2);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
-.kpi .nm{font-weight:600;display:flex;align-items:center;gap:8px}
-.kpi .sw{width:22px;height:0;border-top:3px solid;flex:none}
-.kpi .eq{font-size:26px;font-weight:300;text-align:right;white-space:nowrap}
-.kpi .mt{color:var(--mute);font-size:13px}
-.kpi .rt{text-align:right;font-size:13px;white-space:nowrap}
-.pos{color:var(--up)}.neg{color:var(--dn)}
-.fig{position:relative;min-height:360px;background:var(--bg2);border-radius:10px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.empty[hidden]{display:none}
-.empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
-.reg{background:var(--bg2);border-radius:10px;padding:16px 18px}
-.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
-.on{background:#173f36;color:var(--up)}.off{background:#4a1c2c;color:var(--dn)}
-.reg p{margin:8px 0 0;color:var(--mute);font-size:14px}
-.reg b{color:var(--ink);font-weight:600}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3.5vw,48px) max(4vw,14px)}
+h1{font-weight:300;font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2{font-weight:600;font-size:19px;margin:28px 0 10px}
+.sub{color:var(--mute);margin:0}
+.card{background:var(--bg2);border-radius:12px}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{font-weight:600;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:6px 8px;border-bottom:1px solid #16395e;white-space:nowrap}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.tag{font-size:12px;color:var(--mute)}
-.sleeves{color:var(--mute);font-size:13px;margin:10px 0 0}
-.sleeves b{color:var(--ink)}
-details{color:var(--mute);font-size:14px;max-width:80ch}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{font-weight:600;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-size:13px}
+td{padding:8px 10px;border-bottom:1px solid #18406a;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.pos{color:var(--up)}.neg{color:var(--dn)}.mute{color:var(--mute)}
+#overview{margin-top:22px}
+#overview tbody tr{cursor:pointer}
+#overview tbody tr:hover,#overview tbody tr.sel{background:#16395e}
+#overview td:first-child{font-weight:600}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 0}
+.tab{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--sky);color:#0a2540;border-color:var(--sky)}
+.tab:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.stat{padding:14px 16px}
+.stat .l{color:var(--mute);font-size:13px}
+.stat .v{font-size:clamp(20px,2.4vw,26px);font-weight:300;white-space:nowrap}
+.stat .s{font-size:13px;color:var(--mute);white-space:nowrap}
+.fig{position:relative;height:260px;margin-top:10px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin-top:8px}
+.legend i{display:inline-block;width:22px;border-top:3px solid var(--sky);vertical-align:middle;margin-right:6px}
+.legend i.d{border-top-style:dashed}
+.note{color:var(--mute);font-size:13.5px;margin:8px 0 0;max-width:90ch}
+.pill{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.on{background:#173f36;color:var(--up)}.off{background:#4a1c2c;color:var(--dn)}
+details{color:var(--mute);font-size:14px;max-width:85ch;margin-top:34px}
 details summary{cursor:pointer;color:var(--ink);min-height:44px;display:flex;align-items:center}
-.foot{color:var(--mute);font-size:13px}
-@media(max-width:860px){.top,.grid2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}.kpi .eq{font-size:22px}}
+.foot{color:var(--mute);font-size:13px;margin-top:10px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:7px 7px}}
 </style>
 </head>
 <body>
-<section class="band">
-  <h1 id="title">NMX and MCM&#8209;3 paper forward test</h1>
-  <p class="sub" id="sub">Loading the latest forward-test files…</p>
-  <div class="top">
-    <div class="kpis" id="kpis"></div>
-    <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Equity of the four paper lines"></svg><div class="empty" id="empty" hidden></div></div>
+<div class="wrap">
+  <h1>NMX and MCM&#8209;3 paper trades</h1>
+  <p class="sub" id="sub">Loading…</p>
+
+  <div class="card scroll" id="overview"></div>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <div class="stats" id="stats"></div>
+  <div class="card" style="padding:12px 14px 10px;margin-top:10px">
+    <div class="fig"><svg id="chart" role="img" aria-label="Equity of this strategy's 1x and leveraged paper lines"></svg></div>
+    <div class="legend" id="legend"></div>
   </div>
-</section>
-<section class="band">
-  <h2>Market switches</h2>
-  <div class="grid2" id="regimes"></div>
-</section>
-<section class="band">
-  <div class="grid2">
-    <div><h2>NMX top 10 book <span class="tag">at 1x</span></h2><div class="scroll"><table id="bookN"></table></div><h2 style="margin-top:26px">NMX top 5 book <span class="tag">at 1x</span></h2><div class="scroll"><table id="bookN5"></table></div></div>
-    <div><h2>MCM-3 book <span class="tag">at 1x cash</span></h2><div class="scroll"><table id="bookM"></table></div><p class="sleeves" id="sleeves"></p></div>
-  </div>
-</section>
-<section class="band">
-  <h2>Recent paper trades</h2>
-  <div class="scroll"><table id="trades"></table></div>
-</section>
-<section class="band">
-  <details><summary>How this paper test works</summary>
-  <p>Paper only: nothing is ordered. A GitHub Action runs after each evening's NSE data update and applies the original backtest rules to the new close. Each line started with Rs 10 lakh in cash and bought its book at the close of 30 Nov 2026. NMX uses the NMX-15 rules but holds the top 10 (changed from 15 on 30 Nov) or the top 5. Leveraged lines hold the same stocks at 2.28x (NMX top 10 and top 5) or 1.51x (MCM-3) notional.</p>
-  <p>Two things differ from the backtests because the free data has closes only. All trades are booked at the close; NMX-15's backtest sold at the next open, worth about 2.8 points a year in its paper. There is no circuit-lock check either. The engine matched the original backtest code on 711 of 712 test days (Jan 2024 – Nov 2026). The one difference was a month-end look-ahead in the old code.</p>
-  <p>Backtest results came from eod2 data, which leaves out delisted stocks, so they are likely somewhat flattered. This forward test is the honest check.</p></details>
+
+  <h2 id="openH">Open positions</h2>
+  <div class="card scroll"><table id="open"></table></div>
+  <p class="note" id="openNote"></p>
+
+  <h2 id="closedH">Closed trades</h2>
+  <div class="card scroll"><table id="closed"></table></div>
+
+  <details><summary>How to read this</summary>
+  <p>Paper only: nothing is ordered. Each line started with Rs 10 lakh in cash at the 30 Nov 2026 close. A GitHub Action applies the strategy rules to every evening's NSE closing prices.</p>
+  <p>Buy and sell prices are the closing prices on the trade day. Rupee amounts are for the 1x line. The leveraged line holds the same stocks at 2.28x (NMX) or 1.51x (MCM-3) notional, so its rupee P&L is roughly that multiple.</p>
+  <p>MCM-3 runs three sleeves, so a stock can be added to or trimmed when another sleeve buys or sells it. The buy price shown is then the average. The equity figures above are the official result: the engine keeps weights equal every day, so they can differ slightly from the sum of trade P&L.</p>
+  <p>NMX re-ranks every Friday close and holds the top 10 or top 5, while Nifty 50 is above its 50- or 100-day average. MCM-3 trades mid caps ranked 101–250, in three sleeves.</p></details>
   <p class="foot" id="foot"></p>
-</section>
+</div>
 <script>
 {
-const LINES=[['nmx_1x','var(--sky)',''],['nmx_lev','var(--sky)','6 5'],['nmx5_1x','#ffffff',''],['nmx5_lev','#ffffff','6 5'],['mcm_1x','var(--pink)',''],['mcm_lev','var(--pink)','6 5']];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const inr=v=>'Rs '+Math.round(v).toLocaleString('en-IN');
+const $=id=>document.getElementById(id);
+const rs=v=>(v<0?'-':'')+'Rs '+Math.abs(Math.round(v)).toLocaleString('en-IN');
+const srs=v=>(v>0?'+':'')+rs(v);
 const pct=v=>(v>0?'+':'')+Number(v).toFixed(2)+'%';
 const cls=v=>v>0?'pos':v<0?'neg':'';
-const $=id=>document.getElementById(id);
-let HIST=[];
-function csv(t){const r=t.trim().split(/\r?\n/);if(r.length<2)return[];const h=r[0].split(',');return r.slice(1).map(l=>{const c=l.split(',');const o={};h.forEach((k,i)=>o[k]=isNaN(+c[i])||c[i]===''?c[i]:+c[i]);return o})}
+const px=v=>Number(v).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dt=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?esc(s):d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})};
+const NAMES=['NMX top 10','NMX top 5','MCM-3'];
+let D=null,cur=NAMES[0];
+try{const h=location.hash.slice(1);const i=['nmx10','nmx5','mcm3'].indexOf(h);if(i>=0)cur=NAMES[i]}catch(e){}
+
+function csv(t){const r=(t||'').trim().split(/\r?\n/);if(r.length<2)return[];const h=r[0].split(',');return r.slice(1).map(l=>{const c=l.split(',');const o={};h.forEach((k,i)=>o[k]=c[i]===''||isNaN(+c[i])?c[i]:+c[i]);return o})}
+
+function overview(){
+  const P=D.positions.books,L=D.latest;
+  const row=n=>{const b=P[n],cap=L.capital_per_line||1e6;const p1=(b.equity_1x/cap-1)*100,p2=(b.equity_lev/cap-1)*100;
+    const reg=n.startsWith('NMX')?L.nmx.regime_on:L.mcm.regime_on;
+    return `<tr data-n="${esc(n)}" class="${n===cur?'sel':''}"><td>${esc(n)}</td><td class="n">${rs(b.equity_1x)}</td><td class="n ${cls(p1)}">${pct(p1)}</td><td class="n ${cls(b.today_1x)}">${srs(b.today_1x)}</td><td class="n">${rs(b.equity_lev)}</td><td class="n ${cls(p2)}">${pct(p2)}</td><td class="n">${b.open.length}</td><td><span class="pill ${reg?'on':'off'}">${reg?'Invested':'Cash'}</span></td></tr>`};
+  $('overview').innerHTML=`<table><thead><tr><th>Strategy</th><th class="n">1x value</th><th class="n">1x P&amp;L</th><th class="n">Today (1x)</th><th class="n">Leveraged value</th><th class="n">Lev. P&amp;L</th><th class="n">Stocks</th><th>Market switch</th></tr></thead><tbody>${NAMES.filter(n=>P[n]).map(row).join('')}</tbody></table>`;
+  $('overview').querySelectorAll('tbody tr').forEach(tr=>tr.addEventListener('click',()=>pick(tr.dataset.n)));
+}
+function tabs(){
+  $('tabs').innerHTML=NAMES.filter(n=>D.positions.books[n]).map(n=>`<button class="tab" role="tab" aria-selected="${n===cur}" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+  $('tabs').querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.n)));
+}
+function pick(n){cur=n;try{history.replaceState(null,'','#'+['nmx10','nmx5','mcm3'][NAMES.indexOf(n)])}catch(e){}overview();tabs();book()}
+
+function book(){
+  const b=D.positions.books[cur],cap=D.latest.capital_per_line||1e6,lev=b.lev;
+  const cash=b.equity_1x-b.invested-b.open_pnl;
+  $('stats').innerHTML=[
+    ['Value at 1x',rs(b.equity_1x),`<span class="${cls(b.equity_1x-cap)}">${srs(b.equity_1x-cap)}</span> since 30 Nov`],
+    ['Open P&amp;L (1x)',`<span class="${cls(b.open_pnl)}">${srs(b.open_pnl)}</span>`,`on ${rs(b.invested)} invested`],
+    ['Booked P&amp;L (1x)',`<span class="${cls(b.realised_pnl)}">${srs(b.realised_pnl)}</span>`,`${b.closed.length} closed trade${b.closed.length==1?'':'s'}`],
+    [`Value at ${lev}x`,rs(b.equity_lev),`<span class="${cls(b.equity_lev-cap)}">${srs(b.equity_lev-cap)}</span> since 30 Nov`]
+  ].map(([l,v,s])=>`<div class="card stat"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  $('legend').innerHTML=`<span><i></i>${esc(cur)} 1x</span><span><i class="d"></i>${esc(cur)} ${lev}x</span><span class="mute">dotted line = Rs 10 lakh start</span>`;
+  draw();
+  $('openH').textContent=`Open positions (${b.open.length})`;
+  $('open').innerHTML=b.open.length?`<thead><tr><th>Stock</th><th>Bought</th><th class="n">Buy price</th><th class="n">Now</th><th class="n">P&amp;L %</th><th class="n">P&amp;L (1x)</th><th class="n">Invested (1x)</th><th class="n">Days</th></tr></thead><tbody>`+
+    b.open.map(p=>`<tr><td><b>${esc(p.symbol)}</b></td><td>${dt(p.bought)}</td><td class="n">${px(p.buy_price)}</td><td class="n">${px(p.now)}</td><td class="n ${cls(p.pnl_pct)}">${pct(p.pnl_pct)}</td><td class="n ${cls(p.pnl_rs)}">${srs(p.pnl_rs)}</td><td class="n">${rs(p.invested)}</td><td class="n">${esc(p.days)}</td></tr>`).join('')+'</tbody>'
+    :'<tbody><tr><td>No open positions - the strategy is in cash.</td></tr></tbody>';
+  $('openNote').textContent=cash>1000?`Cash not invested (1x): ${rs(cash)}.`:'';
+  $('closedH').textContent=`Closed trades (${b.closed.length})`;
+  $('closed').innerHTML=b.closed.length?`<thead><tr><th>Stock</th><th>Bought</th><th class="n">Buy price</th><th>Sold</th><th class="n">Sell price</th><th class="n">P&amp;L %</th><th class="n">P&amp;L (1x)</th><th class="n">Days</th></tr></thead><tbody>`+
+    b.closed.map(c=>`<tr><td><b>${esc(c.symbol)}</b>${c.action==='TRIM'?' <span class="mute">(part)</span>':''}</td><td>${dt(c.bought)}</td><td class="n">${px(c.buy_price)}</td><td>${dt(c.sold)}</td><td class="n">${px(c.sell_price)}</td><td class="n ${cls(c.pnl_pct)}">${pct(c.pnl_pct)}</td><td class="n ${cls(c.pnl_rs)}">${srs(c.pnl_rs)}</td><td class="n">${esc(c.days)}</td></tr>`).join('')+'</tbody>'
+    :'<tbody><tr><td>No trades closed yet.</td></tr></tbody>';
+}
 function draw(){
-  const s=$('chart'),W=s.clientWidth,H=s.clientHeight;
-  if(HIST.length<2){s.innerHTML='';$('empty').hidden=false;$('empty').textContent=HIST.length?'The first day is booked. The chart appears after the second session.':'The test starts at the 30 Nov 2026 close. The chart fills in from the first session after that.';return}
-  $('empty').hidden=true;
-  const pad={l:W<520?44:64,r:14,t:16,b:30};
-  let lo=Infinity,hi=-Infinity;HIST.forEach(r=>LINES.forEach(([k])=>{lo=Math.min(lo,r[k]);hi=Math.max(hi,r[k])}));
-  lo=Math.min(lo,1e6);hi=Math.max(hi,1e6);const m=(hi-lo)*0.08||1e4;lo-=m;hi+=m;
-  const X=i=>pad.l+i/(HIST.length-1)*(W-pad.l-pad.r),Y=v=>pad.t+(hi-v)/(hi-lo)*(H-pad.t-pad.b);
-  let g='';const n=W<520?3:5;
-  for(let i=0;i<=n;i++){const v=lo+(hi-lo)*i/n,y=Y(v);g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="#244a72"/><text x="${pad.l-8}" y="${y+4}" text-anchor="end" fill="#9fb6cf" font-size="12">${(v/1e5).toFixed(W<520?1:2)}L</text>`}
+  const s=$('chart');if(!D)return;const W=s.clientWidth,H=s.clientHeight;const b=D.positions.books[cur];const [k1,k2]=b.lines;
+  const rows=[{date:'start',[k1]:1e6,[k2]:1e6},...D.history.filter(r=>isFinite(r[k1]))];
+  const pad={l:W<520?50:64,r:12,t:12,b:26};
+  let lo=Infinity,hi=-Infinity;rows.forEach(r=>[k1,k2].forEach(k=>{if(isFinite(r[k])){lo=Math.min(lo,r[k]);hi=Math.max(hi,r[k])}}));
+  const m=Math.max((hi-lo)*0.12,5000);lo-=m;hi+=m;
+  const n=rows.length,X=i=>pad.l+(n>1?i/(n-1):0.5)*(W-pad.l-pad.r),Y=v=>pad.t+(hi-v)/(hi-lo)*(H-pad.t-pad.b);
+  let g='';for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="#244a72"/><text x="${pad.l-8}" y="${y+4}" text-anchor="end" fill="#9fb6cf" font-size="12">${(v/1e5).toFixed(2)}L</text>`}
   g+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(1e6)}" y2="${Y(1e6)}" stroke="#9fb6cf" stroke-dasharray="2 4"/>`;
-  const ticks=W<520?2:4;for(let i=0;i<=ticks;i++){const j=Math.round(i/ticks*(HIST.length-1));g+=`<text x="${X(j)}" y="${H-8}" text-anchor="${i==0?'start':i==ticks?'end':'middle'}" fill="#9fb6cf" font-size="12">${esc(HIST[j].date)}</text>`}
-  LINES.forEach(([k,c,d])=>{g+=`<polyline fill="none" stroke="${c}" stroke-width="2.2" stroke-dasharray="${d}" points="${HIST.map((r,i)=>X(i).toFixed(1)+','+Y(r[k]).toFixed(1)).join(' ')}"/>`});
+  const step=Math.max(1,Math.ceil(n/(W<520?3:6)));rows.forEach((r,i)=>{if(i>0&&(i%step===0||i===n-1))g+=`<text x="${X(i)}" y="${H-6}" text-anchor="${i===n-1?'end':'middle'}" fill="#9fb6cf" font-size="12">${dt(r.date)}</text>`});
+  g+=`<text x="${X(0)}" y="${H-6}" fill="#9fb6cf" font-size="12">Start</text>`;
+  [[k1,''],[k2,'6 5']].forEach(([k,d])=>{g+=`<polyline fill="none" stroke="var(--sky)" stroke-width="2.4" stroke-dasharray="${d}" points="${rows.map((r,i)=>X(i).toFixed(1)+','+Y(r[k]).toFixed(1)).join(' ')}"/>`;const l=rows[n-1];g+=`<circle cx="${X(n-1)}" cy="${Y(l[k])}" r="3.5" fill="var(--sky)"/>`});
   s.innerHTML=g;
 }
-const ro=new ResizeObserver(draw);ro.observe($('fig'));
-function render(L,hist,trades){
-  HIST=hist||[];
-  $('sub').textContent=(L.started?`Paper test since ${L.start}, Rs 10 lakh per line. Latest close: ${L.as_of}.`:`Ready: the test starts at the ${L.start} close. Data so far: ${L.as_of}.`)+(L.note?' '+L.note:'');
-  $('kpis').innerHTML=LINES.map(([k,c,d])=>{const x=L.lines[k];return `<div class="kpi"><div class="nm"><span class="sw" style="border-color:${c};border-top-style:${d?'dashed':'solid'}"></span>${esc(x.label)}</div><div class="eq">${inr(x.equity)}</div><div class="mt">Exposure ${(x.exposure*100).toFixed(0)}% · backtest ${esc(L.backtest[k])}</div><div class="rt"><span class="${cls(x.ret_pct)}">${pct(x.ret_pct)}</span> · DD ${Number(x.dd_pct).toFixed(1)}%</div></div>`}).join('');
-  const N=L.nmx,M=L.mcm;
-  $('regimes').innerHTML=`<div class="reg"><b>NMX (top 10 and top 5)</b> <span class="pill ${N.regime_on?'on':'off'}">${N.regime_on?'Invested':'In cash'}</span><p>Nifty 50 <b>${esc(N.nifty)}</b> vs 50-day <b>${esc(N.sma50)}</b> and 100-day <b>${esc(N.sma100)}</b>. Invested while above either. Next weekly rebalance: <b>${esc(N.next_rebalance)}</b> (Friday close).</p></div><div class="reg"><b>MCM-3</b> <span class="pill ${M.regime_on?'on':'off'}">${M.regime_on?'Invested':'In cash'}</span><p>Equal-weight index of mid caps ranked 101–250 vs its 50/100-day averages. Sleeve A rotates at each month-end${M.month_end_today?' (<b>today was one</b>)':''}; sleeves B and C trade on any day a slot frees up.</p></div>`;
-  const tbl=(rows,eq)=>rows.length?`<tr><th>Stock</th><th class="n">Weight</th><th class="n">Rs at 1x</th><th class="n">Close</th><th class="n">~Shares</th></tr>`+rows.map(r=>`<tr><td>${esc(r.symbol)}</td><td class="n">${(r.weight*100).toFixed(2)}%</td><td class="n">${Math.round(r.rupees).toLocaleString('en-IN')}</td><td class="n">${esc(r.close)}</td><td class="n">${esc(r.shares??'')}</td></tr>`).join(''):'<tr><td>No positions (in cash)</td></tr>';
-  $('bookN').innerHTML=tbl(L.lines.nmx_1x.book);$('bookN5').innerHTML=L.lines.nmx5_1x?tbl(L.lines.nmx5_1x.book):'';$('bookM').innerHTML=tbl(L.lines.mcm_1x.book);
-  const sl=M.sleeves;$('sleeves').innerHTML=`<b>A</b> momentum top 20 (${sl.A_momentum_top20.length}) · <b>B</b> pullback in leaders (${sl.B_pullback_leaders.length}) · <b>C</b> trend-template breakout (${sl.C_trend_template.length}). Each sleeve holds a third of the money, so a stock held by several sleeves weighs more.`;
-  const t=(trades||[]).slice(-40).reverse();
-  $('trades').innerHTML=t.length?`<tr><th>Date</th><th>Strategy</th><th>Action</th><th>Stock</th><th class="n">Weight from</th><th class="n">to</th><th class="n">Close</th></tr>`+t.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.strategy)}</td><td class="${r.action=='BUY'||r.action=='ADD'?'pos':'neg'}">${esc(r.action)}</td><td>${esc(r.symbol)}</td><td class="n">${(r.weight_from*100).toFixed(2)}%</td><td class="n">${(r.weight_to*100).toFixed(2)}%</td><td class="n">${esc(r.close)}</td></tr>`).join(''):'<tr><td>No paper trades yet. The first book is bought at the 30 Nov close.</td></tr>';
-  $('foot').textContent=`Updated ${L.updated_at}. Source: github.com/infiz831/scm8-data (fwd folder). Paper only; not investment advice.`;
-  draw();
+const ro=new ResizeObserver(()=>draw());ro.observe($('chart').parentElement);
+
+function render(latest,history,positions){
+  D={latest,history:history||[],positions};
+  if(!positions||!positions.books){$('sub').textContent='No trade data yet.';return}
+  if(!positions.books[cur])cur=NAMES.find(n=>positions.books[n]);
+  const N=latest.nmx;
+  $('sub').innerHTML=`Paper test since ${dt(latest.start)} 2026 · Rs 10 lakh per line · latest close <b>${dt(latest.as_of)}</b>. Nifty ${esc(N.nifty)} (50-day ${esc(N.sma50)}, 100-day ${esc(N.sma100)}). Next NMX rebalance ${dt(N.next_rebalance)}.`+(latest.note?' '+esc(latest.note):'');
+  overview();tabs();book();
+  $('foot').textContent=`Updated ${latest.updated_at}. Source: github.com/infiz831/scm8-data (fwd folder). Paper only; not investment advice.`;
 }
 async function load(){
   if(window.claude){
-    let done=false;const tm=setTimeout(()=>{if(!done)$('sub').textContent='Could not reach the saved data. Reopen the page to try again.'},10000);
-    try{const db=await claude.use('db');if(!db)throw 0;const d=await db.doc('fwd/latest').get();done=true;clearTimeout(tm);
-      const v=d&&(d.data?d.data():d);if(!v||!v.latest){$('sub').textContent='No data saved yet. The weekly Claude refresh fills this page.';return}
-      render(v.latest,v.history,v.trades);$('foot').textContent+=` Saved here by Claude on ${v.saved_at||'?'}; the GitHub page is updated daily.`}
-    catch(e){done=true;clearTimeout(tm);$('sub').textContent='Could not read the saved data.'}
+    const tm=setTimeout(()=>{if(!D)$('sub').textContent='Could not reach the saved data. Reopen the page to try again.'},10000);
+    try{const db=await claude.use('db');if(!db)throw 0;const d=await db.doc('fwd/latest').get();clearTimeout(tm);
+      const v=d&&(d.data?d.data():d);if(!v||!v.latest){$('sub').textContent='No data saved yet.';return}
+      render(v.latest,v.history,v.positions);$('foot').textContent+=` Saved here by Claude on ${v.saved_at||'?'}; the GitHub page updates every evening.`}
+    catch(e){clearTimeout(tm);$('sub').textContent='Could not read the saved data.'}
     return}
-  try{const L=await (await fetch('latest.json',{cache:'no-store'})).json();
-    const h=await fetch('history.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>'');
-    const t=await fetch('trades.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>'');
-    render(L,csv(h),csv(t))}catch(e){$('sub').textContent='Could not load latest.json.'}
+  try{const [L,h,p]=await Promise.all([fetch('latest.json',{cache:'no-store'}).then(r=>r.json()),
+      fetch('history.csv',{cache:'no-store'}).then(r=>r.ok?r.text():'').catch(()=>''),
+      fetch('positions.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+    render(L,csv(h),p)}catch(e){$('sub').textContent='Could not load the forward-test files.'}
 }
 load();
 }

@@ -194,6 +194,67 @@ def row_weights(row):
     return {s: float(w) for s, w in row.items() if w > 0}
 
 
+# ------------------------------------------------------------------ position ledger (for the dashboard)
+BOOKS = [('NMX top 10', 'nmx_1x', 'nmx_lev', NMX_LEV), ('NMX top 5', 'nmx5_1x', 'nmx5_lev', NMX_LEV),
+         ('MCM-3', 'mcm_1x', 'mcm_lev', MCM_LEV)]
+
+
+def build_ledger(closes, as_of):
+    """Rebuild each book's positions from trades.csv: buy price, current price, realised and open P&L.
+    Rupee amounts are for the 1x line (money put in = weight x that line's equity at the previous close);
+    the leveraged line holds the same stocks at lev x those rupees. Weight changes (MCM-3 ADD/TRIM) adjust shares
+    at that day's close. Daily equity in history.csv is the official result: it also re-balances to equal
+    weights every day, so it can differ slightly from the sum of trade P&L."""
+    tp, hp = os.path.join(FWD, 'trades.csv'), os.path.join(FWD, 'history.csv')
+    tr = pd.read_csv(tp) if os.path.exists(tp) else pd.DataFrame(columns=['date', 'strategy', 'symbol', 'action',
+                                                                          'weight_from', 'weight_to', 'close'])
+    hist = pd.read_csv(hp) if os.path.exists(hp) else pd.DataFrame()
+    out = {}
+    for name, k1, k2, lev in BOOKS:
+        prev_eq = {}
+        if len(hist) and k1 in hist:
+            eq = list(hist[k1]); dates = list(hist['date'])
+            for i, d in enumerate(dates):
+                prev_eq[d] = eq[i - 1] if i > 0 else CAPITAL
+        pos, closed = {}, []
+        for r in tr[tr['strategy'] == name].itertuples():
+            px, eqp = float(r.close), prev_eq.get(r.date, CAPITAL)
+            dw = float(r.weight_to) - float(r.weight_from)
+            if r.action in ('BUY', 'ADD'):
+                amt = dw * eqp
+                p = pos.setdefault(r.symbol, dict(entry_date=r.date, shares=0.0, cost=0.0))
+                p['shares'] += amt / px; p['cost'] += amt
+            elif r.symbol in pos:
+                p = pos[r.symbol]
+                f = 1.0 if r.action == 'SELL' or float(r.weight_from) <= 0 else min(1.0, -dw / float(r.weight_from))
+                sh, cost = p['shares'] * f, p['cost'] * f
+                buy = cost / sh if sh else np.nan
+                closed.append(dict(symbol=r.symbol, action=r.action, bought=p['entry_date'], buy_price=round(buy, 2),
+                                   sold=r.date, sell_price=round(px, 2), pnl_pct=round((px / buy - 1) * 100, 2),
+                                   pnl_rs=round(sh * px - cost), days=int(np.busday_count(p['entry_date'], r.date))))
+                p['shares'] -= sh; p['cost'] -= cost
+                if r.action == 'SELL' or p['shares'] <= 1e-9:
+                    del pos[r.symbol]
+        opn = []
+        for s, p in pos.items():
+            now = float(closes.get(s.lower(), np.nan))
+            buy = p['cost'] / p['shares']
+            val = p['shares'] * now if np.isfinite(now) else p['cost']
+            opn.append(dict(symbol=s, bought=p['entry_date'], buy_price=round(buy, 2), now=round(now, 2),
+                            pnl_pct=round((now / buy - 1) * 100, 2), invested=round(p['cost']), value=round(val),
+                            pnl_rs=round(val - p['cost']), days=int(np.busday_count(p['entry_date'], as_of))))
+        opn.sort(key=lambda x: -x['pnl_pct'])
+        e1 = float(hist[k1].iloc[-1]) if len(hist) and k1 in hist else CAPITAL
+        e2 = float(hist[k2].iloc[-1]) if len(hist) and k2 in hist else CAPITAL
+        d1 = float(hist[k1].iloc[-1] - hist[k1].iloc[-2]) if len(hist) > 1 else e1 - CAPITAL
+        d2 = float(hist[k2].iloc[-1] - hist[k2].iloc[-2]) if len(hist) > 1 else e2 - CAPITAL
+        out[name] = dict(lines=[k1, k2], lev=lev, equity_1x=round(e1), equity_lev=round(e2), today_1x=round(d1),
+                         today_lev=round(d2), invested=round(sum(p['invested'] for p in opn)),
+                         open_pnl=round(sum(p['pnl_rs'] for p in opn)),
+                         realised_pnl=round(sum(c['pnl_rs'] for c in closed)), open=opn, closed=closed[::-1])
+    return out
+
+
 # ------------------------------------------------------------------ main
 def main():
     os.makedirs(FWD, exist_ok=True)
@@ -303,6 +364,8 @@ def main():
                       mcm_lev='50% target at 1.51x futures (34.6% at 1x futures)'),
         note=note, updated_at=dt.datetime.now(IST).isoformat(timespec='seconds'))
     json.dump(latest, open(os.path.join(FWD, 'latest.json'), 'w'), indent=1)
+    json.dump(dict(as_of=str(t.date()), books=build_ledger(closes, str(t.date()))),
+              open(os.path.join(FWD, 'positions.json'), 'w'), indent=1)
     print(f"processed {len(new_days)} day(s) to {st['last_date']}; P&L days {len(hist_rows)}; trades {len(trade_rows)}")
     print({k: round(v) for k, v in st['equity'].items()}, note)
 

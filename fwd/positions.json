@@ -1,0 +1,508 @@
+{
+ "as_of": "2026-12-03",
+ "books": {
+  "NMX top 10": {
+   "lines": [
+    "nmx_1x",
+    "nmx_lev"
+   ],
+   "lev": 2.28,
+   "equity_1x": 1005630,
+   "equity_lev": 1011823,
+   "today_1x": 3024,
+   "today_lev": 6581,
+   "invested": 1000000,
+   "open_pnl": 5738,
+   "realised_pnl": 0,
+   "open": [
+    {
+     "symbol": "KALYANKJIL",
+     "bought": "2026-11-30",
+     "buy_price": 660.65,
+     "now": 690.0,
+     "pnl_pct": 4.44,
+     "invested": 100000,
+     "value": 104443,
+     "pnl_rs": 4443,
+     "days": 3
+    },
+    {
+     "symbol": "DIVISLAB",
+     "bought": "2026-11-30",
+     "buy_price": 12158.5,
+     "now": 12681.0,
+     "pnl_pct": 4.3,
+     "invested": 100000,
+     "value": 104297,
+     "pnl_rs": 4297,
+     "days": 3
+    },
+    {
+     "symbol": "WELCORP",
+     "bought": "2026-11-30",
+     "buy_price": 2319.8,
+     "now": 2385.9,
+     "pnl_pct": 2.85,
+     "invested": 100000,
+     "value": 102849,
+     "pnl_rs": 2849,
+     "days": 3
+    },
+    {
+     "symbol": "CUPID",
+     "bought": "2026-11-30",
+     "buy_price": 419.95,
+     "now": 429.15,
+     "pnl_pct": 2.19,
+     "invested": 100000,
+     "value": 102191,
+     "pnl_rs": 2191,
+     "days": 3
+    },
+    {
+     "symbol": "KOTAKBANK",
+     "bought": "2026-11-30",
+     "buy_price": 511.55,
+     "now": 517.35,
+     "pnl_pct": 1.13,
+     "invested": 100000,
+     "value": 101134,
+     "pnl_rs": 1134,
+     "days": 3
+    },
+    {
+     "symbol": "MCX",
+     "bought": "2026-11-30",
+     "buy_price": 4100.7,
+     "now": 4070.0,
+     "pnl_pct": -0.75,
+     "invested": 100000,
+     "value": 99251,
+     "pnl_rs": -749,
+     "days": 3
+    },
+    {
+     "symbol": "LAURUSLABS",
+     "bought": "2026-11-30",
+     "buy_price": 2573.7,
+     "now": 2553.0,
+     "pnl_pct": -0.8,
+     "invested": 100000,
+     "value": 99196,
+     "pnl_rs": -804,
+     "days": 3
+    },
+    {
+     "symbol": "ATHERENERG",
+     "bought": "2026-11-30",
+     "buy_price": 2002.8,
+     "now": 1978.0,
+     "pnl_pct": -1.24,
+     "invested": 100000,
+     "value": 98762,
+     "pnl_rs": -1238,
+     "days": 3
+    },
+    {
+     "symbol": "ETERNAL",
+     "bought": "2026-11-30",
+     "buy_price": 381.8,
+     "now": 375.95,
+     "pnl_pct": -1.53,
+     "invested": 100000,
+     "value": 98468,
+     "pnl_rs": -1532,
+     "days": 3
+    },
+    {
+     "symbol": "TVSMOTOR",
+     "bought": "2026-11-30",
+     "buy_price": 4613.9,
+     "now": 4390.0,
+     "pnl_pct": -4.85,
+     "invested": 100000,
+     "value": 95147,
+     "pnl_rs": -4853,
+     "days": 3
+    }
+   ],
+   "closed": []
+  },
+  "NMX top 5": {
+   "lines": [
+    "nmx5_1x",
+    "nmx5_lev"
+   ],
+   "lev": 2.28,
+   "equity_1x": 1014237,
+   "equity_lev": 1031573,
+   "today_1x": 6156,
+   "today_lev": 13835,
+   "invested": 1000000,
+   "open_pnl": 14589,
+   "realised_pnl": 0,
+   "open": [
+    {
+     "symbol": "DIVISLAB",
+     "bought": "2026-11-30",
+     "buy_price": 12158.5,
+     "now": 12681.0,
+     "pnl_pct": 4.3,
+     "invested": 200000,
+     "value": 208595,
+     "pnl_rs": 8595,
+     "days": 3
+    },
+    {
+     "symbol": "WELCORP",
+     "bought": "2026-11-30",
+     "buy_price": 2319.8,
+     "now": 2385.9,
+     "pnl_pct": 2.85,
+     "invested": 200000,
+     "value": 205699,
+     "pnl_rs": 5699,
+     "days": 3
+    },
+    {
+     "symbol": "CUPID",
+     "bought": "2026-11-30",
+     "buy_price": 419.95,
+     "now": 429.15,
+     "pnl_pct": 2.19,
+     "invested": 200000,
+     "value": 204381,
+     "pnl_rs": 4381,
+     "days": 3
+    },
+    {
+     "symbol": "LAURUSLABS",
+     "bought": "2026-11-30",
+     "buy_price": 2573.7,
+     "now": 2553.0,
+     "pnl_pct": -0.8,
+     "invested": 200000,
+     "value": 198391,
+     "pnl_rs": -1609,
+     "days": 3
+    },
+    {
+     "symbol": "ATHERENERG",
+     "bought": "2026-11-30",
+     "buy_price": 2002.8,
+     "now": 1978.0,
+     "pnl_pct": -1.24,
+     "invested": 200000,
+     "value": 197523,
+     "pnl_rs": -2477,
+     "days": 3
+    }
+   ],
+   "closed": []
+  },
+  "MCM-3": {
+   "lines": [
+    "mcm_1x",
+    "mcm_lev"
+   ],
+   "lev": 1.51,
+   "equity_1x": 1024306,
+   "equity_lev": 1038675,
+   "today_1x": 3192,
+   "today_lev": 4818,
+   "invested": 1000341,
+   "open_pnl": 28295,
+   "realised_pnl": -1009,
+   "open": [
+    {
+     "symbol": "RATNAVEER",
+     "bought": "2026-11-30",
+     "buy_price": 388.1,
+     "now": 453.4,
+     "pnl_pct": 16.83,
+     "invested": 61100,
+     "value": 71380,
+     "pnl_rs": 10280,
+     "days": 3
+    },
+    {
+     "symbol": "MOREPENLAB",
+     "bought": "2026-11-30",
+     "buy_price": 81.47,
+     "now": 93.83,
+     "pnl_pct": 15.17,
+     "invested": 22200,
+     "value": 25568,
+     "pnl_rs": 3368,
+     "days": 3
+    },
+    {
+     "symbol": "SKYGOLD",
+     "bought": "2026-11-30",
+     "buy_price": 872.4,
+     "now": 930.25,
+     "pnl_pct": 6.63,
+     "invested": 38900,
+     "value": 41480,
+     "pnl_rs": 2580,
+     "days": 3
+    },
+    {
+     "symbol": "GLENMARK",
+     "bought": "2026-11-30",
+     "buy_price": 2779.0,
+     "now": 2932.0,
+     "pnl_pct": 5.51,
+     "invested": 22200,
+     "value": 23422,
+     "pnl_rs": 1222,
+     "days": 3
+    },
+    {
+     "symbol": "SONACOMS",
+     "bought": "2026-11-30",
+     "buy_price": 918.9,
+     "now": 969.0,
+     "pnl_pct": 5.45,
+     "invested": 61100,
+     "value": 64431,
+     "pnl_rs": 3331,
+     "days": 3
+    },
+    {
+     "symbol": "SANSERA",
+     "bought": "2026-11-30",
+     "buy_price": 4871.1,
+     "now": 5078.3,
+     "pnl_pct": 4.25,
+     "invested": 61100,
+     "value": 63699,
+     "pnl_rs": 2599,
+     "days": 3
+    },
+    {
+     "symbol": "STLTECH",
+     "bought": "2026-11-30",
+     "buy_price": 643.0,
+     "now": 669.6,
+     "pnl_pct": 4.14,
+     "invested": 38900,
+     "value": 40509,
+     "pnl_rs": 1609,
+     "days": 3
+    },
+    {
+     "symbol": "AEROFLEX",
+     "bought": "2026-11-30",
+     "buy_price": 489.65,
+     "now": 509.0,
+     "pnl_pct": 3.95,
+     "invested": 22200,
+     "value": 23077,
+     "pnl_rs": 877,
+     "days": 3
+    },
+    {
+     "symbol": "NAVINFLUOR",
+     "bought": "2026-11-30",
+     "buy_price": 10390.5,
+     "now": 10785.0,
+     "pnl_pct": 3.8,
+     "invested": 61100,
+     "value": 63420,
+     "pnl_rs": 2320,
+     "days": 3
+    },
+    {
+     "symbol": "ACUTAAS",
+     "bought": "2026-11-30",
+     "buy_price": 4085.0,
+     "now": 4190.0,
+     "pnl_pct": 2.57,
+     "invested": 38900,
+     "value": 39900,
+     "pnl_rs": 1000,
+     "days": 3
+    },
+    {
+     "symbol": "PARAS",
+     "bought": "2026-11-30",
+     "buy_price": 1399.9,
+     "now": 1431.9,
+     "pnl_pct": 2.29,
+     "invested": 38900,
+     "value": 39789,
+     "pnl_rs": 889,
+     "days": 3
+    },
+    {
+     "symbol": "AUROPHARMA",
+     "bought": "2026-11-30",
+     "buy_price": 1858.0,
+     "now": 1878.4,
+     "pnl_pct": 1.1,
+     "invested": 61100,
+     "value": 61771,
+     "pnl_rs": 671,
+     "days": 3
+    },
+    {
+     "symbol": "INDHOTEL",
+     "bought": "2026-11-30",
+     "buy_price": 894.3,
+     "now": 901.9,
+     "pnl_pct": 0.85,
+     "invested": 61100,
+     "value": 61619,
+     "pnl_rs": 519,
+     "days": 3
+    },
+    {
+     "symbol": "NYKAA",
+     "bought": "2026-11-30",
+     "buy_price": 361.95,
+     "now": 365.0,
+     "pnl_pct": 0.84,
+     "invested": 22200,
+     "value": 22387,
+     "pnl_rs": 187,
+     "days": 3
+    },
+    {
+     "symbol": "BOSCHLTD",
+     "bought": "2026-11-30",
+     "buy_price": 53100.0,
+     "now": 53415.0,
+     "pnl_pct": 0.59,
+     "invested": 38900,
+     "value": 39131,
+     "pnl_rs": 231,
+     "days": 3
+    },
+    {
+     "symbol": "CPPLUS",
+     "bought": "2026-11-30",
+     "buy_price": 4312.0,
+     "now": 4329.9,
+     "pnl_pct": 0.42,
+     "invested": 61100,
+     "value": 61354,
+     "pnl_rs": 254,
+     "days": 3
+    },
+    {
+     "symbol": "GLAND",
+     "bought": "2026-11-30",
+     "buy_price": 3459.33,
+     "now": 3471.8,
+     "pnl_pct": 0.36,
+     "invested": 61441,
+     "value": 61663,
+     "pnl_rs": 222,
+     "days": 3
+    },
+    {
+     "symbol": "TFCILTD",
+     "bought": "2026-11-30",
+     "buy_price": 174.52,
+     "now": 174.56,
+     "pnl_pct": 0.02,
+     "invested": 61100,
+     "value": 61114,
+     "pnl_rs": 14,
+     "days": 3
+    },
+    {
+     "symbol": "SHILPAMED",
+     "bought": "2026-11-30",
+     "buy_price": 890.85,
+     "now": 888.65,
+     "pnl_pct": -0.25,
+     "invested": 16700,
+     "value": 16659,
+     "pnl_rs": -41,
+     "days": 3
+    },
+    {
+     "symbol": "PAISALO",
+     "bought": "2026-11-30",
+     "buy_price": 73.4,
+     "now": 72.95,
+     "pnl_pct": -0.61,
+     "invested": 38900,
+     "value": 38662,
+     "pnl_rs": -238,
+     "days": 3
+    },
+    {
+     "symbol": "MAHABANK",
+     "bought": "2026-11-30",
+     "buy_price": 98.9,
+     "now": 97.67,
+     "pnl_pct": -1.24,
+     "invested": 38900,
+     "value": 38416,
+     "pnl_rs": -484,
+     "days": 3
+    },
+    {
+     "symbol": "TORNTPHARM",
+     "bought": "2026-11-30",
+     "buy_price": 5176.6,
+     "now": 5067.0,
+     "pnl_pct": -2.12,
+     "invested": 16700,
+     "value": 16346,
+     "pnl_rs": -354,
+     "days": 3
+    },
+    {
+     "symbol": "PNB",
+     "bought": "2026-11-30",
+     "buy_price": 149.5,
+     "now": 145.7,
+     "pnl_pct": -2.54,
+     "invested": 16700,
+     "value": 16276,
+     "pnl_rs": -424,
+     "days": 3
+    },
+    {
+     "symbol": "PHOENIXLTD",
+     "bought": "2026-11-30",
+     "buy_price": 2331.6,
+     "now": 2240.0,
+     "pnl_pct": -3.93,
+     "invested": 16700,
+     "value": 16044,
+     "pnl_rs": -656,
+     "days": 3
+    },
+    {
+     "symbol": "FEDERALBNK",
+     "bought": "2026-11-30",
+     "buy_price": 377.6,
+     "now": 349.0,
+     "pnl_pct": -7.57,
+     "invested": 22200,
+     "value": 20519,
+     "pnl_rs": -1681,
+     "days": 3
+    }
+   ],
+   "closed": [
+    {
+     "symbol": "RADICO",
+     "action": "SELL",
+     "bought": "2026-11-30",
+     "buy_price": 4808.6,
+     "sold": "2026-12-02",
+     "sell_price": 4590.0,
+     "pnl_pct": -4.55,
+     "pnl_rs": -1009,
+     "days": 2
+    }
+   ]
+  }
+ }
+}
