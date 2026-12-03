@@ -1,39 +1,39 @@
 {
  "start": "2026-11-30",
- "last_date": "2026-12-02",
+ "last_date": "2026-12-03",
  "heldB": {
-  "stltech": 15,
-  "ratnaveer": 15,
-  "skygold": 15,
-  "boschltd": 15,
-  "aeroflex": 15,
-  "morepenlab": 14,
-  "indhotel": 14,
-  "auropharma": 13,
-  "tfciltd": 12,
-  "cpplus": 12,
-  "sonacoms": 12,
-  "sansera": 10,
-  "paisalo": 9,
-  "navinfluor": 5,
-  "gland": 0
+  "stltech": 16,
+  "ratnaveer": 16,
+  "skygold": 16,
+  "boschltd": 16,
+  "aeroflex": 16,
+  "morepenlab": 15,
+  "indhotel": 15,
+  "auropharma": 14,
+  "tfciltd": 13,
+  "cpplus": 13,
+  "sonacoms": 13,
+  "sansera": 11,
+  "paisalo": 10,
+  "navinfluor": 6,
+  "gland": 1
  },
  "heldC": {
-  "tfciltd": 15,
-  "sansera": 15,
-  "sonacoms": 15,
-  "gland": 15,
-  "auropharma": 15,
-  "indhotel": 15,
-  "nykaa": 15,
-  "navinfluor": 15,
-  "federalbnk": 14,
-  "acutaas": 12,
-  "mahabank": 8,
-  "ratnaveer": 6,
-  "cpplus": 4,
-  "glenmark": 3,
-  "paras": 2
+  "tfciltd": 16,
+  "sansera": 16,
+  "sonacoms": 16,
+  "gland": 16,
+  "auropharma": 16,
+  "indhotel": 16,
+  "nykaa": 16,
+  "navinfluor": 16,
+  "federalbnk": 15,
+  "acutaas": 13,
+  "mahabank": 9,
+  "ratnaveer": 7,
+  "cpplus": 5,
+  "glenmark": 4,
+  "paras": 3
  },
  "W": {
   "nmx_1x": {
@@ -130,19 +130,19 @@
   }
  },
  "equity": {
-  "nmx_1x": 1002605.8380050026,
-  "nmx_lev": 1005242.5785256424,
-  "nmx5_1x": 1008080.838923212,
-  "nmx5_lev": 1017737.8047179884,
-  "mcm_1x": 1021113.6884420938,
-  "mcm_lev": 1033856.8643986122
+  "nmx_1x": 1005629.7252034242,
+  "nmx_lev": 1011823.2833861093,
+  "nmx5_1x": 1014237.2843905465,
+  "nmx5_lev": 1031572.9506597744,
+  "mcm_1x": 1024305.6330554909,
+  "mcm_lev": 1038675.188621395
  },
  "peak": {
-  "nmx_1x": 1002605.8380050026,
-  "nmx_lev": 1005242.5785256424,
-  "nmx5_1x": 1008080.838923212,
-  "nmx5_lev": 1017737.8047179884,
-  "mcm_1x": 1021113.6884420938,
-  "mcm_lev": 1033856.8643986122
+  "nmx_1x": 1005629.7252034242,
+  "nmx_lev": 1011823.2833861093,
+  "nmx5_1x": 1014237.2843905465,
+  "nmx5_lev": 1031572.9506597744,
+  "mcm_1x": 1024305.6330554909,
+  "mcm_lev": 1038675.188621395
  }
 }
