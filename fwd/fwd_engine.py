@@ -34,12 +34,21 @@ NMX_N, NMX5_N = 10, 5
 # line -> (book, leverage, futures-style?)
 LINE_CFG = {'nmx_1x': ('NMX top 10', 1.0, True), 'nmx_lev': ('NMX top 10', NMX_LEV, True),
             'nmx5_1x': ('NMX top 5', 1.0, True), 'nmx5_lev': ('NMX top 5', NMX_LEV, True),
-            'mcm_1x': ('MCM-3', 1.0, False), 'mcm_lev': ('MCM-3', MCM_LEV, True)}
+            'mcm_1x': ('MCM-3', 1.0, False), 'mcm_lev': ('MCM-3', MCM_LEV, True),
+            'mcmx3_1x': ('MCM-3 x3', 1.0, False)}
+# MCM-3 x3 (added 4 Dec 2026, user choice after the 4 Dec MCM-3 test): 1 stock per part, the three parts must hold
+# DIFFERENT stocks (a part skips names another part holds and takes its next-ranked one), -10% stop on the close
+# vs the buy price -> sold at the next day's close; that part may not re-buy the stock until the next month-end.
+X3_START = pd.Timestamp('2026-12-07')
+X3_STOP = 0.10
+LINE_SLOTS = {'mcmx3_1x': {'A': 3, 'B': 3, 'C': 3}}   # each part = value / 3
 LINES = list(LINE_CFG)
 LABEL = {'nmx_1x': 'NMX top 10, 1x', 'nmx_lev': f'NMX top 10, {NMX_LEV}x', 'nmx5_1x': 'NMX top 5, 1x',
-         'nmx5_lev': f'NMX top 5, {NMX_LEV}x', 'mcm_1x': 'MCM-3 1x cash', 'mcm_lev': f'MCM-3 {MCM_LEV}x futures'}
+         'nmx5_lev': f'NMX top 5, {NMX_LEV}x', 'mcm_1x': 'MCM-3 1x cash', 'mcm_lev': f'MCM-3 {MCM_LEV}x futures',
+         'mcmx3_1x': 'MCM-3 x3 (3 stocks, 10% stop)'}
 BOOKS = [('NMX top 10', 'nmx_1x', 'nmx_lev', NMX_LEV), ('NMX top 5', 'nmx5_1x', 'nmx5_lev', NMX_LEV),
-         ('MCM-3', 'mcm_1x', 'mcm_lev', MCM_LEV)]
+         ('MCM-3', 'mcm_1x', 'mcm_lev', MCM_LEV), ('MCM-3 x3', 'mcmx3_1x', None, 1.0)]
+BOOK_START = {'MCM-3 x3': X3_START}
 PART = {'N': 'NMX', 'A': 'A momentum', 'B': 'B dip in leader', 'C': 'C breakout'}
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
@@ -184,7 +193,7 @@ COST_MCM_FUT = 0.0003 + 0.00005 + 0.0010                 # validate_seg futures 
 def side_cost(line, t):
     if line.startswith('nmx'):
         return cost_nmx(t)
-    return COST_MCM_CASH if line == 'mcm_1x' else COST_MCM_FUT
+    return COST_MCM_CASH if line in ('mcm_1x', 'mcmx3_1x') else COST_MCM_FUT
 
 
 def row_set(row):
@@ -230,13 +239,13 @@ def step_account(line, a, t, closes, targets, ranks, first_day, trade_log, close
             closed_log.append(dict(strategy=book, part=PART[l['part']], symbol=l['s'].upper(), bought=l['date'],
                                    buy_price=round(l['buy_px'], 2), sold=str(t.date()), sell_price=round(px, 2),
                                    shares=round(l['sh'], 3), pnl_rs=round(pnl), pnl_pct=round(pnl / (l['sh'] * l['buy_px']) * 100, 2),
-                                   days=int(np.busday_count(l['date'], str(t.date())))))
+                                   days=int(np.busday_count(l['date'], str(t.date()))), why='rule'))
             trade_log.append(dict(date=str(t.date()), strategy=book, part=PART[l['part']], symbol=l['s'].upper(),
                                   action='SELL', shares=round(l['sh'], 3), price=round(px, 2), value=round(gross)))
         del a['lots'][key]
     # 3) buys: new names in each part, in rank order, slot = value x lev / slots, capped by what is free
     eq, notional = value(a, fut)
-    slots = {'N': None, 'A': 60, 'B': 45, 'C': 45}
+    slots = LINE_SLOTS.get(line, {'N': None, 'A': 60, 'B': 45, 'C': 45})
     for part, syms in targets.items():
         n = slots[part] or max(len(syms), 1)
         if part == 'N':
@@ -265,6 +274,57 @@ def step_account(line, a, t, closes, targets, ranks, first_day, trade_log, close
     return eq
 
 
+# ------------------------------------------------------------------ MCM-3 x3: 1 different stock per part + stop
+def x3_step(x, t, S, closes, stopped):
+    if S['me'].loc[t]:
+        x['block'] = {'A': [], 'B': [], 'C': []}
+        other = set(x['heldB']) | set(x['heldC'])
+        b = S['blend'].loc[t].where(S['U'].loc[t]).dropna().sort_values(ascending=False)
+        x['listA'] = [s for s in b.index if s not in other][:1]
+    for part, s in stopped:
+        x['block'][part].append(s)
+        if part in ('B', 'C') and s in x['held' + part]:
+            x['held' + part].remove(s)
+    for part, E, X, RK in (('B', S['EB'], S['XB'], S['blend']), ('C', S['EC'], S['XC'], S['RKC'])):
+        held = x['held' + part]
+        xr = X.loc[t]
+        held[:] = [s for s in held if not bool(xr.get(s, False)) and np.isfinite(closes.get(s, np.nan))]
+        if not held:
+            taken = set(x['listA']) | set(x['heldB']) | set(x['heldC'])
+            e = E.loc[t]
+            cand = [s for s in e.index[e.values] if s not in x['block'][part] and s not in taken]
+            rk = RK.loc[t]
+            cand.sort(key=lambda s: -np.nan_to_num(rk.get(s, np.nan), nan=-1e18))
+            held.extend(cand[:1])
+    on = bool(S['reg2'].loc[t])
+    return {'A': [s for s in x['listA'] if s not in x['block']['A']] if on else [],
+            'B': list(x['heldB']), 'C': list(x['heldC'])}
+
+
+def stop_sells(line, a, t, closes, trade_log, closed_log):
+    book = LINE_CFG[line][0]; c = side_cost(line, t); out = []
+    for key in a.get('pend', []):
+        if key not in a['lots']:
+            continue
+        l = a['lots'].pop(key)
+        px = closes.get(l['s'], l['px']); gross = l['sh'] * px; fee = gross * c
+        a['cash'] += gross - fee
+        pnl = l['sh'] * (px - l['buy_px']) - fee - l['fee']
+        closed_log.append(dict(strategy=book, part=PART[l['part']], symbol=l['s'].upper(), bought=l['date'],
+                               buy_price=round(l['buy_px'], 2), sold=str(t.date()), sell_price=round(px, 2),
+                               shares=round(l['sh'], 3), pnl_rs=round(pnl), pnl_pct=round(pnl / (l['sh'] * l['buy_px']) * 100, 2),
+                               days=int(np.busday_count(l['date'], str(t.date()))), why='stop'))
+        trade_log.append(dict(date=str(t.date()), strategy=book, part=PART[l['part']], symbol=l['s'].upper(),
+                              action='SELL (stop)', shares=round(l['sh'], 3), price=round(px, 2), value=round(gross)))
+        out.append((l['part'], l['s']))
+    a['pend'] = []
+    return out
+
+
+def mark_stops(a, t):
+    a['pend'] = [k for k, l in a['lots'].items() if l['date'] < str(t.date()) and l['px'] <= (1 - X3_STOP) * l['buy_px']]
+
+
 # ------------------------------------------------------------------ ledger for the dashboard
 def build_positions(st, hist, closed, as_of):
     out = {}
@@ -278,17 +338,20 @@ def build_positions(st, hist, closed, as_of):
         opn = []
         for s, g in agg.items():
             buy = g['cost'] / g['sh']; val = g['sh'] * g['now']
-            opn.append(dict(symbol=s.upper(), parts=''.join(sorted(g['parts'])) if name == 'MCM-3' else '',
+            opn.append(dict(symbol=s.upper(), parts=''.join(sorted(g['parts'])) if name.startswith('MCM') else '',
                             bought=g['date'], buy_price=round(buy, 2), now=round(g['now'], 2), shares=round(g['sh'], 2),
                             pnl_pct=round((g['now'] / buy - 1) * 100, 2), invested=round(g['cost']), value=round(val),
                             pnl_rs=round(val - g['cost']), days=int(np.busday_count(g['date'], as_of))))
         opn.sort(key=lambda x: -x['pnl_pct'])
         cl = [c for c in closed if c['strategy'] == name][::-1]
-        e1 = st['equity'][k1]; e2 = st['equity'][k2]
-        h1 = [r[k1] for r in hist]; h2 = [r[k2] for r in hist]
-        out[name] = dict(lines=[k1, k2], lev=lev, equity_1x=round(e1), equity_lev=round(e2),
+        ok = lambda v: v is not None and np.isfinite(v)
+        e1 = st['equity'][k1]; e2 = st['equity'][k2] if k2 else None
+        h1 = [r[k1] for r in hist if ok(r.get(k1))]; h2 = [r[k2] for r in hist if k2 and ok(r.get(k2))]
+        out[name] = dict(lines=[k1, k2] if k2 else [k1], lev=lev, equity_1x=round(e1),
+                         equity_lev=round(e2) if k2 else None, start=str(BOOK_START.get(name, START).date()),
                          today_1x=round(h1[-1] - (h1[-2] if len(h1) > 1 else CAPITAL)) if h1 else 0,
-                         today_lev=round(h2[-1] - (h2[-2] if len(h2) > 1 else CAPITAL)) if h2 else 0,
+                         today_lev=(round(h2[-1] - (h2[-2] if len(h2) > 1 else CAPITAL)) if h2 else 0) if k2 else None,
+                         stops=sum(1 for c in cl if c.get('why') == 'stop'),
                          invested=round(sum(p['invested'] for p in opn)), open_pnl=round(sum(p['pnl_rs'] for p in opn)),
                          realised_pnl=round(sum(c['pnl_rs'] for c in cl)),
                          cash=round(e1 - sum(p['value'] for p in opn)) if not fut else None,
@@ -317,6 +380,14 @@ def main():
                   acct={k: new_acct() for k in LINES}, equity={k: CAPITAL for k in LINES})
     last = pd.Timestamp(st['last_date']) if st['last_date'] else None
     new_days = [t for t in idx if last is None or t > last]
+    if 'x3' not in st:   # new MCM-3 x3 part-state: warm up over all days already processed (no account before X3_START)
+        st['x3'] = dict(listA=[], heldB=[], heldC=[], block={'A': [], 'B': [], 'C': []})
+        for t in idx:
+            if last is None or t > last:
+                break
+            x3_step(st['x3'], t, S, C.loc[t], [])
+    for k in LINES:
+        st['acct'].setdefault(k, new_acct()); st['equity'].setdefault(k, CAPITAL)
 
     hp, tp, cp = (os.path.join(FWD, f) for f in ('history.csv', 'trades.csv', 'closed.csv'))
     hist_rows, trade_rows, closed_rows = [], [], []
@@ -325,6 +396,10 @@ def main():
         st['heldB'] = slot_step(st['heldB'], S['EB'].loc[t], S['XB'].loc[t], S['RKB'].loc[t], closes)
         st['heldC'] = slot_step(st['heldC'], S['EC'].loc[t], S['XC'].loc[t], S['RKC'].loc[t], closes)
         st['last_date'] = str(t.date())
+        closed_d = {k: float(v) for k, v in closes.items() if np.isfinite(v)}
+        x3_live = t >= X3_START
+        stopped = stop_sells('mcmx3_1x', st['acct']['mcmx3_1x'], t, closed_d, trade_rows, closed_rows) if x3_live else []
+        tg_x3 = x3_step(st['x3'], t, S, closes, stopped)
         if t < START:
             continue
         rk_nmx = (-S['blend'].loc[t]).rank().mul(-1).to_dict()       # higher momentum first
@@ -332,26 +407,34 @@ def main():
         tg = {'nmx_1x': {'N': row_set(S['W1'].loc[t])}, 'nmx5_1x': {'N': row_set(S['W5'].loc[t])},
               'mcm_1x': {'A': row_set(S['WA'].loc[t]), 'B': list(st['heldB']), 'C': list(st['heldC'])}}
         tg['nmx_lev'], tg['nmx5_lev'], tg['mcm_lev'] = tg['nmx_1x'], tg['nmx5_1x'], tg['mcm_1x']
+        tg['mcmx3_1x'] = tg_x3
         ranks = {'N': rkA, 'A': rkA, 'B': S['RKB'].loc[t].to_dict(), 'C': S['RKC'].loc[t].to_dict()}
-        closed_d = {k: float(v) for k, v in closes.items() if np.isfinite(v)}
         row = {'date': str(t.date())}
         for k in LINES:
-            st['equity'][k] = step_account(k, st['acct'][k], t, closed_d, tg[k], ranks, t == START,
-                                           trade_rows, closed_rows, record=k in ('nmx_1x', 'nmx5_1x', 'mcm_1x'))
+            if k == 'mcmx3_1x' and not x3_live:
+                row[k] = None
+                continue
+            first = t == (X3_START if k == 'mcmx3_1x' else START)
+            st['equity'][k] = step_account(k, st['acct'][k], t, closed_d, tg[k], ranks, first,
+                                           trade_rows, closed_rows, record=k in ('nmx_1x', 'nmx5_1x', 'mcm_1x', 'mcmx3_1x'))
+            if k == 'mcmx3_1x':
+                mark_stops(st['acct'][k], t)
             row[k] = round(st['equity'][k], 2)
         row.update(nmx_regime=int(bool(S['reg1'].loc[t])), mcm_regime=int(bool(S['reg2'].loc[t])),
                    nifty=round(float(nifty.loc[t]), 2), nmx_n=len(tg['nmx_1x']['N']),
                    mcm_n=len({l['s'] for l in st['acct']['mcm_1x']['lots'].values()}))
         hist_rows.append(row)
 
-    for path, rows in ((hp, hist_rows), (tp, trade_rows), (cp, closed_rows)):
+    for path, rows in ((hp, hist_rows), (tp, trade_rows), (cp, closed_rows)):   # full rewrite: new columns allowed
         if rows:
-            pd.DataFrame(rows).to_csv(path, mode='a', header=not os.path.exists(path), index=False)
+            old = pd.read_csv(path) if os.path.exists(path) else pd.DataFrame()
+            pd.concat([old, pd.DataFrame(rows)], ignore_index=True).to_csv(path, index=False)
     json.dump(st, open(sp, 'w'), indent=1)
 
     t = pd.Timestamp(st['last_date'])
     hist = pd.read_csv(hp).to_dict('records') if os.path.exists(hp) else []
-    closed = pd.read_csv(cp).to_dict('records') if os.path.exists(cp) else []
+    closed = pd.read_csv(cp).astype(object).where(lambda d: d.notna(), None).to_dict('records') if os.path.exists(cp) else []
+    hist = [{k: (None if isinstance(v, float) and not np.isfinite(v) else v) for k, v in r.items()} for r in hist]
     pos = build_positions(st, hist, closed, str(t.date())) if hist else {}
     nxt = next_session(t, idx, hol)
     fri_next = nxt + pd.Timedelta(days=(4 - nxt.weekday()) % 7)
