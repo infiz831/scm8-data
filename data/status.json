@@ -1,18 +1,16 @@
 {
- "previous_last_date": "2026-12-04",
+ "previous_last_date": "2026-12-07",
  "adjustments": [],
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
  "ca_sources": {
-  "nse_api": "ok, 6 bonus/split rows, 0 new",
-  "nse_pr_bc": "9 days read, 0 not available"
+  "nse_api": "ok, 5 bonus/split rows, 0 new",
+  "nse_pr_bc": "7 days read, 0 not available"
  },
  "skipped_days": [],
  "new_symbols": [],
  "note": "",
  "last_date": "2026-12-07",
- "days_added": [
-  "2026-12-07"
- ],
- "updated_at": "2026-12-08T00:58:46+05:30"
+ "days_added": [],
+ "updated_at": "2026-12-08T08:23:32+05:30"
 }
