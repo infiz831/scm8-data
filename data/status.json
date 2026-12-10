@@ -5,12 +5,17 @@
  "actions_not_confirmed": [],
  "ca_sources": {
   "nse_api": "ok, 5 bonus/split rows, 0 new",
-  "nse_pr_bc": "7 days read, 0 not available"
+  "nse_pr_bc": "8 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [],
+ "new_symbols": [
+  "MONOMARK",
+  "SWARA"
+ ],
  "note": "",
- "last_date": "2026-12-08",
- "days_added": [],
- "updated_at": "2026-12-09T13:22:36+05:30"
+ "last_date": "2026-12-09",
+ "days_added": [
+  "2026-12-09"
+ ],
+ "updated_at": "2026-12-10T09:30:53+05:30"
 }
