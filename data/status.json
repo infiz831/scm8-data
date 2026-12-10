@@ -1,5 +1,5 @@
 {
- "previous_last_date": "2026-12-08",
+ "previous_last_date": "2026-12-09",
  "adjustments": [],
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
@@ -8,14 +8,9 @@
   "nse_pr_bc": "8 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [
-  "MONOMARK",
-  "SWARA"
- ],
+ "new_symbols": [],
  "note": "",
  "last_date": "2026-12-09",
- "days_added": [
-  "2026-12-09"
- ],
- "updated_at": "2026-12-10T09:30:53+05:30"
+ "days_added": [],
+ "updated_at": "2026-12-10T10:30:08+05:30"
 }
