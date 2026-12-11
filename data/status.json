@@ -1,19 +1,6 @@
 {
- "previous_last_date": "2026-12-09",
- "adjustments": [
-  {
-   "symbol": "KAPSTON",
-   "date": "2026-12-10",
-   "factor": 5.0,
-   "subject": "Face Value Split (Sub-Division) - From Rs 5 /- Per Share To Re 1/- Per Share"
-  },
-  {
-   "symbol": "SPAL",
-   "date": "2026-12-10",
-   "factor": 5.0,
-   "subject": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share"
-  }
- ],
+ "previous_last_date": "2026-12-10",
+ "adjustments": [],
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
  "ca_sources": {
@@ -21,15 +8,9 @@
   "nse_pr_bc": "9 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [
-  "ENCUBE",
-  "KAPSTON",
-  "SPAL"
- ],
+ "new_symbols": [],
  "note": "",
  "last_date": "2026-12-10",
- "days_added": [
-  "2026-12-10"
- ],
- "updated_at": "2026-12-11T11:33:57+05:30"
+ "days_added": [],
+ "updated_at": "2026-12-11T12:00:33+05:30"
 }
