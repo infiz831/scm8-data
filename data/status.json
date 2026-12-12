@@ -1,24 +1,16 @@
 {
- "previous_last_date": "2026-12-10",
+ "previous_last_date": "2026-12-11",
  "adjustments": [],
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
  "ca_sources": {
-  "nse_api": "ok, 6 bonus/split rows, 1 new",
-  "nse_pr_bc": "10 days read, 0 not available"
+  "nse_api": "ok, 5 bonus/split rows, 0 new",
+  "nse_pr_bc": "9 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [
-  "INTEGRIS",
-  "SKCIL",
-  "TIERAMET",
-  "TMCINDIA",
-  "TRAVELPLUS"
- ],
+ "new_symbols": [],
  "note": "",
  "last_date": "2026-12-11",
- "days_added": [
-  "2026-12-11"
- ],
- "updated_at": "2026-12-12T11:57:46+05:30"
+ "days_added": [],
+ "updated_at": "2026-12-12T12:32:13+05:30"
 }
