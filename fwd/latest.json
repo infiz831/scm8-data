@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-10",
+ "as_of": "2026-12-11",
  "start": "2026-11-30",
  "started": true,
  "capital_per_line": 1000000.0,
@@ -7,65 +7,65 @@
  "lines": {
   "nmx_1x": {
    "label": "NMX top 10, 1x",
-   "equity": 1025811.97,
-   "ret_pct": 2.58,
-   "dd_pct": -0.11,
+   "equity": 1019465.11,
+   "ret_pct": 1.95,
+   "dd_pct": -0.73,
    "book": []
   },
   "nmx_lev": {
    "label": "NMX top 10, 2.28x",
-   "equity": 1056173.28,
-   "ret_pct": 5.62,
-   "dd_pct": -0.28,
+   "equity": 1041379.1,
+   "ret_pct": 4.14,
+   "dd_pct": -1.67,
    "book": []
   },
   "nmx5_1x": {
    "label": "NMX top 5, 1x",
-   "equity": 1051034.22,
-   "ret_pct": 5.1,
-   "dd_pct": 0.0,
+   "equity": 1045804.31,
+   "ret_pct": 4.58,
+   "dd_pct": -0.5,
    "book": []
   },
   "nmx5_lev": {
    "label": "NMX top 5, 2.28x",
-   "equity": 1113650.9,
-   "ret_pct": 11.37,
-   "dd_pct": 0.0,
+   "equity": 1101360.8,
+   "ret_pct": 10.14,
+   "dd_pct": -1.1,
    "book": []
   },
   "mcm_1x": {
    "label": "MCM-3 1x cash",
-   "equity": 1036796.63,
-   "ret_pct": 3.68,
-   "dd_pct": -1.03,
+   "equity": 1032831.52,
+   "ret_pct": 3.28,
+   "dd_pct": -1.41,
    "book": []
   },
   "mcm_lev": {
    "label": "MCM-3 1.51x futures",
-   "equity": 1055849.38,
-   "ret_pct": 5.58,
-   "dd_pct": -1.54,
+   "equity": 1045675.27,
+   "ret_pct": 4.57,
+   "dd_pct": -2.49,
    "book": []
   },
   "mcmx3_1x": {
    "label": "MCM-3 x3 (3 stocks, 10% stop)",
-   "equity": 996872.84,
-   "ret_pct": -0.31,
-   "dd_pct": -0.91,
+   "equity": 967078.85,
+   "ret_pct": -3.29,
+   "dd_pct": -3.87,
    "book": []
   }
  },
  "nmx": {
   "regime_on": true,
-  "nifty": 25719.45,
-  "sma50": 24169.37,
-  "sma100": 24066.37,
-  "next_rebalance": "2026-12-11"
+  "nifty": 25921.8,
+  "sma50": 24233.48,
+  "sma100": 24083.2,
+  "next_rebalance": "2026-12-18"
  },
  "mcm": {
   "regime_on": true,
   "month_end_today": false
  },
- "note": "Nifty 50 close missing after 2026-12-10; days after it wait for the next run.",
- "updated_at": "2026-12-12T11:59:01+05:30"
+ "note": "",
+ "updated_at": "2026-12-12T12:33:07+05:30"
 }
