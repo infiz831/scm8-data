@@ -4,13 +4,19 @@
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
  "ca_sources": {
-  "nse_api": "failed: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=2",
-  "nse_pr_bc": "0 days read, 7 not available"
+  "nse_api": "ok, 7 bonus/split rows, 0 new",
+  "nse_pr_bc": "8 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [],
+ "new_symbols": [
+  "MEHTAHITEC",
+  "MILEGEARS",
+  "TANFACIND"
+ ],
  "note": "",
- "last_date": "2026-12-14",
- "days_added": [],
- "updated_at": "2026-12-15T17:41:16+05:30"
+ "last_date": "2026-12-15",
+ "days_added": [
+  "2026-12-15"
+ ],
+ "updated_at": "2026-12-15T19:22:03+05:30"
 }
