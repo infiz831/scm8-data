@@ -7,15 +7,15 @@
     "nmx_lev"
    ],
    "lev": 2.28,
-   "equity_1x": 1021213,
-   "equity_lev": 1044950,
+   "equity_1x": 1026444,
+   "equity_lev": 1056782,
    "start": "2026-11-30",
    "today_1x": 5503,
-   "today_lev": 12208,
+   "today_lev": 12210,
    "stops": 0,
-   "invested": 989215,
-   "open_pnl": 31901,
-   "realised_pnl": -5424,
+   "invested": 994406,
+   "open_pnl": 31941,
+   "realised_pnl": -5432,
    "cash": null,
    "open": [
     {
@@ -115,11 +115,11 @@
      "bought": "2026-12-11",
      "buy_price": 2269.0,
      "now": 2286.5,
-     "shares": 39.35,
+     "shares": 41.63,
      "pnl_pct": 0.77,
-     "invested": 89275,
-     "value": 89963,
-     "pnl_rs": 689,
+     "invested": 94466,
+     "value": 95194,
+     "pnl_rs": 729,
      "days": 2
     },
     {
@@ -158,8 +158,8 @@
      "buy_price": 799.0,
      "sold": "2026-12-11",
      "sell_price": 798.8,
-     "shares": 111.62,
-     "pnl_rs": -129,
+     "shares": 118.096,
+     "pnl_rs": -137,
      "pnl_pct": -0.15,
      "days": 5,
      "why": "rule"
@@ -186,15 +186,15 @@
     "nmx5_lev"
    ],
    "lev": 2.28,
-   "equity_1x": 1050403,
-   "equity_lev": 1111229,
+   "equity_1x": 1049380,
+   "equity_lev": 1108912,
    "start": "2026-11-30",
-   "today_1x": 11331,
-   "today_lev": 25843,
+   "today_1x": 11322,
+   "today_lev": 25834,
    "stops": 0,
-   "invested": 1001404,
-   "open_pnl": 48899,
-   "realised_pnl": 542,
+   "invested": 1000383,
+   "open_pnl": 48898,
+   "realised_pnl": 545,
    "cash": null,
    "open": [
     {
@@ -255,11 +255,11 @@
      "bought": "2026-12-11",
      "buy_price": 408.0,
      "now": 408.6,
-     "shares": 493.64,
+     "shares": 491.14,
      "pnl_pct": 0.15,
-     "invested": 201404,
-     "value": 201701,
-     "pnl_rs": 296,
+     "invested": 200383,
+     "value": 200678,
+     "pnl_rs": 295,
      "days": 2
     }
    ],
@@ -272,8 +272,8 @@
      "buy_price": 4112.3,
      "sold": "2026-12-11",
      "sell_price": 4106.5,
-     "shares": 49.113,
-     "pnl_rs": -527,
+     "shares": 48.795,
+     "pnl_rs": -524,
      "pnl_pct": -0.26,
      "days": 5,
      "why": "rule"
@@ -301,7 +301,7 @@
    ],
    "lev": 1.51,
    "equity_1x": 1044069,
-   "equity_lev": 1062936,
+   "equity_lev": 1068089,
    "start": "2026-11-30",
    "today_1x": 4781,
    "today_lev": 7265,
@@ -653,7 +653,7 @@
      "pnl_rs": -1124,
      "pnl_pct": -5.06,
      "days": 2,
-     "why": null
+     "why": "rule"
     }
    ]
   },

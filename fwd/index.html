@@ -80,7 +80,7 @@ details summary{cursor:pointer;color:var(--ink);min-height:44px;display:flex;ali
   <details><summary>How to read this</summary>
   <p>Paper only: nothing is ordered. Each line started with Rs 10 lakh in cash at the 30 Nov 2026 close. A GitHub Action applies the strategy rules to every evening's NSE closing prices.</p>
   <p>Buy and sell prices are the closing prices on the trade day. Rupee amounts are for the 1x line. The leveraged line holds the same stocks at 2.28x (NMX) or 1.51x (MCM-3) notional, so its rupee P&L is roughly that multiple.</p>
-  <p>Shares are fixed from buy to sell, as in a real account: nothing is topped up or trimmed in between. Value = the stocks plus cash, minus trading costs (brokerage, taxes, slippage). That's why it is a little below "Open P&amp;L + Booked P&amp;L". The futures-style lines (all NMX lines and MCM-3 1.51x) also pay the futures premium and earn interest on the margin cash.</p>
+  <p>Shares are fixed from buy to sell, as in a real account: nothing is topped up or trimmed in between. Value = the stocks plus cash, minus trading costs (brokerage, taxes, slippage). The small gap to "Open P&amp;L + Booked P&amp;L" is the buy costs on open positions plus interest and futures premium. The futures-style lines (all NMX lines and MCM-3 1.51x) also pay the futures premium and earn interest on the margin cash.</p>
   <p><b>MCM-3 x3</b> (from 7 Dec 2026): 1 stock per part, and the three parts must hold different stocks. A part skips a stock another part already holds and takes its next choice. A stock that closes 10% below its buy price is sold at the next day's close, and that part can't buy it again until the next month-end.</p>
   <p>MCM-3 has three parts, each with a third of the money: <b>A</b> momentum (top 20, month-end), <b>B</b> dip in a leader, <b>C</b> breakout. A stock held by more than one part shows each letter, and the row adds those lots together. Each part sells only its own lot.</p>
   <p>NMX re-ranks every Friday close and holds the top 10 or top 5, while Nifty 50 is above its 50- or 100-day average. MCM-3 trades mid caps ranked 101–250, in three sleeves.</p></details>
@@ -122,7 +122,7 @@ function book(){
   $('stats').innerHTML=[
     ['Value at 1x',rs(b.equity_1x),`<span class="${cls(b.equity_1x-cap)}">${srs(b.equity_1x-cap)}</span> since ${dt(b.start)}`],
     ['Open P&amp;L (1x)',`<span class="${cls(b.open_pnl)}">${srs(b.open_pnl)}</span>`,`on ${rs(b.invested)} invested`],
-    ['Booked P&amp;L (1x)',`<span class="${cls(b.realised_pnl)}">${srs(b.realised_pnl)}</span>`,`${b.closed.length} closed trade${b.closed.length==1?'':'s'}`],
+    ['Booked P&amp;L (1x)',`<span class="${cls(b.realised_pnl)}">${srs(b.realised_pnl)}</span>`,`${b.closed.length} closed trade${b.closed.length==1?'':'s'} (after costs). Open + Booked + charges &amp; interest on open positions (${srs(b.equity_1x-cap-b.open_pnl-b.realised_pnl)}) = Value`],
     hasL?[`Value at ${lev}x`,rs(b.equity_lev),`<span class="${cls(b.equity_lev-cap)}">${srs(b.equity_lev-cap)}</span> since ${dt(b.start)}`]
         :['Stop-loss exits',String(b.stops||0),'sold 10% below buy price']
   ].map(([l,v,s])=>`<div class="card stat"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');

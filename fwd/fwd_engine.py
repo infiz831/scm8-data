@@ -233,7 +233,7 @@ def step_account(line, a, t, closes, targets, ranks, first_day, trade_log, close
         if l['s'] in targets.get(l['part'], ()):
             continue
         px = l['px']; gross = l['sh'] * px; fee = gross * c
-        a['cash'] += (gross - l['sh'] * l['buy_px'] if fut else gross) - fee
+        a['cash'] += (0.0 if fut else gross) - fee   # futures-style: P&L already added to cash daily (fixed 15 Dec 2026: was added twice at the sale)
         if record:
             pnl = l['sh'] * (px - l['buy_px']) - fee - l['fee']
             closed_log.append(dict(strategy=book, part=PART[l['part']], symbol=l['s'].upper(), bought=l['date'],
