@@ -4,13 +4,13 @@
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
  "ca_sources": {
-  "nse_api": "ok, 7 bonus/split rows, 0 new",
-  "nse_pr_bc": "7 days read, 0 not available"
+  "nse_api": "failed: 403 Client Error: Forbidden for url: https://www.nseindia.com/api/corporates-corporateActions?index=equities&from_date=2",
+  "nse_pr_bc": "0 days read, 7 not available"
  },
  "skipped_days": [],
  "new_symbols": [],
  "note": "",
  "last_date": "2026-12-14",
  "days_added": [],
- "updated_at": "2026-12-15T16:52:32+05:30"
+ "updated_at": "2026-12-15T17:41:16+05:30"
 }
