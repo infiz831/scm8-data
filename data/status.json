@@ -1,20 +1,16 @@
 {
- "previous_last_date": "2026-12-11",
+ "previous_last_date": "2026-12-14",
  "adjustments": [],
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
  "ca_sources": {
-  "nse_api": "ok, 6 bonus/split rows, 0 new",
-  "nse_pr_bc": "10 days read, 0 not available"
+  "nse_api": "ok, 7 bonus/split rows, 1 new",
+  "nse_pr_bc": "7 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [
-  "GUJVICTORY"
- ],
+ "new_symbols": [],
  "note": "",
  "last_date": "2026-12-14",
- "days_added": [
-  "2026-12-14"
- ],
- "updated_at": "2026-12-14T22:33:46+05:30"
+ "days_added": [],
+ "updated_at": "2026-12-15T16:13:01+05:30"
 }
