@@ -118,11 +118,12 @@ function pick(n){cur=n;try{history.replaceState(null,'','#'+HASH[NAMES.indexOf(n
 
 function book(){
   const b=D.positions.books[cur],cap=D.latest.capital_per_line||1e6,lev=b.lev;
-  const isM=cur.startsWith('MCM-3');const cash=b.cash;const hasL=b.equity_lev!=null;const wait=b.start&&b.start>D.latest.as_of;
+  const ri=Math.round(b.equity_1x-cap-b.open_pnl-b.realised_pnl+b.open_fees);const isM=cur.startsWith('MCM-3');const cash=b.cash;const hasL=b.equity_lev!=null;const wait=b.start&&b.start>D.latest.as_of;
   $('stats').innerHTML=[
     ['Value at 1x',rs(b.equity_1x),`<span class="${cls(b.equity_1x-cap)}">${srs(b.equity_1x-cap)}</span> since ${dt(b.start)}`],
     ['Open P&amp;L (1x)',`<span class="${cls(b.open_pnl)}">${srs(b.open_pnl)}</span>`,`on ${rs(b.invested)} invested`],
-    ['Booked P&amp;L (1x)',`<span class="${cls(b.realised_pnl)}">${srs(b.realised_pnl)}</span>`,`${b.closed.length} closed trade${b.closed.length==1?'':'s'} (after costs). Open + Booked + charges &amp; interest on open positions (${srs(b.equity_1x-cap-b.open_pnl-b.realised_pnl)}) = Value`],
+    ['Booked P&amp;L (1x)',`<span class="${cls(b.realised_pnl)}">${srs(b.realised_pnl)}</span>`,`${b.closed.length} closed trade${b.closed.length==1?'':'s'}, after costs`],
+    ['Charges &amp; interest (1x)',`<span class="${cls(-b.open_fees+ri)}">${srs(-b.open_fees+ri)}</span>`,`buy charges on open ${rs(b.open_fees)}, interest &amp; premium ${srs(ri)}`],
     hasL?[`Value at ${lev}x`,rs(b.equity_lev),`<span class="${cls(b.equity_lev-cap)}">${srs(b.equity_lev-cap)}</span> since ${dt(b.start)}`]
         :['Stop-loss exits',String(b.stops||0),'sold 10% below buy price']
   ].map(([l,v,s])=>`<div class="card stat"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
@@ -132,7 +133,7 @@ function book(){
   $('open').innerHTML=b.open.length?`<thead><tr><th>Stock</th>${isM?'<th>Part</th>':''}<th>Bought</th><th class="n">Buy price</th><th class="n">Now</th><th class="n">P&amp;L %</th><th class="n">P&amp;L (1x)</th><th class="n">Invested (1x)</th><th class="n">Days</th></tr></thead><tbody>`+
     b.open.map(p=>`<tr><td><b>${esc(p.symbol)}</b></td>${isM?`<td>${esc(p.parts)}</td>`:''}<td>${dt(p.bought)}</td><td class="n">${px(p.buy_price)}</td><td class="n">${px(p.now)}</td><td class="n ${cls(p.pnl_pct)}">${pct(p.pnl_pct)}</td><td class="n ${cls(p.pnl_rs)}">${srs(p.pnl_rs)}</td><td class="n">${rs(p.invested)}</td><td class="n">${esc(p.days)}</td></tr>`).join('')+'</tbody>'
     :`<tbody><tr><td>${wait?`Starts at the ${dt(b.start)} close: buys 1 stock per part (A, B, C), three different stocks.`:'No open positions - the strategy is in cash.'}</td></tr></tbody>`;
-  $('openNote').textContent=(cash!=null&&cash>1000?`Cash not invested (1x): ${rs(cash)}. `:'')+(isM?'Part: A momentum, B dip in leader, C breakout. ':'')+'Open P&L is before trading costs; closed trades are after costs.';
+  $('openNote').textContent=(cash!=null&&cash>1000?`Cash not invested (1x): ${rs(cash)}. `:'')+(isM?'Part: A momentum, B dip in leader, C breakout. ':'')+'Open P&L is before charges (shown separately in Charges &amp; interest); closed trades are after all charges.';
   $('closedH').textContent=`Closed trades (${b.closed.length})`;
   $('closed').innerHTML=b.closed.length?`<thead><tr><th>Stock</th>${isM?'<th>Part</th>':''}<th>Bought</th><th class="n">Buy price</th><th>Sold</th><th class="n">Sell price</th><th class="n">P&amp;L %</th><th class="n">P&amp;L (1x)</th><th class="n">Days</th></tr></thead><tbody>`+
     b.closed.map(c=>`<tr><td><b>${esc(c.symbol)}</b>${c.why==='stop'?' <span class="neg">stop</span>':''}</td>${isM?`<td>${esc(String(c.part||'').charAt(0))}</td>`:''}<td>${dt(c.bought)}</td><td class="n">${px(c.buy_price)}</td><td>${dt(c.sold)}</td><td class="n">${px(c.sell_price)}</td><td class="n ${cls(c.pnl_pct)}">${pct(c.pnl_pct)}</td><td class="n ${cls(c.pnl_rs)}">${srs(c.pnl_rs)}</td><td class="n">${esc(c.days)}</td></tr>`).join('')+'</tbody>'

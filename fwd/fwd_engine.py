@@ -352,7 +352,7 @@ def build_positions(st, hist, closed, as_of):
                          today_1x=round(h1[-1] - (h1[-2] if len(h1) > 1 else CAPITAL)) if h1 else 0,
                          today_lev=(round(h2[-1] - (h2[-2] if len(h2) > 1 else CAPITAL)) if h2 else 0) if k2 else None,
                          stops=sum(1 for c in cl if c.get('why') == 'stop'),
-                         invested=round(sum(p['invested'] for p in opn)), open_pnl=round(sum(p['pnl_rs'] for p in opn)),
+                         invested=round(sum(p['invested'] for p in opn)), open_fees=round(sum(l['fee'] for l in a['lots'].values())), open_pnl=round(sum(p['pnl_rs'] for p in opn)),
                          realised_pnl=round(sum(c['pnl_rs'] for c in cl)),
                          cash=round(e1 - sum(p['value'] for p in opn)) if not fut else None,
                          open=opn, closed=cl)
