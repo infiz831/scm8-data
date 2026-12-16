@@ -1,5 +1,5 @@
 {
- "previous_last_date": "2026-12-15",
+ "previous_last_date": "2026-12-16",
  "adjustments": [],
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
@@ -8,15 +8,9 @@
   "nse_pr_bc": "8 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [
-  "ARCOTECH",
-  "INCRDFIN",
-  "VERITASFIN"
- ],
+ "new_symbols": [],
  "note": "",
  "last_date": "2026-12-16",
- "days_added": [
-  "2026-12-16"
- ],
- "updated_at": "2026-12-17T03:07:45+05:30"
+ "days_added": [],
+ "updated_at": "2026-12-17T03:39:57+05:30"
 }
