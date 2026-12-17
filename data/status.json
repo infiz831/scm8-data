@@ -1,5 +1,5 @@
 {
- "previous_last_date": "2026-12-16",
+ "previous_last_date": "2026-12-17",
  "adjustments": [],
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
@@ -8,14 +8,9 @@
   "nse_pr_bc": "9 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [
-  "LALBABA",
-  "FIBE"
- ],
+ "new_symbols": [],
  "note": "",
  "last_date": "2026-12-17",
- "days_added": [
-  "2026-12-17"
- ],
- "updated_at": "2026-12-18T00:28:33+05:30"
+ "days_added": [],
+ "updated_at": "2026-12-18T01:24:53+05:30"
 }
