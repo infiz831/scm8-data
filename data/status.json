@@ -4,7 +4,7 @@
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
  "ca_sources": {
-  "nse_api": "ok, 7 bonus/split rows, 0 new",
+  "nse_api": "failed: Expecting value: line 2 column 1 (char 1)",
   "nse_pr_bc": "9 days read, 0 not available"
  },
  "skipped_days": [],
@@ -12,5 +12,5 @@
  "note": "",
  "last_date": "2026-12-18",
  "days_added": [],
- "updated_at": "2026-12-19T03:23:10+05:30"
+ "updated_at": "2026-12-19T08:01:23+05:30"
 }
