@@ -43,8 +43,14 @@ def bhav(s, d):
                          'settle': x.SttlmPric, 'lot': x.NewBrdLotQty, 'oi': x.OpnIntrst})
 
 def ban(s, d):
-    r = get(s, f"https://nsearchives.nseindia.com/archives/fo/sec_ban/fo_secban_{d:%d%m%Y}.csv")
-    if r is None: return None
+    r = None
+    for k in range(3):
+        try:
+            r = s.get(f"https://nsearchives.nseindia.com/archives/fo/sec_ban/fo_secban_{d:%d%m%Y}.csv", timeout=40)
+            if r.status_code == 200: break
+        except Exception: r = None
+        time.sleep(2)
+    if r is None or r.status_code != 200: return None
     rows = [l.split(',') for l in r.text.splitlines()[1:] if l.strip()]
     return [x[1].strip() for x in rows if len(x) > 1]
 
@@ -72,19 +78,23 @@ def main():
     except Exception: pass
     have = saved(); notes = []
     bp = os.path.join(D, 'ban.csv'); B = pd.read_csv(bp) if os.path.exists(bp) else pd.DataFrame(columns=['date', 'sym'])
+    bd = os.path.join(D, 'ban_days.txt'); bdays = set(open(bd).read().split()) if os.path.exists(bd) else set()
     for d in sessions():
         ds = f"{d:%Y-%m-%d}"
+        if ds not in bdays:
+            b = ban(s, d)
+            if b is not None:
+                B = pd.concat([B[B.date != ds], pd.DataFrame({'date': ds, 'sym': b})]); bdays.add(ds)
         if ds in have: continue
         x = bhav(s, d)
         if x is None or x.empty: notes.append(f'no F&O bhavcopy for {ds}'); continue
         f = os.path.join(D, f"fut_{d:%Y-%m}.csv.gz")
         old = pd.read_csv(f) if os.path.exists(f) else None
         pd.concat([old, x]).drop_duplicates(['date', 'sym', 'expiry']).to_csv(f, index=False, compression='gzip')
-        b = ban(s, d)
-        if b is None: notes.append(f'no ban list for {ds}')
-        else: B = pd.concat([B[B.date != ds], pd.DataFrame({'date': ds, 'sym': b})])
         time.sleep(0.5)
-    B.to_csv(bp, index=False)
+    B.to_csv(bp, index=False); open(bd, 'w').write('\n'.join(sorted(bdays)))
+    miss = [f"{d:%Y-%m-%d}" for d in sessions() if f"{d:%Y-%m-%d}" not in bdays]
+    if miss: notes.append(f'ban list not read for {len(miss)} day(s), last {miss[-1]}')
     m, why = margins(s)
     mp = os.path.join(D, 'margins.csv'); M = pd.read_csv(mp)
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime('%Y-%m-%d')
