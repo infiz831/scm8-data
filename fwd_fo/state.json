@@ -1,0 +1,30 @@
+{
+ "start": "2026-12-21",
+ "last_date": null,
+ "lines": {
+  "f5_1lot": {
+   "equity": 1500000.0,
+   "pos": {},
+   "pending": [],
+   "fri_list": []
+  },
+  "f10_1lot": {
+   "equity": 4400000.0,
+   "pos": {},
+   "pending": [],
+   "fri_list": []
+  },
+  "f5_eqm": {
+   "equity": 5000000.0,
+   "pos": {},
+   "pending": [],
+   "fri_list": []
+  },
+  "f10_eqm": {
+   "equity": 10000000.0,
+   "pos": {},
+   "pending": [],
+   "fri_list": []
+  }
+ }
+}

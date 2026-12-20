@@ -1,0 +1,46 @@
+{
+ "as_of": null,
+ "start": "2026-12-21",
+ "updated_at": "2026-12-20T18:32:36+05:30",
+ "regime_on": true,
+ "lines": {
+  "f5_1lot": {
+   "label": "NMX F&O top 5 - 1 lot each",
+   "capital": 1500000.0,
+   "equity": 1500000,
+   "ret_pct": 0.0,
+   "last": null,
+   "pending_sells": [],
+   "open": []
+  },
+  "f10_1lot": {
+   "label": "NMX F&O top 10 - 1 lot each",
+   "capital": 4400000.0,
+   "equity": 4400000,
+   "ret_pct": 0.0,
+   "last": null,
+   "pending_sells": [],
+   "open": []
+  },
+  "f5_eqm": {
+   "label": "NMX F&O top 5 - near-equal margin",
+   "capital": 5000000.0,
+   "equity": 5000000,
+   "ret_pct": 0.0,
+   "last": null,
+   "pending_sells": [],
+   "open": []
+  },
+  "f10_eqm": {
+   "label": "NMX F&O top 10 - near-equal margin",
+   "capital": 10000000.0,
+   "equity": 10000000,
+   "ret_pct": 0.0,
+   "last": null,
+   "pending_sells": [],
+   "open": []
+  }
+ },
+ "data_notes": [],
+ "margin_snapshot": "2026-12-20"
+}
