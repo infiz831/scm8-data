@@ -1,224 +1,225 @@
 symbol,margin_pct,date,source
-360ONE,20.88,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ABB,19.98,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ABCAPITAL,20.62,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ACUTAAS,27.28,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ADANIENSOL,40.45,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ADANIENT,22.72,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ADANIGREEN,26.27,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ADANIPORTS,19.3,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ADANIPOWER,23.59,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ALKEM,17.67,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-AMBER,26.65,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-AMBUJACEM,34.0,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ANANDRATHI,17.76,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ANGELONE,25.8,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-APARINDS,29.14,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-APLAPOLLO,40.91,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-APOLLOHOSP,17.68,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ASHOKLEY,22.12,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ASIANPAINT,17.68,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ASTRAL,19.61,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ATHERENERG,50.36,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-AUBANK,20.07,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-AUROPHARMA,17.66,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-AXISBANK,17.68,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BAJAJ-AUTO,17.72,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BAJAJFINSV,17.69,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BAJFINANCE,19.75,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BANDHANBNK,40.24,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BANKBARODA,19.27,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BANKINDIA,21.89,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BANKNIFTY,11.33,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BDL,24.35,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BEL,17.67,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BHARATFORG,20.16,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BHARTIARTL,17.74,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BHEL,23.34,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BIOCON,18.51,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BLUESTARCO,22.4,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BOSCHLTD,19.08,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BPCL,18.85,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BRITANNIA,17.83,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-BSE,25.84,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-CAMS,20.96,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-CANBK,34.82,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-CDSL,21.46,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-CGPOWER,21.84,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-CHOLAFIN,20.85,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-CIPLA,17.79,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-COALINDIA,17.71,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-COCHINSHIP,25.17,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-COFORGE,23.84,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-COLPAL,17.82,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-CONCOR,18.46,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-COROMANDEL,20.78,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-CROMPTON,36.29,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-CUB,24.46,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-CUMMINSIND,20.84,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-DABUR,17.89,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-DATAPATTNS,31.37,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-DELHIVERY,19.76,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-DIVISLAB,17.93,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-DIXON,25.38,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-DLF,19.4,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-DMART,17.82,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-DRREDDY,17.77,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-EICHERMOT,17.67,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ENRIN,22.71,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ETERNAL,21.46,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-FEDERALBNK,17.75,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-FINNIFTY,11.33,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-FORCEMOT,27.88,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-FORTIS,19.6,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-GAIL,18.25,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-GLENMARK,34.8,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-GMRAIRPORT,20.55,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-GODFRYPHLP,28.5,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-GODREJCP,18.22,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-GODREJPROP,22.94,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-GRASIM,17.71,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-GVT&D,26.52,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-HAL,18.88,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-HAVELLS,17.72,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-HCLTECH,20.16,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-HDFCAMC,20.08,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-HDFCBANK,17.7,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-HDFCLIFE,17.67,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-HEROMOTOCO,18.39,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-HINDALCO,18.29,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-HINDPETRO,21.18,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-HINDUNILVR,17.8,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-HINDZINC,23.3,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-HYUNDAI,18.62,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ICICIBANK,17.68,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ICICIGI,17.71,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ICICILIFE,17.88,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-IDEA,42.83,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-IDFCFIRSTB,34.76,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-INDHOTEL,17.8,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-INDIANB,19.98,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-INDIGO,20.3,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-INDUSINDBK,21.62,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-INDUSTOWER,33.06,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-INFY,19.92,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-INOXWIND,42.19,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-IOC,17.68,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-IRFC,20.71,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ITC,17.78,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-JINDALSTEL,18.4,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-JIOFIN,18.78,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-JSWENERGY,20.86,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-JSWSTEEL,17.78,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-JUBLFOOD,20.67,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-KALYANKJIL,29.01,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-KARURVYSYA,22.7,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-KAYNES,48.0,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-KEI,23.62,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-KFINTECH,24.15,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-KOTAKBANK,17.67,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-KPITTECH,25.27,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-LAURUSLABS,21.96,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-LICHSGFIN,33.94,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-LICI,32.82,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-LODHA,24.76,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-LT,17.7,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-LTF,21.97,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-LTM,20.67,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-LUPIN,17.84,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-M&M,18.43,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MAHABANK,23.79,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MANAPPURAM,37.93,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MANKIND,18.44,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MARICO,17.87,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MARUTI,17.78,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MAXHEALTH,19.57,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MAZDOCK,23.82,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MCX,24.82,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MFSL,19.31,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MIDCPNIFTY,11.69,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MOTHERSON,22.3,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MOTILALOFS,25.65,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MPHASIS,20.01,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-MUTHOOTFIN,22.69,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-NAM-INDIA,23.85,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-NATIONALUM,25.04,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-NAUKRI,20.57,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-NAVINFLUOR,22.29,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-NBCC,38.26,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-NESTLEIND,17.66,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-NHPC,17.62,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-NIFTY,11.33,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-NIFTYNXT50,11.34,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-NMDC,33.53,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-NTPC,17.81,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-NYKAA,18.79,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-OBEROIRLTY,19.06,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-OFSS,20.93,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-OIL,20.05,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ONGC,17.68,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PAGEIND,18.64,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PATANJALI,38.76,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PAYTM,26.2,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PERSISTENT,21.98,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PETRONET,19.27,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PFC,34.56,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PGEL,43.65,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PHOENIXLTD,19.82,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PIDILITIND,17.71,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PIIND,28.86,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PNB,34.38,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PNBHOUSING,21.37,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-POLICYBZR,34.53,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-POLYCAB,20.14,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-POWERGRID,17.7,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-POWERINDIA,27.56,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PREMIERENE,23.0,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-PRESTIGE,23.28,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-RADICO,20.77,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-RBLBANK,21.31,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-RECLTD,19.79,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-RELIANCE,17.71,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-RVNL,24.56,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SAGILITY,21.95,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SAIL,37.64,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SBICARD,18.54,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SBILIFE,17.72,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SBIN,17.79,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SHREECEM,17.81,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SHRIRAMFIN,22.67,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SIEMENS,20.3,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SOLARINDS,22.89,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SONACOMS,20.7,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SRF,18.32,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SUNPHARMA,17.79,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SUPREMEIND,19.74,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SUZLON,23.3,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SWIGGY,28.75,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-SYRMA,28.33,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-TATACONSUM,17.73,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-TATAELXSI,22.23,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-TATAPOWER,17.65,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-TATASTEEL,18.63,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-TCS,19.19,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-TECHM,19.25,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-TIINDIA,21.87,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-TITAN,17.68,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-TMPV,21.17,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-TORNTPHARM,17.66,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-TRENT,22.12,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-TVSMOTOR,18.43,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-UJJIVANSFB,24.03,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ULTRACEMCO,17.83,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-UNIONBANK,21.68,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-UNITDSPR,17.76,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-UNOMINDA,22.16,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-UPL,20.53,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-VBL,19.96,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-VEDL,22.25,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-VMM,20.87,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-VOLTAS,21.25,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-WAAREEENER,24.07,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-WIPRO,17.74,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-YESBANK,22.3,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
-ZYDUSLIFE,17.71,2026-12-20,zerodha NRML page 20 Dec 2026 (seed)
+360ONE,20.88,2026-12-20,zerodha NRML page
+ABB,19.98,2026-12-20,zerodha NRML page
+ABCAPITAL,20.62,2026-12-20,zerodha NRML page
+ACUTAAS,27.28,2026-12-20,zerodha NRML page
+ADANIENSOL,40.45,2026-12-20,zerodha NRML page
+ADANIENT,22.72,2026-12-20,zerodha NRML page
+ADANIGREEN,26.27,2026-12-20,zerodha NRML page
+ADANIPORTS,19.3,2026-12-20,zerodha NRML page
+ADANIPOWER,23.59,2026-12-20,zerodha NRML page
+ALKEM,17.67,2026-12-20,zerodha NRML page
+AMBER,26.65,2026-12-20,zerodha NRML page
+AMBUJACEM,34.0,2026-12-20,zerodha NRML page
+ANANDRATHI,17.76,2026-12-20,zerodha NRML page
+ANGELONE,25.8,2026-12-20,zerodha NRML page
+APARINDS,29.14,2026-12-20,zerodha NRML page
+APLAPOLLO,40.91,2026-12-20,zerodha NRML page
+APOLLOHOSP,17.68,2026-12-20,zerodha NRML page
+ASHOKLEY,22.12,2026-12-20,zerodha NRML page
+ASIANPAINT,17.68,2026-12-20,zerodha NRML page
+ASTRAL,19.61,2026-12-20,zerodha NRML page
+ATHERENERG,50.36,2026-12-20,zerodha NRML page
+AUBANK,20.07,2026-12-20,zerodha NRML page
+AUROPHARMA,17.66,2026-12-20,zerodha NRML page
+AXISBANK,17.68,2026-12-20,zerodha NRML page
+BAJAJ-AUTO,17.72,2026-12-20,zerodha NRML page
+BAJAJFINSV,17.69,2026-12-20,zerodha NRML page
+BAJFINANCE,19.75,2026-12-20,zerodha NRML page
+BANDHANBNK,40.24,2026-12-20,zerodha NRML page
+BANKBARODA,19.27,2026-12-20,zerodha NRML page
+BANKINDIA,21.89,2026-12-20,zerodha NRML page
+BANKNIFTY,11.33,2026-12-20,zerodha NRML page
+BDL,24.35,2026-12-20,zerodha NRML page
+BEL,17.67,2026-12-20,zerodha NRML page
+BHARATFORG,20.16,2026-12-20,zerodha NRML page
+BHARTIARTL,17.74,2026-12-20,zerodha NRML page
+BHEL,23.34,2026-12-20,zerodha NRML page
+BIOCON,18.51,2026-12-20,zerodha NRML page
+BLUESTARCO,22.4,2026-12-20,zerodha NRML page
+BOSCHLTD,19.08,2026-12-20,zerodha NRML page
+BPCL,18.85,2026-12-20,zerodha NRML page
+BRITANNIA,17.83,2026-12-20,zerodha NRML page
+BSE,25.84,2026-12-20,zerodha NRML page
+CAMS,20.96,2026-12-20,zerodha NRML page
+CANBK,34.82,2026-12-20,zerodha NRML page
+CDSL,21.46,2026-12-20,zerodha NRML page
+CGPOWER,21.84,2026-12-20,zerodha NRML page
+CHOLAFIN,20.85,2026-12-20,zerodha NRML page
+CIPLA,17.79,2026-12-20,zerodha NRML page
+COALINDIA,17.71,2026-12-20,zerodha NRML page
+COCHINSHIP,25.17,2026-12-20,zerodha NRML page
+COFORGE,23.84,2026-12-20,zerodha NRML page
+COLPAL,17.82,2026-12-20,zerodha NRML page
+CONCOR,18.46,2026-12-20,zerodha NRML page
+COROMANDEL,20.78,2026-12-20,zerodha NRML page
+CROMPTON,36.29,2026-12-20,zerodha NRML page
+CUB,24.46,2026-12-20,zerodha NRML page
+CUMMINSIND,20.84,2026-12-20,zerodha NRML page
+DABUR,17.89,2026-12-20,zerodha NRML page
+DATAPATTNS,31.37,2026-12-20,zerodha NRML page
+DELHIVERY,19.76,2026-12-20,zerodha NRML page
+DIVISLAB,17.93,2026-12-20,zerodha NRML page
+DIXON,25.38,2026-12-20,zerodha NRML page
+DLF,19.4,2026-12-20,zerodha NRML page
+DMART,17.82,2026-12-20,zerodha NRML page
+DRREDDY,17.77,2026-12-20,zerodha NRML page
+EICHERMOT,17.67,2026-12-20,zerodha NRML page
+ENRIN,22.71,2026-12-20,zerodha NRML page
+ETERNAL,21.46,2026-12-20,zerodha NRML page
+FEDERALBNK,17.75,2026-12-20,zerodha NRML page
+FINNIFTY,11.33,2026-12-20,zerodha NRML page
+FORCEMOT,27.88,2026-12-20,zerodha NRML page
+FORTIS,19.6,2026-12-20,zerodha NRML page
+GAIL,18.25,2026-12-20,zerodha NRML page
+GLENMARK,34.8,2026-12-20,zerodha NRML page
+GMRAIRPORT,20.55,2026-12-20,zerodha NRML page
+GODFRYPHLP,28.5,2026-12-20,zerodha NRML page
+GODREJCP,18.22,2026-12-20,zerodha NRML page
+GODREJPROP,22.94,2026-12-20,zerodha NRML page
+GRASIM,17.71,2026-12-20,zerodha NRML page
+GVT&D,26.52,2026-12-20,zerodha NRML page
+HAL,18.88,2026-12-20,zerodha NRML page
+HAVELLS,17.72,2026-12-20,zerodha NRML page
+HCLTECH,20.16,2026-12-20,zerodha NRML page
+HDFCAMC,20.08,2026-12-20,zerodha NRML page
+HDFCBANK,17.7,2026-12-20,zerodha NRML page
+HDFCLIFE,17.67,2026-12-20,zerodha NRML page
+HEROMOTOCO,18.39,2026-12-20,zerodha NRML page
+HINDALCO,18.29,2026-12-20,zerodha NRML page
+HINDPETRO,21.18,2026-12-20,zerodha NRML page
+HINDUNILVR,17.8,2026-12-20,zerodha NRML page
+HINDZINC,23.3,2026-12-20,zerodha NRML page
+HYUNDAI,18.62,2026-12-20,zerodha NRML page
+ICICIBANK,17.68,2026-12-20,zerodha NRML page
+ICICIGI,17.71,2026-12-20,zerodha NRML page
+ICICILIFE,17.88,2026-12-20,zerodha NRML page
+IDEA,42.83,2026-12-20,zerodha NRML page
+IDFCFIRSTB,34.76,2026-12-20,zerodha NRML page
+INDHOTEL,17.8,2026-12-20,zerodha NRML page
+INDIANB,19.98,2026-12-20,zerodha NRML page
+INDIGO,20.3,2026-12-20,zerodha NRML page
+INDUSINDBK,21.62,2026-12-20,zerodha NRML page
+INDUSTOWER,33.06,2026-12-20,zerodha NRML page
+INFY,19.92,2026-12-20,zerodha NRML page
+INOXWIND,42.19,2026-12-20,zerodha NRML page
+IOC,17.68,2026-12-20,zerodha NRML page
+IRFC,20.71,2026-12-20,zerodha NRML page
+ITC,17.78,2026-12-20,zerodha NRML page
+JINDALSTEL,18.4,2026-12-20,zerodha NRML page
+JIOFIN,18.78,2026-12-20,zerodha NRML page
+JSWENERGY,20.86,2026-12-20,zerodha NRML page
+JSWSTEEL,17.78,2026-12-20,zerodha NRML page
+JUBLFOOD,20.67,2026-12-20,zerodha NRML page
+KALYANKJIL,29.01,2026-12-20,zerodha NRML page
+KARURVYSYA,22.7,2026-12-20,zerodha NRML page
+KAYNES,48.0,2026-12-20,zerodha NRML page
+KEI,23.62,2026-12-20,zerodha NRML page
+KFINTECH,24.15,2026-12-20,zerodha NRML page
+KOTAKBANK,17.67,2026-12-20,zerodha NRML page
+KPITTECH,25.27,2026-12-20,zerodha NRML page
+LAURUSLABS,21.96,2026-12-20,zerodha NRML page
+LICHSGFIN,33.94,2026-12-20,zerodha NRML page
+LICI,32.82,2026-12-20,zerodha NRML page
+LODHA,24.76,2026-12-20,zerodha NRML page
+LT,17.7,2026-12-20,zerodha NRML page
+LTF,21.97,2026-12-20,zerodha NRML page
+LTM,20.67,2026-12-20,zerodha NRML page
+LUPIN,17.84,2026-12-20,zerodha NRML page
+M&M,18.43,2026-12-20,zerodha NRML page
+MAHABANK,23.79,2026-12-20,zerodha NRML page
+MANAPPURAM,37.93,2026-12-20,zerodha NRML page
+MANKIND,18.44,2026-12-20,zerodha NRML page
+MARICO,17.87,2026-12-20,zerodha NRML page
+MARUTI,17.78,2026-12-20,zerodha NRML page
+MAXHEALTH,19.57,2026-12-20,zerodha NRML page
+MAZDOCK,23.82,2026-12-20,zerodha NRML page
+MCX,24.82,2026-12-20,zerodha NRML page
+MFSL,19.31,2026-12-20,zerodha NRML page
+MIDCPNIFTY,11.69,2026-12-20,zerodha NRML page
+MOTHERSON,22.3,2026-12-20,zerodha NRML page
+MOTILALOFS,25.65,2026-12-20,zerodha NRML page
+MPHASIS,20.01,2026-12-20,zerodha NRML page
+MUTHOOTFIN,22.69,2026-12-20,zerodha NRML page
+NAM-INDIA,23.85,2026-12-20,zerodha NRML page
+NATIONALUM,25.04,2026-12-20,zerodha NRML page
+NAUKRI,20.57,2026-12-20,zerodha NRML page
+NAVINFLUOR,22.29,2026-12-20,zerodha NRML page
+NBCC,38.26,2026-12-20,zerodha NRML page
+NESTLEIND,17.66,2026-12-20,zerodha NRML page
+NHPC,17.62,2026-12-20,zerodha NRML page
+NIFTY,11.33,2026-12-20,zerodha NRML page
+NIFTYFPI,11.3,2026-12-20,zerodha NRML page
+NIFTYNXT50,11.34,2026-12-20,zerodha NRML page
+NMDC,33.53,2026-12-20,zerodha NRML page
+NTPC,17.81,2026-12-20,zerodha NRML page
+NYKAA,18.79,2026-12-20,zerodha NRML page
+OBEROIRLTY,19.06,2026-12-20,zerodha NRML page
+OFSS,20.93,2026-12-20,zerodha NRML page
+OIL,20.05,2026-12-20,zerodha NRML page
+ONGC,17.68,2026-12-20,zerodha NRML page
+PAGEIND,18.64,2026-12-20,zerodha NRML page
+PATANJALI,38.76,2026-12-20,zerodha NRML page
+PAYTM,26.2,2026-12-20,zerodha NRML page
+PERSISTENT,21.98,2026-12-20,zerodha NRML page
+PETRONET,19.27,2026-12-20,zerodha NRML page
+PFC,34.56,2026-12-20,zerodha NRML page
+PGEL,43.65,2026-12-20,zerodha NRML page
+PHOENIXLTD,19.82,2026-12-20,zerodha NRML page
+PIDILITIND,17.71,2026-12-20,zerodha NRML page
+PIIND,28.86,2026-12-20,zerodha NRML page
+PNB,34.38,2026-12-20,zerodha NRML page
+PNBHOUSING,21.37,2026-12-20,zerodha NRML page
+POLICYBZR,34.53,2026-12-20,zerodha NRML page
+POLYCAB,20.14,2026-12-20,zerodha NRML page
+POWERGRID,17.7,2026-12-20,zerodha NRML page
+POWERINDIA,27.56,2026-12-20,zerodha NRML page
+PREMIERENE,23.0,2026-12-20,zerodha NRML page
+PRESTIGE,23.28,2026-12-20,zerodha NRML page
+RADICO,20.77,2026-12-20,zerodha NRML page
+RBLBANK,21.31,2026-12-20,zerodha NRML page
+RECLTD,19.79,2026-12-20,zerodha NRML page
+RELIANCE,17.71,2026-12-20,zerodha NRML page
+RVNL,24.56,2026-12-20,zerodha NRML page
+SAGILITY,21.95,2026-12-20,zerodha NRML page
+SAIL,37.64,2026-12-20,zerodha NRML page
+SBICARD,18.54,2026-12-20,zerodha NRML page
+SBILIFE,17.72,2026-12-20,zerodha NRML page
+SBIN,17.79,2026-12-20,zerodha NRML page
+SHREECEM,17.81,2026-12-20,zerodha NRML page
+SHRIRAMFIN,22.67,2026-12-20,zerodha NRML page
+SIEMENS,20.3,2026-12-20,zerodha NRML page
+SOLARINDS,22.89,2026-12-20,zerodha NRML page
+SONACOMS,20.7,2026-12-20,zerodha NRML page
+SRF,18.32,2026-12-20,zerodha NRML page
+SUNPHARMA,17.79,2026-12-20,zerodha NRML page
+SUPREMEIND,19.74,2026-12-20,zerodha NRML page
+SUZLON,23.3,2026-12-20,zerodha NRML page
+SWIGGY,28.75,2026-12-20,zerodha NRML page
+SYRMA,28.33,2026-12-20,zerodha NRML page
+TATACONSUM,17.73,2026-12-20,zerodha NRML page
+TATAELXSI,22.23,2026-12-20,zerodha NRML page
+TATAPOWER,17.65,2026-12-20,zerodha NRML page
+TATASTEEL,18.63,2026-12-20,zerodha NRML page
+TCS,19.19,2026-12-20,zerodha NRML page
+TECHM,19.25,2026-12-20,zerodha NRML page
+TIINDIA,21.87,2026-12-20,zerodha NRML page
+TITAN,17.68,2026-12-20,zerodha NRML page
+TMPV,21.17,2026-12-20,zerodha NRML page
+TORNTPHARM,17.66,2026-12-20,zerodha NRML page
+TRENT,22.12,2026-12-20,zerodha NRML page
+TVSMOTOR,18.43,2026-12-20,zerodha NRML page
+UJJIVANSFB,24.03,2026-12-20,zerodha NRML page
+ULTRACEMCO,17.83,2026-12-20,zerodha NRML page
+UNIONBANK,21.68,2026-12-20,zerodha NRML page
+UNITDSPR,17.76,2026-12-20,zerodha NRML page
+UNOMINDA,22.16,2026-12-20,zerodha NRML page
+UPL,20.53,2026-12-20,zerodha NRML page
+VBL,19.96,2026-12-20,zerodha NRML page
+VEDL,22.25,2026-12-20,zerodha NRML page
+VMM,20.87,2026-12-20,zerodha NRML page
+VOLTAS,21.25,2026-12-20,zerodha NRML page
+WAAREEENER,24.07,2026-12-20,zerodha NRML page
+WIPRO,17.74,2026-12-20,zerodha NRML page
+YESBANK,22.3,2026-12-20,zerodha NRML page
+ZYDUSLIFE,17.71,2026-12-20,zerodha NRML page

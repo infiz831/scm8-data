@@ -1,0 +1,505 @@
+{
+ "as_of": "2026-12-18",
+ "start": "2026-12-01",
+ "updated_at": "2026-12-20T18:27:03+05:30",
+ "regime_on": true,
+ "lines": {
+  "f5_1lot": {
+   "label": "NMX F&O top 5 - 1 lot each",
+   "capital": 1500000.0,
+   "equity": 1639423,
+   "ret_pct": 9.29,
+   "last": {
+    "date": "2026-12-18",
+    "line": "f5_1lot",
+    "equity": 1639423,
+    "exposure": 5189759,
+    "leverage": 3.17,
+    "margin_est": 1342979,
+    "margin_use": 0.819,
+    "positions": 5,
+    "regime_on": true
+   },
+   "pending_sells": [],
+   "open": [
+    {
+     "sym": "LAURUSLABS",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 425,
+     "entry": 2605.4,
+     "last": 2734.4,
+     "bought": "2026-12-04",
+     "fees": 401.85,
+     "pnl": 54825
+    },
+    {
+     "sym": "DIVISLAB",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 100,
+     "entry": 12874.0,
+     "last": 12762.0,
+     "bought": "2026-12-04",
+     "fees": 463.37,
+     "pnl": -11200
+    },
+    {
+     "sym": "ATHERENERG",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 375,
+     "entry": 1944.3,
+     "last": 2189.2,
+     "bought": "2026-12-04",
+     "fees": 272.66,
+     "pnl": 91837
+    },
+    {
+     "sym": "MCX",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 225,
+     "entry": 4116.0,
+     "last": 4132.5,
+     "bought": "2026-12-04",
+     "fees": 339.95,
+     "pnl": 3712
+    },
+    {
+     "sym": "ETERNAL",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 2425,
+     "entry": 408.2,
+     "last": 412.65,
+     "bought": "2026-12-11",
+     "fees": 361.74,
+     "pnl": 10791
+    }
+   ]
+  },
+  "f10_1lot": {
+   "label": "NMX F&O top 10 - 1 lot each",
+   "capital": 4400000.0,
+   "equity": 4629705,
+   "ret_pct": 5.22,
+   "last": {
+    "date": "2026-12-18",
+    "line": "f10_1lot",
+    "equity": 4629705,
+    "exposure": 11676620,
+    "leverage": 2.52,
+    "margin_est": 2798292,
+    "margin_use": 0.604,
+    "positions": 12,
+    "regime_on": true
+   },
+   "pending_sells": [
+    "DLF",
+    "UNIONBANK"
+   ],
+   "open": [
+    {
+     "sym": "LAURUSLABS",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 425,
+     "entry": 2605.4,
+     "last": 2734.4,
+     "bought": "2026-12-04",
+     "fees": 401.85,
+     "pnl": 54825
+    },
+    {
+     "sym": "DIVISLAB",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 100,
+     "entry": 12874.0,
+     "last": 12762.0,
+     "bought": "2026-12-04",
+     "fees": 463.37,
+     "pnl": -11200
+    },
+    {
+     "sym": "ATHERENERG",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 375,
+     "entry": 1944.3,
+     "last": 2189.2,
+     "bought": "2026-12-04",
+     "fees": 272.66,
+     "pnl": 91837
+    },
+    {
+     "sym": "MCX",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 225,
+     "entry": 4116.0,
+     "last": 4132.5,
+     "bought": "2026-12-04",
+     "fees": 339.95,
+     "pnl": 3712
+    },
+    {
+     "sym": "KOTAKBANK",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 2000,
+     "entry": 532.0,
+     "last": 524.25,
+     "bought": "2026-12-04",
+     "fees": 387.06,
+     "pnl": -15500
+    },
+    {
+     "sym": "KALYANKJIL",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 1350,
+     "entry": 680.4,
+     "last": 727.75,
+     "bought": "2026-12-04",
+     "fees": 337.37,
+     "pnl": 63923
+    },
+    {
+     "sym": "ETERNAL",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 2425,
+     "entry": 374.15,
+     "last": 412.65,
+     "bought": "2026-12-04",
+     "fees": 333.53,
+     "pnl": 93362
+    },
+    {
+     "sym": "DLF",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 950,
+     "entry": 799.25,
+     "last": 794.05,
+     "bought": "2026-12-04",
+     "fees": 282.97,
+     "pnl": -4940
+    },
+    {
+     "sym": "COFORGE",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 475,
+     "entry": 2266.4,
+     "last": 2291.6,
+     "bought": "2026-12-11",
+     "fees": 391.34,
+     "pnl": 11970
+    },
+    {
+     "sym": "UNIONBANK",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 4425,
+     "entry": 213.64,
+     "last": 206.51,
+     "bought": "2026-12-11",
+     "fees": 346.53,
+     "pnl": -31550
+    },
+    {
+     "sym": "HAL",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 150,
+     "entry": 5556.5,
+     "last": 5556.5,
+     "bought": "2026-12-18",
+     "fees": 308.31,
+     "pnl": 0
+    },
+    {
+     "sym": "BSE",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 200,
+     "entry": 4328.8,
+     "last": 4328.8,
+     "bought": "2026-12-18",
+     "fees": 319.34,
+     "pnl": 0
+    }
+   ]
+  },
+  "f5_eqm": {
+   "label": "NMX F&O top 5 - near-equal margin",
+   "capital": 5000000.0,
+   "equity": 5179948,
+   "ret_pct": 3.6,
+   "last": {
+    "date": "2026-12-18",
+    "line": "f5_eqm",
+    "equity": 5179948,
+    "exposure": 9558568,
+    "leverage": 1.85,
+    "margin_est": 2272528,
+    "margin_use": 0.439,
+    "positions": 5,
+    "regime_on": true
+   },
+   "pending_sells": [],
+   "open": [
+    {
+     "sym": "LAURUSLABS",
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 425,
+     "entry": 2605.4,
+     "last": 2734.4,
+     "bought": "2026-12-04",
+     "fees": 780.09,
+     "pnl": 109650
+    },
+    {
+     "sym": "DIVISLAB",
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 100,
+     "entry": 12874.0,
+     "last": 12762.0,
+     "bought": "2026-12-04",
+     "fees": 903.14,
+     "pnl": -22400
+    },
+    {
+     "sym": "ATHERENERG",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 375,
+     "entry": 1944.3,
+     "last": 2189.2,
+     "bought": "2026-12-04",
+     "fees": 272.66,
+     "pnl": 91837
+    },
+    {
+     "sym": "MCX",
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 225,
+     "entry": 4116.0,
+     "last": 4132.5,
+     "bought": "2026-12-04",
+     "fees": 656.3,
+     "pnl": 7425
+    },
+    {
+     "sym": "ETERNAL",
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 2425,
+     "entry": 408.2,
+     "last": 412.65,
+     "bought": "2026-12-11",
+     "fees": 699.88,
+     "pnl": 21582
+    }
+   ]
+  },
+  "f10_eqm": {
+   "label": "NMX F&O top 10 - near-equal margin",
+   "capital": 10000000.0,
+   "equity": 10443441,
+   "ret_pct": 4.43,
+   "last": {
+    "date": "2026-12-18",
+    "line": "f10_eqm",
+    "equity": 10443441,
+    "exposure": 26169290,
+    "leverage": 2.51,
+    "margin_est": 5886871,
+    "margin_use": 0.564,
+    "positions": 12,
+    "regime_on": true
+   },
+   "pending_sells": [
+    "DLF",
+    "UNIONBANK"
+   ],
+   "open": [
+    {
+     "sym": "LAURUSLABS",
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 425,
+     "entry": 2605.4,
+     "last": 2734.4,
+     "bought": "2026-12-04",
+     "fees": 780.09,
+     "pnl": 109650
+    },
+    {
+     "sym": "DIVISLAB",
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 100,
+     "entry": 12874.0,
+     "last": 12762.0,
+     "bought": "2026-12-04",
+     "fees": 903.14,
+     "pnl": -22400
+    },
+    {
+     "sym": "ATHERENERG",
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 375,
+     "entry": 1944.3,
+     "last": 2189.2,
+     "bought": "2026-12-04",
+     "fees": 272.66,
+     "pnl": 91837
+    },
+    {
+     "sym": "MCX",
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 225,
+     "entry": 4116.0,
+     "last": 4132.5,
+     "bought": "2026-12-04",
+     "fees": 656.3,
+     "pnl": 7425
+    },
+    {
+     "sym": "KOTAKBANK",
+     "expiry": "2026-12-29",
+     "lots": 3,
+     "lot": 2000,
+     "entry": 532.0,
+     "last": 524.25,
+     "bought": "2026-12-04",
+     "fees": 1113.97,
+     "pnl": -46500
+    },
+    {
+     "sym": "KALYANKJIL",
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 1350,
+     "entry": 680.4,
+     "last": 727.75,
+     "bought": "2026-12-04",
+     "fees": 651.14,
+     "pnl": 127845
+    },
+    {
+     "sym": "ETERNAL",
+     "expiry": "2026-12-29",
+     "lots": 3,
+     "lot": 2425,
+     "entry": 374.15,
+     "last": 412.65,
+     "bought": "2026-12-04",
+     "fees": 953.4,
+     "pnl": 280088
+    },
+    {
+     "sym": "DLF",
+     "expiry": "2026-12-29",
+     "lots": 3,
+     "lot": 950,
+     "entry": 799.25,
+     "last": 794.05,
+     "bought": "2026-12-04",
+     "fees": 801.7,
+     "pnl": -14820
+    },
+    {
+     "sym": "COFORGE",
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 475,
+     "entry": 2266.4,
+     "last": 2291.6,
+     "bought": "2026-12-11",
+     "fees": 759.08,
+     "pnl": 23940
+    },
+    {
+     "sym": "UNIONBANK",
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 4425,
+     "entry": 213.64,
+     "last": 206.51,
+     "bought": "2026-12-11",
+     "fees": 669.46,
+     "pnl": -63100
+    },
+    {
+     "sym": "HAL",
+     "expiry": "2026-12-29",
+     "lots": 3,
+     "lot": 150,
+     "entry": 5556.5,
+     "last": 5556.5,
+     "bought": "2026-12-18",
+     "fees": 877.73,
+     "pnl": 0
+    },
+    {
+     "sym": "BSE",
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 200,
+     "entry": 4328.8,
+     "last": 4328.8,
+     "bought": "2026-12-18",
+     "fees": 615.08,
+     "pnl": 0
+    }
+   ]
+  }
+ },
+ "data_notes": [
+  "no ban list for 2026-11-02",
+  "no ban list for 2026-11-03",
+  "no ban list for 2026-11-04",
+  "no ban list for 2026-11-05",
+  "no ban list for 2026-11-06",
+  "no ban list for 2026-11-08",
+  "no ban list for 2026-11-09",
+  "no ban list for 2026-11-11",
+  "no ban list for 2026-11-12",
+  "no ban list for 2026-11-13",
+  "no ban list for 2026-11-16",
+  "no ban list for 2026-11-17",
+  "no ban list for 2026-11-18",
+  "no ban list for 2026-11-19",
+  "no ban list for 2026-11-20",
+  "no ban list for 2026-11-23",
+  "no ban list for 2026-11-25",
+  "no ban list for 2026-11-26",
+  "no ban list for 2026-11-27",
+  "no ban list for 2026-11-30",
+  "no ban list for 2026-12-01",
+  "no ban list for 2026-12-02",
+  "no ban list for 2026-12-03",
+  "no ban list for 2026-12-04",
+  "no ban list for 2026-12-07",
+  "no ban list for 2026-12-08",
+  "no ban list for 2026-12-09",
+  "no ban list for 2026-12-10",
+  "no ban list for 2026-12-11",
+  "no ban list for 2026-12-14",
+  "no ban list for 2026-12-15",
+  "no ban list for 2026-12-16",
+  "no ban list for 2026-12-17",
+  "no ban list for 2026-12-18"
+ ],
+ "margin_snapshot": "2026-12-20"
+}

@@ -1,0 +1,420 @@
+{
+ "start": "2026-12-01",
+ "last_date": "2026-12-18",
+ "lines": {
+  "f5_1lot": {
+   "equity": 1639422.512191855,
+   "pos": {
+    "lauruslabs": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 425,
+     "entry": 2605.4,
+     "last": 2734.4,
+     "bought": "2026-12-04",
+     "fees": 401.84532822999995
+    },
+    "divislab": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 100,
+     "entry": 12874.0,
+     "last": 12762.0,
+     "bought": "2026-12-04",
+     "fees": 463.36811559999995
+    },
+    "atherenerg": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 375,
+     "entry": 1944.3,
+     "last": 2189.2,
+     "bought": "2026-12-04",
+     "fees": 272.660455325
+    },
+    "mcx": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 225,
+     "entry": 4116.0,
+     "last": 4132.5,
+     "bought": "2026-12-04",
+     "fees": 339.95020339999996
+    },
+    "eternal": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 2425,
+     "entry": 408.2,
+     "last": 412.65,
+     "bought": "2026-12-11",
+     "fees": 361.73877668999995
+    }
+   },
+   "pending": [],
+   "fri_list": [
+    "atherenerg",
+    "lauruslabs",
+    "divislab",
+    "mcx",
+    "eternal",
+    "kalyankjil",
+    "coforge",
+    "kotakbank",
+    "hal",
+    "bse",
+    "dlf",
+    "datapattns",
+    "solarinds",
+    "sunpharma",
+    "icicibank"
+   ]
+  },
+  "f10_1lot": {
+   "equity": 4629705.34540086,
+   "pos": {
+    "lauruslabs": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 425,
+     "entry": 2605.4,
+     "last": 2734.4,
+     "bought": "2026-12-04",
+     "fees": 401.84532822999995
+    },
+    "divislab": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 100,
+     "entry": 12874.0,
+     "last": 12762.0,
+     "bought": "2026-12-04",
+     "fees": 463.36811559999995
+    },
+    "atherenerg": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 375,
+     "entry": 1944.3,
+     "last": 2189.2,
+     "bought": "2026-12-04",
+     "fees": 272.660455325
+    },
+    "mcx": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 225,
+     "entry": 4116.0,
+     "last": 4132.5,
+     "bought": "2026-12-04",
+     "fees": 339.95020339999996
+    },
+    "kotakbank": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 2000,
+     "entry": 532.0,
+     "last": 524.25,
+     "bought": "2026-12-04",
+     "fees": 387.056016
+    },
+    "kalyankjil": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 1350,
+     "entry": 680.4,
+     "last": 727.75,
+     "bought": "2026-12-04",
+     "fees": 337.36775276
+    },
+    "eternal": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 2425,
+     "entry": 374.15,
+     "last": 412.65,
+     "bought": "2026-12-04",
+     "fees": 333.53293311749997
+    },
+    "dlf": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 950,
+     "entry": 799.25,
+     "last": 794.05,
+     "bought": "2026-12-04",
+     "fees": 282.968054275
+    },
+    "coforge": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 475,
+     "entry": 2266.4,
+     "last": 2291.6,
+     "bought": "2026-12-11",
+     "fees": 391.33960476
+    },
+    "unionbank": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 4425,
+     "entry": 213.64,
+     "last": 206.51,
+     "bought": "2026-12-11",
+     "fees": 346.52827905799995
+    },
+    "hal": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 150,
+     "entry": 5556.5,
+     "last": 5556.5,
+     "bought": "2026-12-18",
+     "fees": 308.31005915
+    },
+    "bse": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 200,
+     "entry": 4328.8,
+     "last": 4328.8,
+     "bought": "2026-12-18",
+     "fees": 319.33842143999993
+    }
+   },
+   "pending": [
+    "dlf",
+    "unionbank"
+   ],
+   "fri_list": [
+    "atherenerg",
+    "lauruslabs",
+    "divislab",
+    "mcx",
+    "eternal",
+    "kalyankjil",
+    "coforge",
+    "kotakbank",
+    "hal",
+    "bse",
+    "dlf",
+    "datapattns",
+    "solarinds",
+    "sunpharma",
+    "icicibank",
+    "techm",
+    "bhel",
+    "apollohosp",
+    "unionbank",
+    "paytm"
+   ]
+  },
+  "f5_eqm": {
+   "equity": 5179947.775027001,
+   "pos": {
+    "lauruslabs": {
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 425,
+     "entry": 2605.4,
+     "last": 2734.4,
+     "bought": "2026-12-04",
+     "fees": 780.09065646
+    },
+    "divislab": {
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 100,
+     "entry": 12874.0,
+     "last": 12762.0,
+     "bought": "2026-12-04",
+     "fees": 903.1362311999999
+    },
+    "atherenerg": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 375,
+     "entry": 1944.3,
+     "last": 2189.2,
+     "bought": "2026-12-04",
+     "fees": 272.660455325
+    },
+    "mcx": {
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 225,
+     "entry": 4116.0,
+     "last": 4132.5,
+     "bought": "2026-12-04",
+     "fees": 656.3004068
+    },
+    "eternal": {
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 2425,
+     "entry": 408.2,
+     "last": 412.65,
+     "bought": "2026-12-11",
+     "fees": 699.8775533799999
+    }
+   },
+   "pending": [],
+   "fri_list": [
+    "atherenerg",
+    "lauruslabs",
+    "divislab",
+    "mcx",
+    "eternal",
+    "kalyankjil",
+    "coforge",
+    "kotakbank",
+    "hal",
+    "bse",
+    "dlf",
+    "datapattns",
+    "solarinds",
+    "sunpharma",
+    "icicibank"
+   ]
+  },
+  "f10_eqm": {
+   "equity": 10443441.139701327,
+   "pos": {
+    "lauruslabs": {
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 425,
+     "entry": 2605.4,
+     "last": 2734.4,
+     "bought": "2026-12-04",
+     "fees": 780.09065646
+    },
+    "divislab": {
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 100,
+     "entry": 12874.0,
+     "last": 12762.0,
+     "bought": "2026-12-04",
+     "fees": 903.1362311999999
+    },
+    "atherenerg": {
+     "expiry": "2026-12-29",
+     "lots": 1,
+     "lot": 375,
+     "entry": 1944.3,
+     "last": 2189.2,
+     "bought": "2026-12-04",
+     "fees": 272.660455325
+    },
+    "mcx": {
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 225,
+     "entry": 4116.0,
+     "last": 4132.5,
+     "bought": "2026-12-04",
+     "fees": 656.3004068
+    },
+    "kotakbank": {
+     "expiry": "2026-12-29",
+     "lots": 3,
+     "lot": 2000,
+     "entry": 532.0,
+     "last": 524.25,
+     "bought": "2026-12-04",
+     "fees": 1113.968048
+    },
+    "kalyankjil": {
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 1350,
+     "entry": 680.4,
+     "last": 727.75,
+     "bought": "2026-12-04",
+     "fees": 651.1355055199999
+    },
+    "eternal": {
+     "expiry": "2026-12-29",
+     "lots": 3,
+     "lot": 2425,
+     "entry": 374.15,
+     "last": 412.65,
+     "bought": "2026-12-04",
+     "fees": 953.3987993525
+    },
+    "dlf": {
+     "expiry": "2026-12-29",
+     "lots": 3,
+     "lot": 950,
+     "entry": 799.25,
+     "last": 794.05,
+     "bought": "2026-12-04",
+     "fees": 801.704162825
+    },
+    "coforge": {
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 475,
+     "entry": 2266.4,
+     "last": 2291.6,
+     "bought": "2026-12-11",
+     "fees": 759.07920952
+    },
+    "unionbank": {
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 4425,
+     "entry": 213.64,
+     "last": 206.51,
+     "bought": "2026-12-11",
+     "fees": 669.4565581159999
+    },
+    "hal": {
+     "expiry": "2026-12-29",
+     "lots": 3,
+     "lot": 150,
+     "entry": 5556.5,
+     "last": 5556.5,
+     "bought": "2026-12-18",
+     "fees": 877.7301774499999
+    },
+    "bse": {
+     "expiry": "2026-12-29",
+     "lots": 2,
+     "lot": 200,
+     "entry": 4328.8,
+     "last": 4328.8,
+     "bought": "2026-12-18",
+     "fees": 615.07684288
+    }
+   },
+   "pending": [
+    "dlf",
+    "unionbank"
+   ],
+   "fri_list": [
+    "atherenerg",
+    "lauruslabs",
+    "divislab",
+    "mcx",
+    "eternal",
+    "kalyankjil",
+    "coforge",
+    "kotakbank",
+    "hal",
+    "bse",
+    "dlf",
+    "datapattns",
+    "solarinds",
+    "sunpharma",
+    "icicibank",
+    "techm",
+    "bhel",
+    "apollohosp",
+    "unionbank",
+    "paytm"
+   ]
+  }
+ }
+}
