@@ -1,7 +1,7 @@
 {
  "as_of": null,
  "start": "2026-12-21",
- "updated_at": "2026-12-20T18:32:36+05:30",
+ "updated_at": "2026-12-20T18:52:18+05:30",
  "regime_on": true,
  "lines": {
   "f5_1lot": {
@@ -39,6 +39,360 @@
    "last": null,
    "pending_sells": [],
    "open": []
+  }
+ },
+ "next": {
+  "kind": "start",
+  "basis": "2026-12-18",
+  "priced": "2026-12-18",
+  "regime_on": true,
+  "start": "2026-12-21",
+  "next_friday": "2027-01-01",
+  "lines": {
+   "f5_1lot": {
+    "buys": [
+     {
+      "sym": "ATHERENERG",
+      "rank": 1,
+      "expiry": "2026-12-29",
+      "lot": 375,
+      "price": 2189.2,
+      "lots": 1,
+      "value": 820950,
+      "margin": 413430
+     },
+     {
+      "sym": "LAURUSLABS",
+      "rank": 2,
+      "expiry": "2026-12-29",
+      "lot": 425,
+      "price": 2734.4,
+      "lots": 1,
+      "value": 1162120,
+      "margin": 255202
+     },
+     {
+      "sym": "DIVISLAB",
+      "rank": 3,
+      "expiry": "2026-12-29",
+      "lot": 100,
+      "price": 12762.0,
+      "lots": 1,
+      "value": 1276200,
+      "margin": 228823
+     },
+     {
+      "sym": "MCX",
+      "rank": 4,
+      "expiry": "2026-12-29",
+      "lot": 225,
+      "price": 4132.5,
+      "lots": 1,
+      "value": 929812,
+      "margin": 230779
+     },
+     {
+      "sym": "ETERNAL",
+      "rank": 5,
+      "expiry": "2026-12-29",
+      "lot": 2425,
+      "price": 412.65,
+      "lots": 1,
+      "value": 1000676,
+      "margin": 214745
+     }
+    ],
+    "sells": [],
+    "keeps": [],
+    "spare": [
+     "KALYANKJIL",
+     "COFORGE"
+    ],
+    "banned": []
+   },
+   "f10_1lot": {
+    "buys": [
+     {
+      "sym": "ATHERENERG",
+      "rank": 1,
+      "expiry": "2026-12-29",
+      "lot": 375,
+      "price": 2189.2,
+      "lots": 1,
+      "value": 820950,
+      "margin": 413430
+     },
+     {
+      "sym": "LAURUSLABS",
+      "rank": 2,
+      "expiry": "2026-12-29",
+      "lot": 425,
+      "price": 2734.4,
+      "lots": 1,
+      "value": 1162120,
+      "margin": 255202
+     },
+     {
+      "sym": "DIVISLAB",
+      "rank": 3,
+      "expiry": "2026-12-29",
+      "lot": 100,
+      "price": 12762.0,
+      "lots": 1,
+      "value": 1276200,
+      "margin": 228823
+     },
+     {
+      "sym": "MCX",
+      "rank": 4,
+      "expiry": "2026-12-29",
+      "lot": 225,
+      "price": 4132.5,
+      "lots": 1,
+      "value": 929812,
+      "margin": 230779
+     },
+     {
+      "sym": "ETERNAL",
+      "rank": 5,
+      "expiry": "2026-12-29",
+      "lot": 2425,
+      "price": 412.65,
+      "lots": 1,
+      "value": 1000676,
+      "margin": 214745
+     },
+     {
+      "sym": "KALYANKJIL",
+      "rank": 6,
+      "expiry": "2026-12-29",
+      "lot": 1350,
+      "price": 727.75,
+      "lots": 1,
+      "value": 982462,
+      "margin": 285012
+     },
+     {
+      "sym": "COFORGE",
+      "rank": 7,
+      "expiry": "2026-12-29",
+      "lot": 475,
+      "price": 2291.6,
+      "lots": 1,
+      "value": 1088510,
+      "margin": 259501
+     },
+     {
+      "sym": "KOTAKBANK",
+      "rank": 8,
+      "expiry": "2026-12-29",
+      "lot": 2000,
+      "price": 524.25,
+      "lots": 1,
+      "value": 1048500,
+      "margin": 185270
+     },
+     {
+      "sym": "HAL",
+      "rank": 9,
+      "expiry": "2026-12-29",
+      "lot": 150,
+      "price": 5556.5,
+      "lots": 1,
+      "value": 833475,
+      "margin": 157360
+     },
+     {
+      "sym": "BSE",
+      "rank": 10,
+      "expiry": "2026-12-29",
+      "lot": 200,
+      "price": 4328.8,
+      "lots": 1,
+      "value": 865760,
+      "margin": 223712
+     }
+    ],
+    "sells": [],
+    "keeps": [],
+    "spare": [
+     "DLF",
+     "DATAPATTNS"
+    ],
+    "banned": []
+   },
+   "f5_eqm": {
+    "buys": [
+     {
+      "sym": "ATHERENERG",
+      "rank": 1,
+      "expiry": "2026-12-29",
+      "lot": 375,
+      "price": 2189.2,
+      "lots": 1,
+      "value": 820950,
+      "margin": 413430
+     },
+     {
+      "sym": "LAURUSLABS",
+      "rank": 2,
+      "expiry": "2026-12-29",
+      "lot": 425,
+      "price": 2734.4,
+      "lots": 2,
+      "value": 2324240,
+      "margin": 510403
+     },
+     {
+      "sym": "DIVISLAB",
+      "rank": 3,
+      "expiry": "2026-12-29",
+      "lot": 100,
+      "price": 12762.0,
+      "lots": 2,
+      "value": 2552400,
+      "margin": 457645
+     },
+     {
+      "sym": "MCX",
+      "rank": 4,
+      "expiry": "2026-12-29",
+      "lot": 225,
+      "price": 4132.5,
+      "lots": 2,
+      "value": 1859625,
+      "margin": 461559
+     },
+     {
+      "sym": "ETERNAL",
+      "rank": 5,
+      "expiry": "2026-12-29",
+      "lot": 2425,
+      "price": 412.65,
+      "lots": 2,
+      "value": 2001352,
+      "margin": 429490
+     }
+    ],
+    "sells": [],
+    "keeps": [],
+    "spare": [
+     "KALYANKJIL",
+     "COFORGE"
+    ],
+    "banned": []
+   },
+   "f10_eqm": {
+    "buys": [
+     {
+      "sym": "ATHERENERG",
+      "rank": 1,
+      "expiry": "2026-12-29",
+      "lot": 375,
+      "price": 2189.2,
+      "lots": 1,
+      "value": 820950,
+      "margin": 413430
+     },
+     {
+      "sym": "LAURUSLABS",
+      "rank": 2,
+      "expiry": "2026-12-29",
+      "lot": 425,
+      "price": 2734.4,
+      "lots": 2,
+      "value": 2324240,
+      "margin": 510403
+     },
+     {
+      "sym": "DIVISLAB",
+      "rank": 3,
+      "expiry": "2026-12-29",
+      "lot": 100,
+      "price": 12762.0,
+      "lots": 2,
+      "value": 2552400,
+      "margin": 457645
+     },
+     {
+      "sym": "MCX",
+      "rank": 4,
+      "expiry": "2026-12-29",
+      "lot": 225,
+      "price": 4132.5,
+      "lots": 2,
+      "value": 1859625,
+      "margin": 461559
+     },
+     {
+      "sym": "ETERNAL",
+      "rank": 5,
+      "expiry": "2026-12-29",
+      "lot": 2425,
+      "price": 412.65,
+      "lots": 2,
+      "value": 2001352,
+      "margin": 429490
+     },
+     {
+      "sym": "KALYANKJIL",
+      "rank": 6,
+      "expiry": "2026-12-29",
+      "lot": 1350,
+      "price": 727.75,
+      "lots": 2,
+      "value": 1964925,
+      "margin": 570025
+     },
+     {
+      "sym": "COFORGE",
+      "rank": 7,
+      "expiry": "2026-12-29",
+      "lot": 475,
+      "price": 2291.6,
+      "lots": 2,
+      "value": 2177020,
+      "margin": 519002
+     },
+     {
+      "sym": "KOTAKBANK",
+      "rank": 8,
+      "expiry": "2026-12-29",
+      "lot": 2000,
+      "price": 524.25,
+      "lots": 3,
+      "value": 3145500,
+      "margin": 555810
+     },
+     {
+      "sym": "HAL",
+      "rank": 9,
+      "expiry": "2026-12-29",
+      "lot": 150,
+      "price": 5556.5,
+      "lots": 3,
+      "value": 2500425,
+      "margin": 472080
+     },
+     {
+      "sym": "BSE",
+      "rank": 10,
+      "expiry": "2026-12-29",
+      "lot": 200,
+      "price": 4328.8,
+      "lots": 2,
+      "value": 1731520,
+      "margin": 447425
+     }
+    ],
+    "sells": [],
+    "keeps": [],
+    "spare": [
+     "DLF",
+     "DATAPATTNS"
+    ],
+    "banned": []
+   }
   }
  },
  "data_notes": [],
