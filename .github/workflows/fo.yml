@@ -1,0 +1,40 @@
+name: NMX F&O paper test
+
+# Paper test of NMX top 5 / top 10 as real stock futures (fwd_fo/ folder): whole lots, actual futures prices and lot sizes.
+# Runs after the NMX-15 MCM-3 forward test has finished (so the Nifty 50 close is in), and on manual start.
+# Touches only fwd_fo/. Paper only - nothing here places orders.
+on:
+  workflow_run:
+    workflows: ["NMX-15 MCM-3 forward test"]
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fo-paper
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas numpy requests lxml
+      - run: python fwd_fo/fo_data.py .
+      - run: python fwd_fo/fo_engine.py .
+      - name: Commit F&O paper-test files
+        run: |
+          git config user.name "scm8-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A fwd_fo
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "F&O paper test to $(python -c "import json;print(json.load(open('fwd_fo/state.json'))['last_date'] if __import__('os').path.exists('fwd_fo/state.json') else 'start')")"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
