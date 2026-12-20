@@ -14,7 +14,7 @@ jobs:
         with: {python-version: '3.12'}
       - run: pip install pandas numpy requests lxml
       - run: python fwd_fo/fo_data.py .
-      - run: FO_START=2026-12-01 FO_OUT=fwd_fo/test python fwd_fo/fo_engine.py .
+      - run: FO_START=2026-12-15 FO_OUT=fwd_fo/test2 python fwd_fo/fo_engine.py .
       - run: |
           git config user.name "scm8-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

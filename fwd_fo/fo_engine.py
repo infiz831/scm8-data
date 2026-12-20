@@ -133,9 +133,15 @@ def main():
                     p.update(expiry=r.expiry, lot=int(r.lot), last=float(r.close), fees=p['fees'] + ch)
             # 5. signals
             if fri: L['fri_list'] = list(sc.index[:n + 10])          # ranked list (spares for banned names)
+            first = prev_t is None and not pos
+            if first and not fri:                                    # first day: hold the last Friday's picks
+                lf = [d for d in idx if d <= t and d.weekday() == 4][-1]
+                fo_lf = set(byday.get(f"{lf:%Y-%m-%d}", pd.DataFrame(columns=['sym'])).sym) or fo_today
+                s2 = blend.loc[lf].where(U1.loc[lf]).dropna()
+                L['fri_list'] = list(s2[[x in fo_lf for x in s2.index]].sort_values(ascending=False).index[:n + 10])
             if not reg:
                 L['pending'] = list(pos)
-            elif fri or (reg and not reg_prev) or (L['fri_list'] and not pos and prev_t is None):
+            elif fri or (reg and not reg_prev) or first:
                 ranked = L['fri_list'] if L['fri_list'] else list(sc.index[:n + 10])
                 if not L['fri_list']: L['fri_list'] = ranked
                 target = ranked[:n]

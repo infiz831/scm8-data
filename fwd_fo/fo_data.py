@@ -101,7 +101,7 @@ def main():
     if m is not None:
         M = pd.concat([M[M.date != today], m.assign(date=today, source='zerodha NRML page')]); M.to_csv(mp, index=False)
     else: notes.append(f'margin page not read ({why}); using snapshot of {M.date.max()}')
-    json.dump({'notes': notes, 'updated_at': dt.datetime.now().isoformat(timespec='seconds')}, open(os.path.join(D, 'status.json'), 'w'), indent=1)
+    json.dump({'notes': notes, 'updated_at': dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).isoformat(timespec='seconds')}, open(os.path.join(D, 'status.json'), 'w'), indent=1)
     print('saved days', len(saved()), '| notes', notes)
 
 if __name__ == '__main__':
