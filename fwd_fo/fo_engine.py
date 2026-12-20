@@ -180,7 +180,7 @@ def main():
     lat = {'as_of': st['last_date'], 'start': str(START.date()), 'updated_at': dt.datetime.now(IST).isoformat(timespec='seconds'),
            'regime_on': bool(reg1.iloc[-1]), 'lines': {}}
     for k, (label, n, mt, cap) in LINES.items():
-        L = st['lines'][k]; h = H[H.line == k].tail(1).to_dict('records')
+        L = st['lines'][k]; h = H[H.line == k].tail(1).to_dict('records') if len(H) else []
         lat['lines'][k] = dict(label=label, capital=cap, equity=round(L['equity']), ret_pct=round((L['equity'] / cap - 1) * 100, 2),
                                last=h[0] if h else None, pending_sells=[s.upper() for s in L['pending']],
                                open=[dict(sym=s.upper(), **{kk: (round(vv, 2) if isinstance(vv, float) else vv) for kk, vv in p.items()},
