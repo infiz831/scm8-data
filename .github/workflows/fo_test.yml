@@ -1,0 +1,23 @@
+name: NMX F&O paper test - TEST RUN
+on:
+  push:
+    branches: [fo-test]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install pandas numpy requests lxml
+      - run: python fwd_fo/fo_data.py .
+      - run: FO_START=2026-12-01 FO_OUT=fwd_fo/test python fwd_fo/fo_engine.py .
+      - run: |
+          git config user.name "scm8-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A fwd_fo
+          git commit -m "fo test output" || exit 0
+          git push origin HEAD:fo-test
