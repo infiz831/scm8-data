@@ -185,6 +185,43 @@ def main():
                                last=h[0] if h else None, pending_sells=[s.upper() for s in L['pending']],
                                open=[dict(sym=s.upper(), **{kk: (round(vv, 2) if isinstance(vv, float) else vv) for kk, vv in p.items()},
                                           pnl=round(p['lots'] * p['lot'] * (p['last'] - p['entry']))) for s, p in L['pos'].items()])
+    # ---- next buys / sells: what each line would trade if the latest ranking were the Friday ranking
+    lastf = [d for d in fdays if d <= lastday][-1]
+    fo_l = set(byday[f"{lastf:%Y-%m-%d}"].sym); ban_l = banned.get(f"{lastf:%Y-%m-%d}", set())
+    started = st['last_date'] is not None
+    if started:
+        basis = lastf; kind = 'preview'
+    else:
+        basis = [d for d in idx if d <= lastday and d.weekday() == 4][-1]; kind = 'start'
+    fo_b = set(byday.get(f"{basis:%Y-%m-%d}", pd.DataFrame(columns=['sym'])).sym) or fo_l
+    sb = blend.loc[basis].where(U1.loc[basis]).dropna()
+    rk = list(sb[[x in fo_b for x in sb.index]].sort_values(ascending=False).index)
+    nxt_day = FE.next_session(lastday, idx, hol)
+    while nxt_day.weekday() != 4 or nxt_day in hol:
+        nxt_day = FE.next_session(nxt_day, idx, hol)
+    lat['next'] = dict(kind=kind, basis=str(basis.date()), priced=str(lastf.date()), regime_on=bool(reg1.loc[lastday]),
+                       start=str(START.date()), next_friday=str(nxt_day.date()), lines={})
+    for k, (label, n, mt, cap) in LINES.items():
+        pos = st['lines'][k]['pos']
+        if not bool(reg1.loc[lastday]):
+            lat['next']['lines'][k] = dict(buys=[], sells=[x.upper() for x in pos], keeps=[]); continue
+        target = []
+        for x in rk:
+            if len(target) >= n: break
+            if x not in ban_l: target.append(x)
+        buys = []
+        for x in target:
+            if x in pos: continue
+            r = contract(x, lastf)
+            if r is None: continue
+            m1 = r.lot * r.close * mpct(x, lastf) / 100
+            lots = 1 if mt is None else max(1, int(round(mt / m1)))
+            buys.append(dict(sym=x.upper(), rank=rk.index(x) + 1, expiry=r.expiry, lot=int(r.lot), price=float(r.close), lots=lots,
+                             value=round(lots * r.lot * r.close), margin=round(lots * m1)))
+        lat['next']['lines'][k] = dict(buys=buys, sells=[x.upper() for x in pos if x not in target],
+                                       keeps=[x.upper() for x in pos if x in target],
+                                       spare=[x.upper() for x in rk[:n + 3] if x not in target and x not in ban_l][:2],
+                                       banned=[x.upper() for x in rk[:n + 3] if x in ban_l])
     fs = os.path.join(DD, 'status.json')
     lat['data_notes'] = json.load(open(fs)).get('notes', []) if os.path.exists(fs) else []
     lat['margin_snapshot'] = str(M.date.max())
