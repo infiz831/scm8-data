@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-21",
+ "as_of": "2026-12-22",
  "start": "2026-11-30",
  "started": true,
  "capital_per_line": 1000000.0,
@@ -7,65 +7,65 @@
  "lines": {
   "nmx_1x": {
    "label": "NMX top 10, 1x",
-   "equity": 1028895.47,
-   "ret_pct": 2.89,
-   "dd_pct": -1.35,
+   "equity": 1024954.1,
+   "ret_pct": 2.5,
+   "dd_pct": -1.72,
    "book": []
   },
   "nmx_lev": {
    "label": "NMX top 10, 2.28x",
-   "equity": 1061270.34,
-   "ret_pct": 6.13,
-   "dd_pct": -2.98,
+   "equity": 1051955.02,
+   "ret_pct": 5.2,
+   "dd_pct": -3.83,
    "book": []
   },
   "nmx5_1x": {
    "label": "NMX top 5, 1x",
-   "equity": 1046192.05,
-   "ret_pct": 4.62,
-   "dd_pct": -0.52,
+   "equity": 1040636.3,
+   "ret_pct": 4.06,
+   "dd_pct": -1.04,
    "book": []
   },
   "nmx5_lev": {
    "label": "NMX top 5, 2.28x",
-   "equity": 1101006.24,
-   "ret_pct": 10.1,
-   "dd_pct": -1.09,
+   "equity": 1086585.51,
+   "ret_pct": 8.66,
+   "dd_pct": -2.38,
    "book": []
   },
   "mcm_1x": {
    "label": "MCM-3 1x cash",
-   "equity": 1037793.68,
-   "ret_pct": 3.78,
-   "dd_pct": -0.94,
+   "equity": 1008635.17,
+   "ret_pct": 0.86,
+   "dd_pct": -3.72,
    "book": []
   },
   "mcm_lev": {
    "label": "MCM-3 1.51x futures",
-   "equity": 1058084.92,
-   "ret_pct": 5.81,
-   "dd_pct": -1.42,
+   "equity": 1015494.51,
+   "ret_pct": 1.55,
+   "dd_pct": -5.39,
    "book": []
   },
   "mcmx3_1x": {
    "label": "MCM-3 x3 (3 stocks, 10% stop)",
-   "equity": 964612.29,
-   "ret_pct": -3.54,
-   "dd_pct": -4.11,
+   "equity": 869521.36,
+   "ret_pct": -13.05,
+   "dd_pct": -13.57,
    "book": []
   }
  },
  "nmx": {
   "regime_on": true,
-  "nifty": 25562.55,
-  "sma50": 24618.3,
-  "sma100": 24189.68,
+  "nifty": 25465.2,
+  "sma50": 24677.19,
+  "sma100": 24201.83,
   "next_rebalance": "2026-12-25"
  },
  "mcm": {
-  "regime_on": true,
+  "regime_on": false,
   "month_end_today": false
  },
  "note": "",
- "updated_at": "2026-12-22T09:36:01+05:30"
+ "updated_at": "2026-12-23T01:23:18+05:30"
 }
