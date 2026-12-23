@@ -1,16 +1,29 @@
 {
  "previous_last_date": "2026-12-22",
- "adjustments": [],
+ "adjustments": [
+  {
+   "symbol": "BOSCHLTD",
+   "date": "2026-12-23",
+   "factor": 20.0,
+   "subject": "Face Value Split (Sub-Division) - From Rs 10/- Per Share To Rs 2/- Per Share; Bonus 3:1"
+  }
+ ],
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
  "ca_sources": {
   "nse_api": "ok, 6 bonus/split rows, 0 new",
-  "nse_pr_bc": "7 days read, 0 not available"
+  "nse_pr_bc": "8 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [],
+ "new_symbols": [
+  "BOSCHLTD",
+  "SILLVERTON",
+  "SVATANTRA"
+ ],
  "note": "",
- "last_date": "2026-12-22",
- "days_added": [],
- "updated_at": "2026-12-23T09:03:24+05:30"
+ "last_date": "2026-12-23",
+ "days_added": [
+  "2026-12-23"
+ ],
+ "updated_at": "2026-12-24T01:01:31+05:30"
 }
