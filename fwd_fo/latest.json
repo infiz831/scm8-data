@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-23",
  "start": "2026-12-21",
- "updated_at": "2026-12-24T09:09:59+05:30",
+ "updated_at": "2026-12-25T01:00:51+05:30",
  "regime_on": true,
  "lines": {
   "f5_1lot": {
@@ -500,5 +500,5 @@
   }
  },
  "data_notes": [],
- "margin_snapshot": "2026-12-24"
+ "margin_snapshot": "2026-12-25"
 }
