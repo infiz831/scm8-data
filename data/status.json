@@ -1,28 +1,16 @@
 {
- "previous_last_date": "2026-12-24",
- "adjustments": [
-  {
-   "symbol": "MITTAL",
-   "date": "2026-12-28",
-   "factor": 0.1,
-   "subject": "Consolidation Of Equity Shares From Re 1 Per Share To Rs 10 Per Share"
-  }
- ],
+ "previous_last_date": "2026-12-28",
+ "adjustments": [],
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
  "ca_sources": {
   "nse_api": "ok, 7 bonus/split rows, 0 new",
-  "nse_pr_bc": "10 days read, 0 not available"
+  "nse_pr_bc": "6 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [
-  "ANJALILAB",
-  "MITTAL"
- ],
+ "new_symbols": [],
  "note": "",
  "last_date": "2026-12-28",
- "days_added": [
-  "2026-12-28"
- ],
- "updated_at": "2026-12-29T04:48:05+05:30"
+ "days_added": [],
+ "updated_at": "2026-12-29T05:16:52+05:30"
 }
