@@ -1,5 +1,5 @@
 {
- "previous_last_date": "2026-12-29",
+ "previous_last_date": "2026-12-30",
  "adjustments": [],
  "unexplained_gaps": [],
  "actions_not_confirmed": [],
@@ -8,15 +8,9 @@
   "nse_pr_bc": "7 days read, 0 not available"
  },
  "skipped_days": [],
- "new_symbols": [
-  "KBUILD",
-  "SDE",
-  "SUPREET"
- ],
+ "new_symbols": [],
  "note": "",
  "last_date": "2026-12-30",
- "days_added": [
-  "2026-12-30"
- ],
- "updated_at": "2026-12-31T01:39:32+05:30"
+ "days_added": [],
+ "updated_at": "2026-12-31T02:13:56+05:30"
 }
