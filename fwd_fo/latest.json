@@ -1,26 +1,28 @@
 {
- "as_of": "2026-12-31",
+ "as_of": "2027-01-01",
  "start": "2026-12-21",
- "updated_at": "2027-01-01T09:28:45+05:30",
+ "updated_at": "2027-01-02T02:18:15+05:30",
  "regime_on": true,
  "lines": {
   "f5_1lot": {
    "label": "NMX F&O top 5 - 1 lot each",
    "capital": 1500000.0,
-   "equity": 1483562,
-   "ret_pct": -1.1,
+   "equity": 1532943,
+   "ret_pct": 2.2,
    "last": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "line": "f5_1lot",
-    "equity": 1483562,
-    "exposure": 5139771,
-    "leverage": 3.46,
-    "margin_est": 1622263,
-    "margin_use": 1.093,
-    "positions": 5,
+    "equity": 1532943,
+    "exposure": 6264774,
+    "leverage": 4.09,
+    "margin_est": 1909782,
+    "margin_use": 1.246,
+    "positions": 6,
     "regime_on": true
    },
-   "pending_sells": [],
+   "pending_sells": [
+    "MCX"
+   ],
    "open": [
     {
      "sym": "ATHERENERG",
@@ -28,10 +30,10 @@
      "lots": 1,
      "lot": 375,
      "entry": 2190.2,
-     "last": 2098.0,
+     "last": 2117.4,
      "bought": "2026-12-21",
      "fees": 1294.81,
-     "pnl": -34575
+     "pnl": -27300
     },
     {
      "sym": "LAURUSLABS",
@@ -39,10 +41,10 @@
      "lots": 1,
      "lot": 425,
      "entry": 2716.9,
-     "last": 2692.8,
+     "last": 2716.1,
      "bought": "2026-12-21",
      "fees": 1906.72,
-     "pnl": -10242
+     "pnl": -340
     },
     {
      "sym": "DIVISLAB",
@@ -50,10 +52,10 @@
      "lots": 1,
      "lot": 100,
      "entry": 12690.0,
-     "last": 13135.0,
+     "last": 13132.0,
      "bought": "2026-12-21",
      "fees": 2010.03,
-     "pnl": 44500
+     "pnl": 44200
     },
     {
      "sym": "MCX",
@@ -61,10 +63,10 @@
      "lots": 1,
      "lot": 225,
      "entry": 4092.3,
-     "last": 3913.7,
+     "last": 4050.1,
      "bought": "2026-12-21",
      "fees": 1416.13,
-     "pnl": -40185
+     "pnl": -9495
     },
     {
      "sym": "ETERNAL",
@@ -72,30 +74,44 @@
      "lots": 1,
      "lot": 2425,
      "entry": 406.15,
-     "last": 418.35,
+     "last": 419.15,
      "bought": "2026-12-21",
      "fees": 1552.32,
-     "pnl": 29585
+     "pnl": 31525
+    },
+    {
+     "sym": "COFORGE",
+     "expiry": "2027-01-25",
+     "lots": 1,
+     "lot": 475,
+     "entry": 2264.2,
+     "last": 2264.2,
+     "bought": "2027-01-01",
+     "fees": 390.98,
+     "pnl": 0
     }
    ]
   },
   "f10_1lot": {
    "label": "NMX F&O top 10 - 1 lot each",
    "capital": 4400000.0,
-   "equity": 4291613,
-   "ret_pct": -2.46,
+   "equity": 4339662,
+   "ret_pct": -1.37,
    "last": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "line": "f10_1lot",
-    "equity": 4291613,
-    "exposure": 9848584,
-    "leverage": 2.29,
-    "margin_est": 2695307,
-    "margin_use": 0.628,
-    "positions": 10,
+    "equity": 4339662,
+    "exposure": 11799706,
+    "leverage": 2.72,
+    "margin_est": 3159985,
+    "margin_use": 0.728,
+    "positions": 12,
     "regime_on": true
    },
-   "pending_sells": [],
+   "pending_sells": [
+    "HAL",
+    "BSE"
+   ],
    "open": [
     {
      "sym": "ATHERENERG",
@@ -103,10 +119,10 @@
      "lots": 1,
      "lot": 375,
      "entry": 2190.2,
-     "last": 2098.0,
+     "last": 2117.4,
      "bought": "2026-12-21",
      "fees": 1294.81,
-     "pnl": -34575
+     "pnl": -27300
     },
     {
      "sym": "LAURUSLABS",
@@ -114,10 +130,10 @@
      "lots": 1,
      "lot": 425,
      "entry": 2716.9,
-     "last": 2692.8,
+     "last": 2716.1,
      "bought": "2026-12-21",
      "fees": 1906.72,
-     "pnl": -10242
+     "pnl": -340
     },
     {
      "sym": "DIVISLAB",
@@ -125,10 +141,10 @@
      "lots": 1,
      "lot": 100,
      "entry": 12690.0,
-     "last": 13135.0,
+     "last": 13132.0,
      "bought": "2026-12-21",
      "fees": 2010.03,
-     "pnl": 44500
+     "pnl": 44200
     },
     {
      "sym": "MCX",
@@ -136,10 +152,10 @@
      "lots": 1,
      "lot": 225,
      "entry": 4092.3,
-     "last": 3913.7,
+     "last": 4050.1,
      "bought": "2026-12-21",
      "fees": 1416.13,
-     "pnl": -40185
+     "pnl": -9495
     },
     {
      "sym": "ETERNAL",
@@ -147,10 +163,10 @@
      "lots": 1,
      "lot": 2425,
      "entry": 406.15,
-     "last": 418.35,
+     "last": 419.15,
      "bought": "2026-12-21",
      "fees": 1552.32,
-     "pnl": 29585
+     "pnl": 31525
     },
     {
      "sym": "KALYANKJIL",
@@ -158,10 +174,10 @@
      "lots": 1,
      "lot": 1350,
      "entry": 690.8,
-     "last": 693.4,
+     "last": 699.55,
      "bought": "2026-12-21",
      "fees": 1517.23,
-     "pnl": 3510
+     "pnl": 11812
     },
     {
      "sym": "COFORGE",
@@ -169,10 +185,10 @@
      "lots": 1,
      "lot": 475,
      "entry": 2278.9,
-     "last": 2266.3,
+     "last": 2264.2,
      "bought": "2026-12-21",
      "fees": 1649.3,
-     "pnl": -5985
+     "pnl": -6983
     },
     {
      "sym": "KOTAKBANK",
@@ -180,10 +196,10 @@
      "lots": 1,
      "lot": 2000,
      "entry": 524.95,
-     "last": 522.45,
+     "last": 519.75,
      "bought": "2026-12-21",
      "fees": 1615.89,
-     "pnl": -5000
+     "pnl": -10400
     },
     {
      "sym": "HAL",
@@ -191,10 +207,10 @@
      "lots": 1,
      "lot": 150,
      "entry": 5806.5,
-     "last": 5463.0,
+     "last": 5404.5,
      "bought": "2026-12-21",
      "fees": 1357.35,
-     "pnl": -51525
+     "pnl": -60300
     },
     {
      "sym": "BSE",
@@ -202,30 +218,54 @@
      "lots": 1,
      "lot": 200,
      "entry": 4311.3,
-     "last": 4159.4,
+     "last": 4186.2,
      "bought": "2026-12-21",
      "fees": 1351.82,
-     "pnl": -30380
+     "pnl": -25020
+    },
+    {
+     "sym": "INDHOTEL",
+     "expiry": "2027-01-25",
+     "lots": 1,
+     "lot": 1000,
+     "entry": 914.25,
+     "last": 914.25,
+     "bought": "2027-01-01",
+     "fees": 335.9,
+     "pnl": 0
+    },
+    {
+     "sym": "ANGELONE",
+     "expiry": "2027-01-25",
+     "lots": 1,
+     "lot": 2500,
+     "entry": 395.55,
+     "last": 395.55,
+     "bought": "2027-01-01",
+     "fees": 361.39,
+     "pnl": 0
     }
    ]
   },
   "f5_eqm": {
    "label": "NMX F&O top 5 - near-equal margin",
    "capital": 5000000.0,
-   "equity": 5006759,
-   "ret_pct": 0.14,
+   "equity": 5098620,
+   "ret_pct": 1.97,
    "last": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "line": "f5_eqm",
-    "equity": 5006759,
-    "exposure": 9492792,
-    "leverage": 1.9,
-    "margin_est": 2853984,
-    "margin_use": 0.57,
-    "positions": 5,
+    "equity": 5098620,
+    "exposure": 11735522,
+    "leverage": 2.3,
+    "margin_est": 3420486,
+    "margin_use": 0.671,
+    "positions": 6,
     "regime_on": true
    },
-   "pending_sells": [],
+   "pending_sells": [
+    "MCX"
+   ],
    "open": [
     {
      "sym": "ATHERENERG",
@@ -233,10 +273,10 @@
      "lots": 1,
      "lot": 375,
      "entry": 2190.2,
-     "last": 2098.0,
+     "last": 2117.4,
      "bought": "2026-12-21",
      "fees": 1294.81,
-     "pnl": -34575
+     "pnl": -27300
     },
     {
      "sym": "LAURUSLABS",
@@ -244,10 +284,10 @@
      "lots": 2,
      "lot": 425,
      "entry": 2716.9,
-     "last": 2692.8,
+     "last": 2716.1,
      "bought": "2026-12-21",
      "fees": 3742.64,
-     "pnl": -20485
+     "pnl": -680
     },
     {
      "sym": "DIVISLAB",
@@ -255,10 +295,10 @@
      "lots": 2,
      "lot": 100,
      "entry": 12690.0,
-     "last": 13135.0,
+     "last": 13132.0,
      "bought": "2026-12-21",
      "fees": 3949.26,
-     "pnl": 89000
+     "pnl": 88400
     },
     {
      "sym": "MCX",
@@ -266,10 +306,10 @@
      "lots": 2,
      "lot": 225,
      "entry": 4092.3,
-     "last": 3913.7,
+     "last": 4050.1,
      "bought": "2026-12-21",
      "fees": 2761.46,
-     "pnl": -80370
+     "pnl": -18990
     },
     {
      "sym": "ETERNAL",
@@ -277,30 +317,44 @@
      "lots": 2,
      "lot": 2425,
      "entry": 406.15,
-     "last": 418.35,
+     "last": 419.15,
      "bought": "2026-12-21",
      "fees": 3033.83,
-     "pnl": 59170
+     "pnl": 63050
+    },
+    {
+     "sym": "COFORGE",
+     "expiry": "2027-01-25",
+     "lots": 2,
+     "lot": 475,
+     "entry": 2264.2,
+     "last": 2264.2,
+     "bought": "2027-01-01",
+     "fees": 758.37,
+     "pnl": 0
     }
    ]
   },
   "f10_eqm": {
    "label": "NMX F&O top 10 - near-equal margin",
    "capital": 10000000.0,
-   "equity": 9762402,
-   "ret_pct": -2.38,
+   "equity": 9836985,
+   "ret_pct": -1.63,
    "last": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "line": "f10_eqm",
-    "equity": 9762402,
-    "exposure": 20774768,
-    "leverage": 2.13,
-    "margin_est": 5336256,
-    "margin_use": 0.547,
-    "positions": 10,
+    "equity": 9836985,
+    "exposure": 25569812,
+    "leverage": 2.6,
+    "margin_est": 6423121,
+    "margin_use": 0.653,
+    "positions": 12,
     "regime_on": true
    },
-   "pending_sells": [],
+   "pending_sells": [
+    "HAL",
+    "BSE"
+   ],
    "open": [
     {
      "sym": "ATHERENERG",
@@ -308,10 +362,10 @@
      "lots": 1,
      "lot": 375,
      "entry": 2190.2,
-     "last": 2098.0,
+     "last": 2117.4,
      "bought": "2026-12-21",
      "fees": 1294.81,
-     "pnl": -34575
+     "pnl": -27300
     },
     {
      "sym": "LAURUSLABS",
@@ -319,10 +373,10 @@
      "lots": 2,
      "lot": 425,
      "entry": 2716.9,
-     "last": 2692.8,
+     "last": 2716.1,
      "bought": "2026-12-21",
      "fees": 3742.64,
-     "pnl": -20485
+     "pnl": -680
     },
     {
      "sym": "DIVISLAB",
@@ -330,10 +384,10 @@
      "lots": 2,
      "lot": 100,
      "entry": 12690.0,
-     "last": 13135.0,
+     "last": 13132.0,
      "bought": "2026-12-21",
      "fees": 3949.26,
-     "pnl": 89000
+     "pnl": 88400
     },
     {
      "sym": "MCX",
@@ -341,10 +395,10 @@
      "lots": 2,
      "lot": 225,
      "entry": 4092.3,
-     "last": 3913.7,
+     "last": 4050.1,
      "bought": "2026-12-21",
      "fees": 2761.46,
-     "pnl": -80370
+     "pnl": -18990
     },
     {
      "sym": "ETERNAL",
@@ -352,10 +406,10 @@
      "lots": 2,
      "lot": 2425,
      "entry": 406.15,
-     "last": 418.35,
+     "last": 419.15,
      "bought": "2026-12-21",
      "fees": 3033.83,
-     "pnl": 59170
+     "pnl": 63050
     },
     {
      "sym": "KALYANKJIL",
@@ -363,10 +417,10 @@
      "lots": 2,
      "lot": 1350,
      "entry": 690.8,
-     "last": 693.4,
+     "last": 699.55,
      "bought": "2026-12-21",
      "fees": 2963.67,
-     "pnl": 7020
+     "pnl": 23625
     },
     {
      "sym": "COFORGE",
@@ -374,10 +428,10 @@
      "lots": 2,
      "lot": 475,
      "entry": 2278.9,
-     "last": 2266.3,
+     "last": 2264.2,
      "bought": "2026-12-21",
      "fees": 3227.81,
-     "pnl": -11970
+     "pnl": -13965
     },
     {
      "sym": "KOTAKBANK",
@@ -385,10 +439,10 @@
      "lots": 3,
      "lot": 2000,
      "entry": 524.95,
-     "last": 522.45,
+     "last": 519.75,
      "bought": "2026-12-21",
      "fees": 4706.07,
-     "pnl": -15000
+     "pnl": -31200
     },
     {
      "sym": "HAL",
@@ -396,10 +450,10 @@
      "lots": 3,
      "lot": 150,
      "entry": 5806.5,
-     "last": 5463.0,
+     "last": 5404.5,
      "bought": "2026-12-21",
      "fees": 3930.45,
-     "pnl": -154575
+     "pnl": -180900
     },
     {
      "sym": "BSE",
@@ -407,35 +461,46 @@
      "lots": 2,
      "lot": 200,
      "entry": 4311.3,
-     "last": 4159.4,
+     "last": 4186.2,
      "bought": "2026-12-21",
      "fees": 2632.84,
-     "pnl": -60760
+     "pnl": -50040
+    },
+    {
+     "sym": "INDHOTEL",
+     "expiry": "2027-01-25",
+     "lots": 3,
+     "lot": 1000,
+     "entry": 914.25,
+     "last": 914.25,
+     "bought": "2027-01-01",
+     "fees": 960.51,
+     "pnl": 0
+    },
+    {
+     "sym": "ANGELONE",
+     "expiry": "2027-01-25",
+     "lots": 2,
+     "lot": 2500,
+     "entry": 395.55,
+     "last": 395.55,
+     "bought": "2027-01-01",
+     "fees": 699.19,
+     "pnl": 0
     }
    ]
   }
  },
  "next": {
   "kind": "preview",
-  "basis": "2026-12-31",
-  "priced": "2026-12-31",
+  "basis": "2027-01-01",
+  "priced": "2027-01-01",
   "regime_on": true,
   "start": "2026-12-21",
-  "next_friday": "2027-01-01",
+  "next_friday": "2027-01-08",
   "lines": {
    "f5_1lot": {
-    "buys": [
-     {
-      "sym": "COFORGE",
-      "rank": 5,
-      "expiry": "2027-01-25",
-      "lot": 475,
-      "price": 2266.3,
-      "lots": 1,
-      "value": 1076492,
-      "margin": 255021
-     }
-    ],
+    "buys": [],
     "sells": [
      "MCX"
     ],
@@ -443,37 +508,17 @@
      "ATHERENERG",
      "LAURUSLABS",
      "DIVISLAB",
-     "ETERNAL"
+     "ETERNAL",
+     "COFORGE"
     ],
     "spare": [
-     "INDHOTEL",
+     "MCX",
      "KOTAKBANK"
     ],
     "banned": []
    },
    "f10_1lot": {
-    "buys": [
-     {
-      "sym": "INDHOTEL",
-      "rank": 6,
-      "expiry": "2027-01-25",
-      "lot": 1000,
-      "price": 928.25,
-      "lots": 1,
-      "value": 928250,
-      "margin": 163186
-     },
-     {
-      "sym": "ANGELONE",
-      "rank": 10,
-      "expiry": "2027-01-25",
-      "lot": 2500,
-      "price": 389.65,
-      "lots": 1,
-      "value": 974125,
-      "margin": 248986
-     }
-    ],
+    "buys": [],
     "sells": [
      "HAL",
      "BSE"
@@ -486,27 +531,18 @@
      "ETERNAL",
      "KALYANKJIL",
      "COFORGE",
-     "KOTAKBANK"
+     "KOTAKBANK",
+     "INDHOTEL",
+     "ANGELONE"
     ],
     "spare": [
-     "DATAPATTNS",
+     "EICHERMOT",
      "SOLARINDS"
     ],
     "banned": []
    },
    "f5_eqm": {
-    "buys": [
-     {
-      "sym": "COFORGE",
-      "rank": 5,
-      "expiry": "2027-01-25",
-      "lot": 475,
-      "price": 2266.3,
-      "lots": 2,
-      "value": 2152985,
-      "margin": 510042
-     }
-    ],
+    "buys": [],
     "sells": [
      "MCX"
     ],
@@ -514,37 +550,17 @@
      "ATHERENERG",
      "LAURUSLABS",
      "DIVISLAB",
-     "ETERNAL"
+     "ETERNAL",
+     "COFORGE"
     ],
     "spare": [
-     "INDHOTEL",
+     "MCX",
      "KOTAKBANK"
     ],
     "banned": []
    },
    "f10_eqm": {
-    "buys": [
-     {
-      "sym": "INDHOTEL",
-      "rank": 6,
-      "expiry": "2027-01-25",
-      "lot": 1000,
-      "price": 928.25,
-      "lots": 3,
-      "value": 2784750,
-      "margin": 489559
-     },
-     {
-      "sym": "ANGELONE",
-      "rank": 10,
-      "expiry": "2027-01-25",
-      "lot": 2500,
-      "price": 389.65,
-      "lots": 2,
-      "value": 1948250,
-      "margin": 497973
-     }
-    ],
+    "buys": [],
     "sells": [
      "HAL",
      "BSE"
@@ -557,10 +573,12 @@
      "ETERNAL",
      "KALYANKJIL",
      "COFORGE",
-     "KOTAKBANK"
+     "KOTAKBANK",
+     "INDHOTEL",
+     "ANGELONE"
     ],
     "spare": [
-     "DATAPATTNS",
+     "EICHERMOT",
      "SOLARINDS"
     ],
     "banned": []
@@ -568,5 +586,5 @@
   }
  },
  "data_notes": [],
- "margin_snapshot": "2027-01-01"
+ "margin_snapshot": "2027-01-02"
 }

@@ -1,16 +1,16 @@
 {
  "start": "2026-12-21",
- "last_date": "2026-12-31",
+ "last_date": "2027-01-01",
  "lines": {
   "f5_1lot": {
-   "equity": 1483561.7058132067,
+   "equity": 1532942.752090409,
    "pos": {
     "atherenerg": {
      "expiry": "2027-01-25",
      "lots": 1,
      "lot": 375,
      "entry": 2190.2,
-     "last": 2098.0,
+     "last": 2117.4,
      "bought": "2026-12-21",
      "fees": 1294.806939
     },
@@ -19,7 +19,7 @@
      "lots": 1,
      "lot": 425,
      "entry": 2716.8999999999996,
-     "last": 2692.8,
+     "last": 2716.1,
      "bought": "2026-12-21",
      "fees": 1906.7220668149998
     },
@@ -28,7 +28,7 @@
      "lots": 1,
      "lot": 100,
      "entry": 12690.0,
-     "last": 13135.0,
+     "last": 13132.0,
      "bought": "2026-12-21",
      "fees": 2010.029652
     },
@@ -37,7 +37,7 @@
      "lots": 1,
      "lot": 225,
      "entry": 4092.3,
-     "last": 3913.7,
+     "last": 4050.1,
      "bought": "2026-12-21",
      "fees": 1416.1284111749999
     },
@@ -46,39 +46,50 @@
      "lots": 1,
      "lot": 2425,
      "entry": 406.15000000000003,
-     "last": 418.35,
+     "last": 419.15,
      "bought": "2026-12-21",
      "fees": 1552.3163363724998
+    },
+    "coforge": {
+     "expiry": "2027-01-25",
+     "lots": 1,
+     "lot": 475,
+     "entry": 2264.2,
+     "last": 2264.2,
+     "bought": "2027-01-01",
+     "fees": 390.98263903
     }
    },
-   "pending": [],
+   "pending": [
+    "mcx"
+   ],
    "fri_list": [
+    "divislab",
     "atherenerg",
     "lauruslabs",
-    "divislab",
-    "mcx",
     "eternal",
-    "kalyankjil",
     "coforge",
+    "mcx",
     "kotakbank",
-    "hal",
-    "bse",
-    "dlf",
-    "datapattns",
+    "kalyankjil",
+    "indhotel",
+    "angelone",
+    "eichermot",
     "solarinds",
-    "sunpharma",
-    "icicibank"
+    "bse",
+    "datapattns",
+    "apollohosp"
    ]
   },
   "f10_1lot": {
-   "equity": 4291613.423857074,
+   "equity": 4339662.421483379,
    "pos": {
     "atherenerg": {
      "expiry": "2027-01-25",
      "lots": 1,
      "lot": 375,
      "entry": 2190.2,
-     "last": 2098.0,
+     "last": 2117.4,
      "bought": "2026-12-21",
      "fees": 1294.806939
     },
@@ -87,7 +98,7 @@
      "lots": 1,
      "lot": 425,
      "entry": 2716.8999999999996,
-     "last": 2692.8,
+     "last": 2716.1,
      "bought": "2026-12-21",
      "fees": 1906.7220668149998
     },
@@ -96,7 +107,7 @@
      "lots": 1,
      "lot": 100,
      "entry": 12690.0,
-     "last": 13135.0,
+     "last": 13132.0,
      "bought": "2026-12-21",
      "fees": 2010.029652
     },
@@ -105,7 +116,7 @@
      "lots": 1,
      "lot": 225,
      "entry": 4092.3,
-     "last": 3913.7,
+     "last": 4050.1,
      "bought": "2026-12-21",
      "fees": 1416.1284111749999
     },
@@ -114,7 +125,7 @@
      "lots": 1,
      "lot": 2425,
      "entry": 406.15000000000003,
-     "last": 418.35,
+     "last": 419.15,
      "bought": "2026-12-21",
      "fees": 1552.3163363724998
     },
@@ -123,7 +134,7 @@
      "lots": 1,
      "lot": 1350,
      "entry": 690.8,
-     "last": 693.4,
+     "last": 699.55,
      "bought": "2026-12-21",
      "fees": 1517.23443687
     },
@@ -132,7 +143,7 @@
      "lots": 1,
      "lot": 475,
      "entry": 2278.9,
-     "last": 2266.3,
+     "last": 2264.2,
      "bought": "2026-12-21",
      "fees": 1649.303353245
     },
@@ -141,7 +152,7 @@
      "lots": 1,
      "lot": 2000,
      "entry": 524.95,
-     "last": 522.45,
+     "last": 519.75,
      "bought": "2026-12-21",
      "fees": 1615.8913005999998
     },
@@ -150,7 +161,7 @@
      "lots": 1,
      "lot": 150,
      "entry": 5806.5,
-     "last": 5463.0,
+     "last": 5404.5,
      "bought": "2026-12-21",
      "fees": 1357.34951085
     },
@@ -159,44 +170,65 @@
      "lots": 1,
      "lot": 200,
      "entry": 4311.3,
-     "last": 4159.4,
+     "last": 4186.2,
      "bought": "2026-12-21",
      "fees": 1351.8193214799999
+    },
+    "indhotel": {
+     "expiry": "2027-01-25",
+     "lots": 1,
+     "lot": 1000,
+     "entry": 914.25,
+     "last": 914.25,
+     "bought": "2027-01-01",
+     "fees": 335.9023145
+    },
+    "angelone": {
+     "expiry": "2027-01-25",
+     "lots": 1,
+     "lot": 2500,
+     "entry": 395.55,
+     "last": 395.55,
+     "bought": "2027-01-01",
+     "fees": 361.39376674999994
     }
    },
-   "pending": [],
+   "pending": [
+    "hal",
+    "bse"
+   ],
    "fri_list": [
+    "divislab",
     "atherenerg",
     "lauruslabs",
-    "divislab",
-    "mcx",
     "eternal",
-    "kalyankjil",
     "coforge",
+    "mcx",
     "kotakbank",
-    "hal",
-    "bse",
-    "dlf",
-    "datapattns",
+    "kalyankjil",
+    "indhotel",
+    "angelone",
+    "eichermot",
     "solarinds",
-    "sunpharma",
-    "icicibank",
-    "techm",
-    "bhel",
+    "bse",
+    "datapattns",
     "apollohosp",
-    "unionbank",
-    "paytm"
+    "sunpharma",
+    "pnb",
+    "icicibank",
+    "hal",
+    "dlf"
    ]
   },
   "f5_eqm": {
-   "equity": 5006759.106406893,
+   "equity": 5098620.47991552,
    "pos": {
     "atherenerg": {
      "expiry": "2027-01-25",
      "lots": 1,
      "lot": 375,
      "entry": 2190.2,
-     "last": 2098.0,
+     "last": 2117.4,
      "bought": "2026-12-21",
      "fees": 1294.806939
     },
@@ -205,7 +237,7 @@
      "lots": 2,
      "lot": 425,
      "entry": 2716.8999999999996,
-     "last": 2692.8,
+     "last": 2716.1,
      "bought": "2026-12-21",
      "fees": 3742.64413363
     },
@@ -214,7 +246,7 @@
      "lots": 2,
      "lot": 100,
      "entry": 12690.0,
-     "last": 13135.0,
+     "last": 13132.0,
      "bought": "2026-12-21",
      "fees": 3949.259304
     },
@@ -223,7 +255,7 @@
      "lots": 2,
      "lot": 225,
      "entry": 4092.3,
-     "last": 3913.7,
+     "last": 4050.1,
      "bought": "2026-12-21",
      "fees": 2761.45682235
     },
@@ -232,39 +264,50 @@
      "lots": 2,
      "lot": 2425,
      "entry": 406.15000000000003,
-     "last": 418.35,
+     "last": 419.15,
      "bought": "2026-12-21",
      "fees": 3033.832672745
+    },
+    "coforge": {
+     "expiry": "2027-01-25",
+     "lots": 2,
+     "lot": 475,
+     "entry": 2264.2,
+     "last": 2264.2,
+     "bought": "2027-01-01",
+     "fees": 758.3652780599999
     }
    },
-   "pending": [],
+   "pending": [
+    "mcx"
+   ],
    "fri_list": [
+    "divislab",
     "atherenerg",
     "lauruslabs",
-    "divislab",
-    "mcx",
     "eternal",
-    "kalyankjil",
     "coforge",
+    "mcx",
     "kotakbank",
-    "hal",
-    "bse",
-    "dlf",
-    "datapattns",
+    "kalyankjil",
+    "indhotel",
+    "angelone",
+    "eichermot",
     "solarinds",
-    "sunpharma",
-    "icicibank"
+    "bse",
+    "datapattns",
+    "apollohosp"
    ]
   },
   "f10_eqm": {
-   "equity": 9762402.198421476,
+   "equity": 9836984.855226183,
    "pos": {
     "atherenerg": {
      "expiry": "2027-01-25",
      "lots": 1,
      "lot": 375,
      "entry": 2190.2,
-     "last": 2098.0,
+     "last": 2117.4,
      "bought": "2026-12-21",
      "fees": 1294.806939
     },
@@ -273,7 +316,7 @@
      "lots": 2,
      "lot": 425,
      "entry": 2716.8999999999996,
-     "last": 2692.8,
+     "last": 2716.1,
      "bought": "2026-12-21",
      "fees": 3742.64413363
     },
@@ -282,7 +325,7 @@
      "lots": 2,
      "lot": 100,
      "entry": 12690.0,
-     "last": 13135.0,
+     "last": 13132.0,
      "bought": "2026-12-21",
      "fees": 3949.259304
     },
@@ -291,7 +334,7 @@
      "lots": 2,
      "lot": 225,
      "entry": 4092.3,
-     "last": 3913.7,
+     "last": 4050.1,
      "bought": "2026-12-21",
      "fees": 2761.45682235
     },
@@ -300,7 +343,7 @@
      "lots": 2,
      "lot": 2425,
      "entry": 406.15000000000003,
-     "last": 418.35,
+     "last": 419.15,
      "bought": "2026-12-21",
      "fees": 3033.832672745
     },
@@ -309,7 +352,7 @@
      "lots": 2,
      "lot": 1350,
      "entry": 690.8,
-     "last": 693.4,
+     "last": 699.55,
      "bought": "2026-12-21",
      "fees": 2963.6688737399995
     },
@@ -318,7 +361,7 @@
      "lots": 2,
      "lot": 475,
      "entry": 2278.9,
-     "last": 2266.3,
+     "last": 2264.2,
      "bought": "2026-12-21",
      "fees": 3227.806706489999
     },
@@ -327,7 +370,7 @@
      "lots": 3,
      "lot": 2000,
      "entry": 524.95,
-     "last": 522.45,
+     "last": 519.75,
      "bought": "2026-12-21",
      "fees": 4706.0739017999995
     },
@@ -336,7 +379,7 @@
      "lots": 3,
      "lot": 150,
      "entry": 5806.5,
-     "last": 5463.0,
+     "last": 5404.5,
      "bought": "2026-12-21",
      "fees": 3930.44853255
     },
@@ -345,33 +388,54 @@
      "lots": 2,
      "lot": 200,
      "entry": 4311.3,
-     "last": 4159.4,
+     "last": 4186.2,
      "bought": "2026-12-21",
      "fees": 2632.8386429599996
+    },
+    "indhotel": {
+     "expiry": "2027-01-25",
+     "lots": 3,
+     "lot": 1000,
+     "entry": 914.25,
+     "last": 914.25,
+     "bought": "2027-01-01",
+     "fees": 960.5069434999999
+    },
+    "angelone": {
+     "expiry": "2027-01-25",
+     "lots": 2,
+     "lot": 2500,
+     "entry": 395.55,
+     "last": 395.55,
+     "bought": "2027-01-01",
+     "fees": 699.1875335
     }
    },
-   "pending": [],
+   "pending": [
+    "hal",
+    "bse"
+   ],
    "fri_list": [
+    "divislab",
     "atherenerg",
     "lauruslabs",
-    "divislab",
-    "mcx",
     "eternal",
-    "kalyankjil",
     "coforge",
+    "mcx",
     "kotakbank",
-    "hal",
-    "bse",
-    "dlf",
-    "datapattns",
+    "kalyankjil",
+    "indhotel",
+    "angelone",
+    "eichermot",
     "solarinds",
-    "sunpharma",
-    "icicibank",
-    "techm",
-    "bhel",
+    "bse",
+    "datapattns",
     "apollohosp",
-    "unionbank",
-    "paytm"
+    "sunpharma",
+    "pnb",
+    "icicibank",
+    "hal",
+    "dlf"
    ]
   }
  }
