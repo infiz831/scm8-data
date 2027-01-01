@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-31",
+ "as_of": "2027-01-01",
  "start": "2026-11-30",
  "started": true,
  "capital_per_line": 1000000.0,
@@ -7,65 +7,65 @@
  "lines": {
   "nmx_1x": {
    "label": "NMX top 10, 1x",
-   "equity": 972579.51,
-   "ret_pct": -2.74,
-   "dd_pct": -6.75,
+   "equity": 977198.05,
+   "ret_pct": -2.28,
+   "dd_pct": -6.3,
    "book": []
   },
   "nmx_lev": {
    "label": "NMX top 10, 2.28x",
-   "equity": 930303.93,
-   "ret_pct": -6.97,
-   "dd_pct": -14.95,
+   "equity": 940356.91,
+   "ret_pct": -5.96,
+   "dd_pct": -14.03,
    "book": []
   },
   "nmx5_1x": {
    "label": "NMX top 5, 1x",
-   "equity": 930707.15,
-   "ret_pct": -6.93,
-   "dd_pct": -11.5,
+   "equity": 936317.04,
+   "ret_pct": -6.37,
+   "dd_pct": -10.96,
    "book": []
   },
   "nmx5_lev": {
    "label": "NMX top 5, 2.28x",
-   "equity": 834947.4,
-   "ret_pct": -16.51,
-   "dd_pct": -24.99,
+   "equity": 847023.8,
+   "ret_pct": -15.3,
+   "dd_pct": -23.9,
    "book": []
   },
   "mcm_1x": {
    "label": "MCM-3 1x cash",
-   "equity": 1001064.47,
-   "ret_pct": 0.11,
-   "dd_pct": -4.44,
+   "equity": 1001322.68,
+   "ret_pct": 0.13,
+   "dd_pct": -4.42,
    "book": []
   },
   "mcm_lev": {
    "label": "MCM-3 1.51x futures",
-   "equity": 1005282.07,
-   "ret_pct": 0.53,
-   "dd_pct": -6.34,
+   "equity": 1005541.37,
+   "ret_pct": 0.55,
+   "dd_pct": -6.31,
    "book": []
   },
   "mcmx3_1x": {
    "label": "MCM-3 x3 (3 stocks, 10% stop)",
-   "equity": 869868.5,
-   "ret_pct": -13.01,
-   "dd_pct": -13.53,
+   "equity": 870092.87,
+   "ret_pct": -12.99,
+   "dd_pct": -13.51,
    "book": []
   }
  },
  "nmx": {
   "regime_on": true,
-  "nifty": 25309.9,
-  "sma50": 24979.59,
-  "sma100": 24246.93,
-  "next_rebalance": "2027-01-01"
+  "nifty": 25275.5,
+  "sma50": 25028.88,
+  "sma100": 24253.98,
+  "next_rebalance": "2027-01-08"
  },
  "mcm": {
   "regime_on": false,
-  "month_end_today": true
+  "month_end_today": false
  },
  "note": "",
- "updated_at": "2027-01-01T09:28:13+05:30"
+ "updated_at": "2027-01-02T02:17:35+05:30"
 }
